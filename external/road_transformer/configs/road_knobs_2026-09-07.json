@@ -1,0 +1,42 @@
+{
+  "campaign_id": "road_supervised_benign_source_knobs_2026-09-07",
+  "date": "2026-09-07",
+  "base_protocol": "configs/road_pilot_v1.json",
+  "base_data": "../../outputs/runs/road_prepared/road_development.npz",
+  "knob_module": "historical_knobs/knobs.py",
+  "knob_module_sha256": "7e2dff07b73381c319f66afb0466d06650604ffcf625f58e0d8d33481941cfaa",
+  "old_runner_sha256": "b5e7cacf3a062667aba4b57cb53bdf970660f4df3fe79afa8bef420cccc126eb",
+  "knobs": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5"
+  ],
+  "levels": [
+    0.5,
+    1.0
+  ],
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "epochs": 12,
+  "scope": "maximal contiguous runs of fully benign original W15 training windows, before original label-blind sparse selection",
+  "perturbation_seed_offset": 20260907,
+  "preserved": [
+    "attack-containing training windows",
+    "all labels",
+    "original raw-window membership",
+    "validation",
+    "test",
+    "model",
+    "optimization"
+  ],
+  "interpretation": "Supervised benign-source-fidelity adaptation using training labels; not label-blind generation, a replayable full capture, or exact published-result reproduction.",
+  "timing_policy": "retain each benign run's original recording-relative origin; allow within-run duration extension; report overlap with next original span and quantized input changes",
+  "analysis": "paired seed deltas versus current shared baseline; means and sample SD for n=3; no significance claims or outcome-conditioned expansion",
+  "training_status_at_creation": "release configuration; prepare and train remain separate explicit commands",
+  "output": "../../outputs/runs/r7_road_knobs"
+}

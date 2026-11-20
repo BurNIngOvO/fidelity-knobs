@@ -1,0 +1,25 @@
+{
+  "original_exporter": "outputs/runs/revision_2026-10-03/prepare_figures.py",
+  "original_exporter_sha256": "7b1d4ce6903699cfdc6c59a5ad93d131727b40a4fb8bfc5abfd99863fc9651b9",
+  "extracted_plot_lines": [
+    67,
+    88
+  ],
+  "extracted_plot_AST_exact_after_removing_unused_trial_csv_read": true,
+  "unused_trial_csv_reads_removed": 1,
+  "style": "Original base RC plus original 10.8/10.3 overrides; plotting statements otherwise exact",
+  "input_summary": {
+    "path": "reference_results/paper_figures/combined_mean_auc.csv",
+    "sha256": "268c59b9a095c4f6e1124a7fe0049959d0a3665929d045b0773de2a4618a112d",
+    "bytes": 21252,
+    "original_summary_sha256": "268c59b9a095c4f6e1124a7fe0049959d0a3665929d045b0773de2a4618a112d"
+  },
+  "original_pdf_identity": {
+    "original_path": "outputs/runs/revision_2026-10-03/figures/training_record_completeness.pdf",
+    "bytes": 30847,
+    "sha256": "aeafa2d7737da600cdf4585ccf746568b39ba3c7a15d9e3addf07b82cd3b5dde",
+    "zip5_member": "figures/training_record_completeness.pdf",
+    "actual_zip_member_matches_original_pdf": true
+  },
+  "new_render_byte_or_pixel_equality_guaranteed": false
+}

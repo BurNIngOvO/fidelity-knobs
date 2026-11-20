@@ -1,0 +1,2275 @@
+{
+  "knob_id": 4,
+  "dataset": "car_hacking",
+  "focus_baseline": "hybrid_payload",
+  "merged_curves": {
+    "0.0": {
+      "42": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9279,
+          "hybrid_timing": 0.8878,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9289,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9999,
+          "hybrid": 0.892,
+          "hybrid_timing": 0.8288,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.8996,
+          "payload_pct": 0.9999,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5651,
+          "hybrid": 0.8463,
+          "hybrid_timing": 0.7689,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8477,
+          "payload_pct": 0.5056,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 1.0,
+          "hybrid": 0.832,
+          "hybrid_timing": 0.7537,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8333,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "123": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9279,
+          "hybrid_timing": 0.8861,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9287,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9999,
+          "hybrid": 0.896,
+          "hybrid_timing": 0.827,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.8997,
+          "payload_pct": 0.9999,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5651,
+          "hybrid": 0.8452,
+          "hybrid_timing": 0.7693,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8475,
+          "payload_pct": 0.5056,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 1.0,
+          "hybrid": 0.8325,
+          "hybrid_timing": 0.7569,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8331,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "456": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9288,
+          "hybrid_timing": 0.8901,
+          "hybrid_frequency": 0.8887,
+          "hybrid_payload": 0.9283,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9999,
+          "hybrid": 0.8958,
+          "hybrid_timing": 0.8335,
+          "hybrid_frequency": 0.8217,
+          "hybrid_payload": 0.8991,
+          "payload_pct": 0.9999,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5651,
+          "hybrid": 0.8467,
+          "hybrid_timing": 0.7757,
+          "hybrid_frequency": 0.8201,
+          "hybrid_payload": 0.8494,
+          "payload_pct": 0.5056,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 1.0,
+          "hybrid": 0.8338,
+          "hybrid_timing": 0.7615,
+          "hybrid_frequency": 0.8117,
+          "hybrid_payload": 0.8326,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "789": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9288,
+          "hybrid_timing": 0.8847,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9288,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9999,
+          "hybrid": 0.8937,
+          "hybrid_timing": 0.8346,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.8981,
+          "payload_pct": 0.9999,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5651,
+          "hybrid": 0.8456,
+          "hybrid_timing": 0.7715,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8466,
+          "payload_pct": 0.5056,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 1.0,
+          "hybrid": 0.832,
+          "hybrid_timing": 0.7597,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8339,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "1024": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9282,
+          "hybrid_timing": 0.8855,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9287,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9999,
+          "hybrid": 0.8923,
+          "hybrid_timing": 0.8275,
+          "hybrid_frequency": 0.8375,
+          "hybrid_payload": 0.8967,
+          "payload_pct": 0.9999,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5651,
+          "hybrid": 0.8441,
+          "hybrid_timing": 0.7639,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8481,
+          "payload_pct": 0.5056,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 1.0,
+          "hybrid": 0.8332,
+          "hybrid_timing": 0.7524,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8326,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      }
+    },
+    "0.05": {
+      "42": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9277,
+          "hybrid_timing": 0.8878,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9287,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9933,
+          "hybrid": 0.8909,
+          "hybrid_timing": 0.8288,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.8646,
+          "payload_pct": 0.9994,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.4998,
+          "hybrid": 0.844,
+          "hybrid_timing": 0.7689,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8476,
+          "payload_pct": 0.3206,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.4998,
+          "hybrid": 0.8338,
+          "hybrid_timing": 0.7537,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8336,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "123": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9287,
+          "hybrid_timing": 0.8861,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9288,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9933,
+          "hybrid": 0.8853,
+          "hybrid_timing": 0.827,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.8828,
+          "payload_pct": 0.9995,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.4998,
+          "hybrid": 0.8456,
+          "hybrid_timing": 0.7693,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.847,
+          "payload_pct": 0.3206,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.4998,
+          "hybrid": 0.8328,
+          "hybrid_timing": 0.7569,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.834,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "456": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9289,
+          "hybrid_timing": 0.8901,
+          "hybrid_frequency": 0.8887,
+          "hybrid_payload": 0.9289,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9933,
+          "hybrid": 0.8908,
+          "hybrid_timing": 0.8335,
+          "hybrid_frequency": 0.8217,
+          "hybrid_payload": 0.8815,
+          "payload_pct": 0.9994,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.4998,
+          "hybrid": 0.8455,
+          "hybrid_timing": 0.7757,
+          "hybrid_frequency": 0.8201,
+          "hybrid_payload": 0.8463,
+          "payload_pct": 0.3206,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.4998,
+          "hybrid": 0.8341,
+          "hybrid_timing": 0.7615,
+          "hybrid_frequency": 0.8117,
+          "hybrid_payload": 0.8336,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "789": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9288,
+          "hybrid_timing": 0.8847,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.929,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9934,
+          "hybrid": 0.8808,
+          "hybrid_timing": 0.8346,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.8721,
+          "payload_pct": 0.9995,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.4998,
+          "hybrid": 0.8451,
+          "hybrid_timing": 0.7715,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.847,
+          "payload_pct": 0.3178,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.4998,
+          "hybrid": 0.8325,
+          "hybrid_timing": 0.7597,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8343,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "1024": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9288,
+          "hybrid_timing": 0.8855,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9288,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9933,
+          "hybrid": 0.8929,
+          "hybrid_timing": 0.8275,
+          "hybrid_frequency": 0.8375,
+          "hybrid_payload": 0.8754,
+          "payload_pct": 0.9995,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5,
+          "hybrid": 0.8433,
+          "hybrid_timing": 0.7639,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8471,
+          "payload_pct": 0.3206,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.5,
+          "hybrid": 0.833,
+          "hybrid_timing": 0.7524,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8328,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      }
+    },
+    "0.1": {
+      "42": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9282,
+          "hybrid_timing": 0.8878,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9287,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9932,
+          "hybrid": 0.8236,
+          "hybrid_timing": 0.8288,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.4683,
+          "payload_pct": 0.998,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5,
+          "hybrid": 0.8433,
+          "hybrid_timing": 0.7689,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8417,
+          "payload_pct": 0.3428,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.5,
+          "hybrid": 0.8338,
+          "hybrid_timing": 0.7537,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8332,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "123": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.928,
+          "hybrid_timing": 0.8861,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9287,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9932,
+          "hybrid": 0.7978,
+          "hybrid_timing": 0.827,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.6997,
+          "payload_pct": 0.9981,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.4998,
+          "hybrid": 0.8417,
+          "hybrid_timing": 0.7693,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8466,
+          "payload_pct": 0.3426,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.4998,
+          "hybrid": 0.8311,
+          "hybrid_timing": 0.7569,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8342,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "456": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9286,
+          "hybrid_timing": 0.8901,
+          "hybrid_frequency": 0.8887,
+          "hybrid_payload": 0.929,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9932,
+          "hybrid": 0.8556,
+          "hybrid_timing": 0.8335,
+          "hybrid_frequency": 0.8217,
+          "hybrid_payload": 0.6867,
+          "payload_pct": 0.9981,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5,
+          "hybrid": 0.8461,
+          "hybrid_timing": 0.7757,
+          "hybrid_frequency": 0.8201,
+          "hybrid_payload": 0.8439,
+          "payload_pct": 0.3428,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.5,
+          "hybrid": 0.8336,
+          "hybrid_timing": 0.7615,
+          "hybrid_frequency": 0.8117,
+          "hybrid_payload": 0.8334,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "789": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9287,
+          "hybrid_timing": 0.8847,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9287,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9932,
+          "hybrid": 0.7838,
+          "hybrid_timing": 0.8346,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.6052,
+          "payload_pct": 0.9981,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.4998,
+          "hybrid": 0.8439,
+          "hybrid_timing": 0.7715,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8438,
+          "payload_pct": 0.3428,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.4998,
+          "hybrid": 0.8333,
+          "hybrid_timing": 0.7597,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8342,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "1024": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9287,
+          "hybrid_timing": 0.8855,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9286,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9932,
+          "hybrid": 0.8215,
+          "hybrid_timing": 0.8275,
+          "hybrid_frequency": 0.8375,
+          "hybrid_payload": 0.621,
+          "payload_pct": 0.9981,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.4998,
+          "hybrid": 0.8443,
+          "hybrid_timing": 0.7639,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.845,
+          "payload_pct": 0.3428,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.4998,
+          "hybrid": 0.8332,
+          "hybrid_timing": 0.7524,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8317,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      }
+    },
+    "0.15": {
+      "42": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9282,
+          "hybrid_timing": 0.8878,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9287,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9932,
+          "hybrid": 0.6602,
+          "hybrid_timing": 0.8288,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.2587,
+          "payload_pct": 0.9968,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.4998,
+          "hybrid": 0.8417,
+          "hybrid_timing": 0.7689,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8441,
+          "payload_pct": 0.3426,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.4998,
+          "hybrid": 0.8335,
+          "hybrid_timing": 0.7537,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.834,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "123": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9282,
+          "hybrid_timing": 0.8861,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9288,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9932,
+          "hybrid": 0.5162,
+          "hybrid_timing": 0.827,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.3429,
+          "payload_pct": 0.9968,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.4998,
+          "hybrid": 0.8416,
+          "hybrid_timing": 0.7693,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8424,
+          "payload_pct": 0.3438,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.4998,
+          "hybrid": 0.8326,
+          "hybrid_timing": 0.7569,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8339,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "456": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9285,
+          "hybrid_timing": 0.8901,
+          "hybrid_frequency": 0.8887,
+          "hybrid_payload": 0.9288,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9932,
+          "hybrid": 0.5469,
+          "hybrid_timing": 0.8335,
+          "hybrid_frequency": 0.8217,
+          "hybrid_payload": 0.2797,
+          "payload_pct": 0.9968,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5,
+          "hybrid": 0.844,
+          "hybrid_timing": 0.7757,
+          "hybrid_frequency": 0.8201,
+          "hybrid_payload": 0.8393,
+          "payload_pct": 0.3426,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.5,
+          "hybrid": 0.8325,
+          "hybrid_timing": 0.7615,
+          "hybrid_frequency": 0.8117,
+          "hybrid_payload": 0.8325,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "789": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9287,
+          "hybrid_timing": 0.8847,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9284,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9932,
+          "hybrid": 0.5434,
+          "hybrid_timing": 0.8346,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.216,
+          "payload_pct": 0.9969,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5,
+          "hybrid": 0.8418,
+          "hybrid_timing": 0.7715,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.834,
+          "payload_pct": 0.3428,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.5,
+          "hybrid": 0.8321,
+          "hybrid_timing": 0.7597,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8329,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "1024": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9288,
+          "hybrid_timing": 0.8855,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9284,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9932,
+          "hybrid": 0.6528,
+          "hybrid_timing": 0.8275,
+          "hybrid_frequency": 0.8375,
+          "hybrid_payload": 0.2809,
+          "payload_pct": 0.997,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5,
+          "hybrid": 0.8443,
+          "hybrid_timing": 0.7639,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8418,
+          "payload_pct": 0.3675,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.5,
+          "hybrid": 0.8338,
+          "hybrid_timing": 0.7524,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8327,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      }
+    },
+    "0.2": {
+      "42": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9278,
+          "hybrid_timing": 0.8878,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9285,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9932,
+          "hybrid": 0.4604,
+          "hybrid_timing": 0.8288,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.1411,
+          "payload_pct": 0.9961,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.4998,
+          "hybrid": 0.8436,
+          "hybrid_timing": 0.7689,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8382,
+          "payload_pct": 0.3677,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.4998,
+          "hybrid": 0.8334,
+          "hybrid_timing": 0.7537,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.832,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "123": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.928,
+          "hybrid_timing": 0.8861,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9282,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9932,
+          "hybrid": 0.372,
+          "hybrid_timing": 0.827,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.1445,
+          "payload_pct": 0.9962,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.4998,
+          "hybrid": 0.83,
+          "hybrid_timing": 0.7693,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8321,
+          "payload_pct": 0.3678,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.4998,
+          "hybrid": 0.8327,
+          "hybrid_timing": 0.7569,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8328,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "456": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9285,
+          "hybrid_timing": 0.8901,
+          "hybrid_frequency": 0.8887,
+          "hybrid_payload": 0.9283,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9932,
+          "hybrid": 0.3763,
+          "hybrid_timing": 0.8335,
+          "hybrid_frequency": 0.8217,
+          "hybrid_payload": 0.1373,
+          "payload_pct": 0.9961,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5,
+          "hybrid": 0.8409,
+          "hybrid_timing": 0.7757,
+          "hybrid_frequency": 0.8201,
+          "hybrid_payload": 0.8276,
+          "payload_pct": 0.3678,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.5,
+          "hybrid": 0.834,
+          "hybrid_timing": 0.7615,
+          "hybrid_frequency": 0.8117,
+          "hybrid_payload": 0.8334,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "789": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9284,
+          "hybrid_timing": 0.8847,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9284,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9932,
+          "hybrid": 0.3216,
+          "hybrid_timing": 0.8346,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.1289,
+          "payload_pct": 0.9962,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.4998,
+          "hybrid": 0.8414,
+          "hybrid_timing": 0.7715,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.828,
+          "payload_pct": 0.3676,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.4998,
+          "hybrid": 0.8317,
+          "hybrid_timing": 0.7597,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8349,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "1024": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9283,
+          "hybrid_timing": 0.8855,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9286,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9932,
+          "hybrid": 0.3422,
+          "hybrid_timing": 0.8275,
+          "hybrid_frequency": 0.8375,
+          "hybrid_payload": 0.1572,
+          "payload_pct": 0.9961,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5,
+          "hybrid": 0.8328,
+          "hybrid_timing": 0.7639,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8351,
+          "payload_pct": 0.3677,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.5,
+          "hybrid": 0.8339,
+          "hybrid_timing": 0.7524,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8317,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      }
+    },
+    "0.25": {
+      "42": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9263,
+          "hybrid_timing": 0.8878,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.928,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9932,
+          "hybrid": 0.2322,
+          "hybrid_timing": 0.8288,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.1217,
+          "payload_pct": 0.9955,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.4998,
+          "hybrid": 0.8386,
+          "hybrid_timing": 0.7689,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8261,
+          "payload_pct": 0.3677,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.4998,
+          "hybrid": 0.8349,
+          "hybrid_timing": 0.7537,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8345,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "123": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9276,
+          "hybrid_timing": 0.8861,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9279,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9932,
+          "hybrid": 0.1646,
+          "hybrid_timing": 0.827,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.1259,
+          "payload_pct": 0.9955,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5,
+          "hybrid": 0.835,
+          "hybrid_timing": 0.7693,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8354,
+          "payload_pct": 0.3675,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.5,
+          "hybrid": 0.8345,
+          "hybrid_timing": 0.7569,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8359,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "456": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9279,
+          "hybrid_timing": 0.8901,
+          "hybrid_frequency": 0.8887,
+          "hybrid_payload": 0.9282,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9932,
+          "hybrid": 0.1628,
+          "hybrid_timing": 0.8335,
+          "hybrid_frequency": 0.8217,
+          "hybrid_payload": 0.1227,
+          "payload_pct": 0.9954,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5,
+          "hybrid": 0.8408,
+          "hybrid_timing": 0.7757,
+          "hybrid_frequency": 0.8201,
+          "hybrid_payload": 0.8384,
+          "payload_pct": 0.3676,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.5,
+          "hybrid": 0.8337,
+          "hybrid_timing": 0.7615,
+          "hybrid_frequency": 0.8117,
+          "hybrid_payload": 0.8343,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "789": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9281,
+          "hybrid_timing": 0.8847,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9283,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9932,
+          "hybrid": 0.1761,
+          "hybrid_timing": 0.8346,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.1212,
+          "payload_pct": 0.9956,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.4998,
+          "hybrid": 0.8396,
+          "hybrid_timing": 0.7715,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8084,
+          "payload_pct": 0.3805,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.4998,
+          "hybrid": 0.832,
+          "hybrid_timing": 0.7597,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8344,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "1024": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9281,
+          "hybrid_timing": 0.8855,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9282,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9932,
+          "hybrid": 0.1801,
+          "hybrid_timing": 0.8275,
+          "hybrid_frequency": 0.8375,
+          "hybrid_payload": 0.1228,
+          "payload_pct": 0.9955,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.4998,
+          "hybrid": 0.8306,
+          "hybrid_timing": 0.7639,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8346,
+          "payload_pct": 0.3675,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.4998,
+          "hybrid": 0.8332,
+          "hybrid_timing": 0.7524,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8317,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      }
+    },
+    "0.5": {
+      "42": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9264,
+          "hybrid_timing": 0.8878,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9275,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9931,
+          "hybrid": 0.1407,
+          "hybrid_timing": 0.8288,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.0993,
+          "payload_pct": 0.9938,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5,
+          "hybrid": 0.8429,
+          "hybrid_timing": 0.7689,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8393,
+          "payload_pct": 0.3674,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.5,
+          "hybrid": 0.8393,
+          "hybrid_timing": 0.7537,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8337,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "123": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9245,
+          "hybrid_timing": 0.8861,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9266,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9931,
+          "hybrid": 0.1101,
+          "hybrid_timing": 0.827,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.0996,
+          "payload_pct": 0.9938,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5,
+          "hybrid": 0.8132,
+          "hybrid_timing": 0.7693,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.7105,
+          "payload_pct": 0.3671,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.5,
+          "hybrid": 0.8178,
+          "hybrid_timing": 0.7569,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.7524,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "456": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9274,
+          "hybrid_timing": 0.8901,
+          "hybrid_frequency": 0.8887,
+          "hybrid_payload": 0.9273,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9931,
+          "hybrid": 0.1152,
+          "hybrid_timing": 0.8335,
+          "hybrid_frequency": 0.8217,
+          "hybrid_payload": 0.099,
+          "payload_pct": 0.9938,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5,
+          "hybrid": 0.8375,
+          "hybrid_timing": 0.7757,
+          "hybrid_frequency": 0.8201,
+          "hybrid_payload": 0.8391,
+          "payload_pct": 0.3672,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.5,
+          "hybrid": 0.8293,
+          "hybrid_timing": 0.7615,
+          "hybrid_frequency": 0.8117,
+          "hybrid_payload": 0.8313,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "789": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9274,
+          "hybrid_timing": 0.8847,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9228,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9931,
+          "hybrid": 0.1125,
+          "hybrid_timing": 0.8346,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.0993,
+          "payload_pct": 0.9938,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5,
+          "hybrid": 0.8334,
+          "hybrid_timing": 0.7715,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8027,
+          "payload_pct": 0.3669,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.5,
+          "hybrid": 0.8256,
+          "hybrid_timing": 0.7597,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8067,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "1024": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9272,
+          "hybrid_timing": 0.8855,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9263,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9931,
+          "hybrid": 0.1287,
+          "hybrid_timing": 0.8275,
+          "hybrid_frequency": 0.8375,
+          "hybrid_payload": 0.0996,
+          "payload_pct": 0.9938,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.4998,
+          "hybrid": 0.8387,
+          "hybrid_timing": 0.7639,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8238,
+          "payload_pct": 0.3672,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.4998,
+          "hybrid": 0.8349,
+          "hybrid_timing": 0.7524,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.8334,
+          "payload_pct": 1.0,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      }
+    },
+    "0.75": {
+      "42": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9225,
+          "hybrid_timing": 0.8878,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9036,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9931,
+          "hybrid": 0.3444,
+          "hybrid_timing": 0.8288,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.0989,
+          "payload_pct": 0.9932,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5,
+          "hybrid": 0.8355,
+          "hybrid_timing": 0.7689,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.8256,
+          "payload_pct": 0.3936,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.5,
+          "hybrid": 0.8207,
+          "hybrid_timing": 0.7537,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.5142,
+          "payload_pct": 0.9796,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "123": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9215,
+          "hybrid_timing": 0.8861,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.9017,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9932,
+          "hybrid": 0.1583,
+          "hybrid_timing": 0.827,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.098,
+          "payload_pct": 0.9932,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5,
+          "hybrid": 0.776,
+          "hybrid_timing": 0.7693,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.6155,
+          "payload_pct": 0.3933,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.5,
+          "hybrid": 0.5984,
+          "hybrid_timing": 0.7569,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.3353,
+          "payload_pct": 0.9796,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "456": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9253,
+          "hybrid_timing": 0.8901,
+          "hybrid_frequency": 0.8887,
+          "hybrid_payload": 0.9066,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9931,
+          "hybrid": 0.2101,
+          "hybrid_timing": 0.8335,
+          "hybrid_frequency": 0.8217,
+          "hybrid_payload": 0.0987,
+          "payload_pct": 0.9932,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5,
+          "hybrid": 0.8088,
+          "hybrid_timing": 0.7757,
+          "hybrid_frequency": 0.8201,
+          "hybrid_payload": 0.6463,
+          "payload_pct": 0.3932,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.5,
+          "hybrid": 0.7458,
+          "hybrid_timing": 0.7615,
+          "hybrid_frequency": 0.8117,
+          "hybrid_payload": 0.5664,
+          "payload_pct": 0.9796,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "789": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9253,
+          "hybrid_timing": 0.8847,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.8308,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9931,
+          "hybrid": 0.1197,
+          "hybrid_timing": 0.8346,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.099,
+          "payload_pct": 0.9932,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5,
+          "hybrid": 0.8272,
+          "hybrid_timing": 0.7715,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.5216,
+          "payload_pct": 0.3934,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.5,
+          "hybrid": 0.7762,
+          "hybrid_timing": 0.7597,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.2703,
+          "payload_pct": 0.9796,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "1024": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9151,
+          "hybrid_timing": 0.8855,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.8354,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9931,
+          "hybrid": 0.3748,
+          "hybrid_timing": 0.8275,
+          "hybrid_frequency": 0.8375,
+          "hybrid_payload": 0.099,
+          "payload_pct": 0.9932,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.5,
+          "hybrid": 0.762,
+          "hybrid_timing": 0.7639,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.5022,
+          "payload_pct": 0.3935,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.5,
+          "hybrid": 0.6841,
+          "hybrid_timing": 0.7524,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.3626,
+          "payload_pct": 0.9796,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      }
+    },
+    "1.0": {
+      "42": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9053,
+          "hybrid_timing": 0.8878,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.4546,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9931,
+          "hybrid": 0.681,
+          "hybrid_timing": 0.8288,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.1185,
+          "payload_pct": 0.9868,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.4997,
+          "hybrid": 0.8355,
+          "hybrid_timing": 0.7689,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.4782,
+          "payload_pct": 0.5135,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.4997,
+          "hybrid": 0.7909,
+          "hybrid_timing": 0.7537,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.1994,
+          "payload_pct": 0.4207,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "123": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9088,
+          "hybrid_timing": 0.8861,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.7437,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9931,
+          "hybrid": 0.4902,
+          "hybrid_timing": 0.827,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.1304,
+          "payload_pct": 0.9868,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.4997,
+          "hybrid": 0.7968,
+          "hybrid_timing": 0.7693,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.5272,
+          "payload_pct": 0.5326,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.4997,
+          "hybrid": 0.718,
+          "hybrid_timing": 0.7569,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.2232,
+          "payload_pct": 0.3533,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "456": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.8901,
+          "hybrid_timing": 0.8901,
+          "hybrid_frequency": 0.8887,
+          "hybrid_payload": 0.7525,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9931,
+          "hybrid": 0.7975,
+          "hybrid_timing": 0.8335,
+          "hybrid_frequency": 0.8217,
+          "hybrid_payload": 0.1237,
+          "payload_pct": 0.9868,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.4997,
+          "hybrid": 0.7455,
+          "hybrid_timing": 0.7757,
+          "hybrid_frequency": 0.8201,
+          "hybrid_payload": 0.4724,
+          "payload_pct": 0.5301,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.4997,
+          "hybrid": 0.6817,
+          "hybrid_timing": 0.7615,
+          "hybrid_frequency": 0.8117,
+          "hybrid_payload": 0.1716,
+          "payload_pct": 0.3803,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "789": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.9222,
+          "hybrid_timing": 0.8847,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.7938,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9931,
+          "hybrid": 0.4335,
+          "hybrid_timing": 0.8346,
+          "hybrid_frequency": 0.835,
+          "hybrid_payload": 0.1129,
+          "payload_pct": 0.9868,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.4995,
+          "hybrid": 0.8121,
+          "hybrid_timing": 0.7715,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.49,
+          "payload_pct": 0.5089,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.4995,
+          "hybrid": 0.6053,
+          "hybrid_timing": 0.7597,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.2561,
+          "payload_pct": 0.4205,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      },
+      "1024": {
+        "DoS": {
+          "timing": 0.0,
+          "sequence": 0.9309,
+          "payload": 1.0,
+          "hybrid": 0.896,
+          "hybrid_timing": 0.8855,
+          "hybrid_frequency": 0.8885,
+          "hybrid_payload": 0.8037,
+          "payload_pct": 1.0,
+          "timing_ks": 0.0,
+          "timing_gmm": 0.881
+        },
+        "Fuzzy": {
+          "timing": 0.0125,
+          "sequence": 0.9575,
+          "payload": 0.9931,
+          "hybrid": 0.7242,
+          "hybrid_timing": 0.8275,
+          "hybrid_frequency": 0.8375,
+          "hybrid_payload": 0.1941,
+          "payload_pct": 0.9869,
+          "timing_ks": 0.0107,
+          "timing_gmm": 0.8682
+        },
+        "gear": {
+          "timing": 0.9301,
+          "sequence": 0.8363,
+          "payload": 0.4997,
+          "hybrid": 0.7742,
+          "hybrid_timing": 0.7639,
+          "hybrid_frequency": 0.82,
+          "hybrid_payload": 0.5635,
+          "payload_pct": 0.5298,
+          "timing_ks": 0.9913,
+          "timing_gmm": 0.9172
+        },
+        "RPM": {
+          "timing": 0.9189,
+          "sequence": 0.8076,
+          "payload": 0.4997,
+          "hybrid": 0.6237,
+          "hybrid_timing": 0.7524,
+          "hybrid_frequency": 0.8116,
+          "hybrid_payload": 0.2176,
+          "payload_pct": 0.4271,
+          "timing_ks": 0.9906,
+          "timing_gmm": 0.9188
+        }
+      }
+    }
+  }
+}

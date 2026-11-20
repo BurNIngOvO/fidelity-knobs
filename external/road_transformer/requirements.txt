@@ -1,0 +1,11 @@
+# R7 external ROAD Transformer only; isolated from main/deep torch 2.10.
+# Historical environment: Python 3.11.16, torch 2.7.1+cu128 (CUDA 12.8).
+# Install torch separately from the appropriate official wheel index before this file.
+numpy==1.26.4
+scipy==1.15.3
+scikit-learn==1.6.1
+torch==2.7.1
+tfrecord==1.14.5
+protobuf==3.20.3
+pytest==8.3.5
+psutil==7.0.0

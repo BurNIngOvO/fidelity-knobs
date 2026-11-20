@@ -1,0 +1,42 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.zip binary
+*.npz binary
+*.npy binary
+# Immutable scientific references and the separately pinned R7 producer retain
+# their original bytes, including historical newline conventions.
+outputs/** -text
+reference_results/** -text
+external/road_transformer/historical_knobs/knobs.py -text
+tests/fixtures/*.json -text
+tests/fixtures/**/*.tex -text
+experiments/paper_figures/reference/** -text
+
+# Byte-preserved historical scientific sources
+experiments/eligibility/reproduce_thresholds.py -text
+experiments/endpoint_groups/original/reproduce_endpoint_groups.py -text
+experiments/endpoint_groups/original/compute_endpoint_group_comparison.py -text
+experiments/scalability/original/step2_main_snapshot.py -text
+experiments/source_selected_statistics/original/fresh_main_stats.py -text
+experiments/source_selected_statistics/original/fresh_deep_stats.py -text
+experiments/source_selected_statistics/original/recompute_followups.py -text
+experiments/source_selected_statistics/original/compare_fresh_main_stats.py -text
+experiments/source_selected_statistics/original/compare_new_followup_statistics.py -text
+experiments/source_selected_statistics/original/independent_recompute.py -text
+experiments/source_selected_statistics/original/verify_followup_full_scores.py -text
+experiments/source_selected_statistics/original/live_io.py -text
+experiments/source_selected_statistics/original/read_shared.py -text
+experiments/source_selected_statistics/original/derive_verified_auc_endpoint.py -text
+experiments/source_selected_statistics/original/audit_current_exact_endpoints.py -text
+experiments/score_construction/original/seam_adapters.py -text
+experiments/score_construction/original/test_seam_adapters.py -text
+experiments/scalability/original/benchmark.py -text
+experiments/scalability/original/report.py -text
+experiments/protocol_reference/campaigns.json -text
+experiments/protocol_reference/campaign_scope_roles.json -text
+experiments/protocol_reference/control_config.json -text
+experiments/protocol_reference/followup_control_config.json -text
+experiments/protocol_reference/followup_omission_config.json -text
+experiments/protocol_reference/primary_probe_configuration.json -text
+experiments/protocol_reference/supervised_road_split.json -text

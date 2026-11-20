@@ -1,0 +1,399 @@
+{
+  "metadata": {
+    "model": "lstm",
+    "dataset": "car_hacking",
+    "knobs": [
+      1,
+      4
+    ],
+    "levels": [
+      0.0
+    ],
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "sampling": "windows",
+    "model_config": {
+      "window_size": 32,
+      "n_epochs": 30,
+      "lr": 0.001,
+      "batch_size": 256,
+      "max_train_frames": 200000,
+      "max_train_windows": 12500,
+      "hidden_dim": 64,
+      "sampling": "windows"
+    },
+    "n_experiments": 6,
+    "n_trainings": 3,
+    "elapsed_s_this_run": 46.3,
+    "fit_s_mean": 5.82260899998558,
+    "score_s_mean_per_attack": 1.282567116659872,
+    "n_params": 40139,
+    "device": "NVIDIA GeForce RTX 5090",
+    "mode": "pilot"
+  },
+  "auc0_mean": 0.7658666666666667,
+  "floor_effect": false,
+  "per_level": {
+    "K1": {
+      "0.0": {
+        "per_attack": {
+          "DoS": {
+            "mean_auc": 0.6203,
+            "std": 0.043685008870320716,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          },
+          "Fuzzy": {
+            "mean_auc": 0.9101,
+            "std": 0.006103004724450608,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          },
+          "RPM": {
+            "mean_auc": 0.8985666666666666,
+            "std": 0.024650400041829387,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          },
+          "gear": {
+            "mean_auc": 0.6345,
+            "std": 0.009088820972308044,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          }
+        },
+        "mean_auc": 0.7658666666666667,
+        "std_auc": 0.0166796324566487,
+        "n_seeds": 3,
+        "mean_delta": 0.0
+      }
+    },
+    "K4": {
+      "0.0": {
+        "per_attack": {
+          "DoS": {
+            "mean_auc": 0.6203,
+            "std": 0.043685008870320716,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          },
+          "Fuzzy": {
+            "mean_auc": 0.9101,
+            "std": 0.006103004724450608,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          },
+          "RPM": {
+            "mean_auc": 0.8985666666666666,
+            "std": 0.024650400041829387,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          },
+          "gear": {
+            "mean_auc": 0.6345,
+            "std": 0.009088820972308044,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          }
+        },
+        "mean_auc": 0.7658666666666667,
+        "std_auc": 0.0166796324566487,
+        "n_seeds": 3,
+        "mean_delta": 0.0
+      }
+    }
+  },
+  "records": [
+    {
+      "model": "lstm",
+      "knob": 1,
+      "level": 0.0,
+      "seed": 42,
+      "dataset": "car_hacking",
+      "sampling": "windows",
+      "attack_results": {
+        "DoS": {
+          "roc_auc": 0.606,
+          "pr_auc": 0.3238,
+          "n_test_frames": 3863546
+        },
+        "Fuzzy": {
+          "roc_auc": 0.9018,
+          "pr_auc": 0.5949,
+          "n_test_frames": 4036635
+        },
+        "gear": {
+          "roc_auc": 0.6219,
+          "pr_auc": 0.2089,
+          "n_test_frames": 4640917
+        },
+        "RPM": {
+          "roc_auc": 0.865,
+          "pr_auc": 0.4133,
+          "n_test_frames": 4819477
+        }
+      },
+      "fit_s": 7.10182659997372,
+      "score_s": {
+        "DoS": 1.1590637000044808,
+        "Fuzzy": 1.2067062000278383,
+        "gear": 1.3918441999703646,
+        "RPM": 1.4443784999893978
+      },
+      "n_params": 40139,
+      "model_config": {
+        "window_size": 32,
+        "n_epochs": 30,
+        "lr": 0.001,
+        "batch_size": 256,
+        "max_train_frames": 200000,
+        "max_train_windows": 12500,
+        "hidden_dim": 64,
+        "sampling": "windows"
+      }
+    },
+    {
+      "model": "lstm",
+      "knob": 1,
+      "level": 0.0,
+      "seed": 123,
+      "dataset": "car_hacking",
+      "sampling": "windows",
+      "attack_results": {
+        "DoS": {
+          "roc_auc": 0.5754,
+          "pr_auc": 0.3147,
+          "n_test_frames": 3863546
+        },
+        "Fuzzy": {
+          "roc_auc": 0.9163,
+          "pr_auc": 0.6124,
+          "n_test_frames": 4036635
+        },
+        "gear": {
+          "roc_auc": 0.643,
+          "pr_auc": 0.2216,
+          "n_test_frames": 4640917
+        },
+        "RPM": {
+          "roc_auc": 0.9072,
+          "pr_auc": 0.4924,
+          "n_test_frames": 4819477
+        }
+      },
+      "fit_s": 5.10015429998748,
+      "score_s": {
+        "DoS": 1.1311473000096157,
+        "Fuzzy": 1.1748761999770068,
+        "gear": 1.367722099996172,
+        "RPM": 1.3896782000083476
+      },
+      "n_params": 40139,
+      "model_config": {
+        "window_size": 32,
+        "n_epochs": 30,
+        "lr": 0.001,
+        "batch_size": 256,
+        "max_train_frames": 200000,
+        "max_train_windows": 12500,
+        "hidden_dim": 64,
+        "sampling": "windows"
+      }
+    },
+    {
+      "model": "lstm",
+      "knob": 1,
+      "level": 0.0,
+      "seed": 456,
+      "dataset": "car_hacking",
+      "sampling": "windows",
+      "attack_results": {
+        "DoS": {
+          "roc_auc": 0.6795,
+          "pr_auc": 0.367,
+          "n_test_frames": 3863546
+        },
+        "Fuzzy": {
+          "roc_auc": 0.9122,
+          "pr_auc": 0.5967,
+          "n_test_frames": 4036635
+        },
+        "gear": {
+          "roc_auc": 0.6386,
+          "pr_auc": 0.2423,
+          "n_test_frames": 4640917
+        },
+        "RPM": {
+          "roc_auc": 0.9235,
+          "pr_auc": 0.5015,
+          "n_test_frames": 4819477
+        }
+      },
+      "fit_s": 5.265846099995542,
+      "score_s": {
+        "DoS": 1.1316889000008814,
+        "Fuzzy": 1.1880610999651253,
+        "gear": 1.3458397999638692,
+        "RPM": 1.4597992000053637
+      },
+      "n_params": 40139,
+      "model_config": {
+        "window_size": 32,
+        "n_epochs": 30,
+        "lr": 0.001,
+        "batch_size": 256,
+        "max_train_frames": 200000,
+        "max_train_windows": 12500,
+        "hidden_dim": 64,
+        "sampling": "windows"
+      }
+    },
+    {
+      "model": "lstm",
+      "knob": 4,
+      "level": 0.0,
+      "seed": 42,
+      "dataset": "car_hacking",
+      "sampling": "windows",
+      "attack_results": {
+        "DoS": {
+          "roc_auc": 0.606,
+          "pr_auc": 0.3238,
+          "n_test_frames": 3863546
+        },
+        "Fuzzy": {
+          "roc_auc": 0.9018,
+          "pr_auc": 0.5949,
+          "n_test_frames": 4036635
+        },
+        "gear": {
+          "roc_auc": 0.6219,
+          "pr_auc": 0.2089,
+          "n_test_frames": 4640917
+        },
+        "RPM": {
+          "roc_auc": 0.865,
+          "pr_auc": 0.4133,
+          "n_test_frames": 4819477
+        }
+      },
+      "fit_s": 7.10182659997372,
+      "score_s": {
+        "DoS": 1.1590637000044808,
+        "Fuzzy": 1.2067062000278383,
+        "gear": 1.3918441999703646,
+        "RPM": 1.4443784999893978
+      },
+      "n_params": 40139,
+      "model_config": {
+        "window_size": 32,
+        "n_epochs": 30,
+        "lr": 0.001,
+        "batch_size": 256,
+        "max_train_frames": 200000,
+        "max_train_windows": 12500,
+        "hidden_dim": 64,
+        "sampling": "windows"
+      }
+    },
+    {
+      "model": "lstm",
+      "knob": 4,
+      "level": 0.0,
+      "seed": 123,
+      "dataset": "car_hacking",
+      "sampling": "windows",
+      "attack_results": {
+        "DoS": {
+          "roc_auc": 0.5754,
+          "pr_auc": 0.3147,
+          "n_test_frames": 3863546
+        },
+        "Fuzzy": {
+          "roc_auc": 0.9163,
+          "pr_auc": 0.6124,
+          "n_test_frames": 4036635
+        },
+        "gear": {
+          "roc_auc": 0.643,
+          "pr_auc": 0.2216,
+          "n_test_frames": 4640917
+        },
+        "RPM": {
+          "roc_auc": 0.9072,
+          "pr_auc": 0.4924,
+          "n_test_frames": 4819477
+        }
+      },
+      "fit_s": 5.10015429998748,
+      "score_s": {
+        "DoS": 1.1311473000096157,
+        "Fuzzy": 1.1748761999770068,
+        "gear": 1.367722099996172,
+        "RPM": 1.3896782000083476
+      },
+      "n_params": 40139,
+      "model_config": {
+        "window_size": 32,
+        "n_epochs": 30,
+        "lr": 0.001,
+        "batch_size": 256,
+        "max_train_frames": 200000,
+        "max_train_windows": 12500,
+        "hidden_dim": 64,
+        "sampling": "windows"
+      }
+    },
+    {
+      "model": "lstm",
+      "knob": 4,
+      "level": 0.0,
+      "seed": 456,
+      "dataset": "car_hacking",
+      "sampling": "windows",
+      "attack_results": {
+        "DoS": {
+          "roc_auc": 0.6795,
+          "pr_auc": 0.367,
+          "n_test_frames": 3863546
+        },
+        "Fuzzy": {
+          "roc_auc": 0.9122,
+          "pr_auc": 0.5967,
+          "n_test_frames": 4036635
+        },
+        "gear": {
+          "roc_auc": 0.6386,
+          "pr_auc": 0.2423,
+          "n_test_frames": 4640917
+        },
+        "RPM": {
+          "roc_auc": 0.9235,
+          "pr_auc": 0.5015,
+          "n_test_frames": 4819477
+        }
+      },
+      "fit_s": 5.265846099995542,
+      "score_s": {
+        "DoS": 1.1316889000008814,
+        "Fuzzy": 1.1880610999651253,
+        "gear": 1.3458397999638692,
+        "RPM": 1.4597992000053637
+      },
+      "n_params": 40139,
+      "model_config": {
+        "window_size": 32,
+        "n_epochs": 30,
+        "lr": 0.001,
+        "batch_size": 256,
+        "max_train_frames": 200000,
+        "max_train_windows": 12500,
+        "hidden_dim": 64,
+        "sampling": "windows"
+      }
+    }
+  ]
+}

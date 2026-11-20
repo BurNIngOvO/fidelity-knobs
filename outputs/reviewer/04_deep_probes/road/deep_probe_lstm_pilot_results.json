@@ -1,0 +1,447 @@
+{
+  "metadata": {
+    "model": "lstm",
+    "dataset": "road",
+    "knobs": [
+      1,
+      4
+    ],
+    "levels": [
+      0.0
+    ],
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "sampling": "windows",
+    "model_config": {
+      "window_size": 32,
+      "n_epochs": 30,
+      "lr": 0.001,
+      "batch_size": 256,
+      "max_train_frames": 200000,
+      "max_train_windows": 12500,
+      "hidden_dim": 64,
+      "sampling": "windows"
+    },
+    "n_experiments": 6,
+    "n_trainings": 3,
+    "elapsed_s_this_run": 20.0,
+    "fit_s_mean": 5.873304000027322,
+    "score_s_mean_per_attack": 0.0910253466766638,
+    "n_params": 40139,
+    "device": "NVIDIA GeForce RTX 5090",
+    "mode": "pilot"
+  },
+  "auc0_mean": 0.5263333333333333,
+  "floor_effect": true,
+  "per_level": {
+    "K1": {
+      "0.0": {
+        "per_attack": {
+          "correlated_signal_attack_1": {
+            "mean_auc": 0.5337999999999999,
+            "std": 0.008054812226240927,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          },
+          "fuzzing_attack_1": {
+            "mean_auc": 0.5782666666666667,
+            "std": 0.001506283137026023,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          },
+          "max_speedometer_attack_1": {
+            "mean_auc": 0.4862,
+            "std": 0.003990822805721476,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          },
+          "reverse_light_off_attack_1": {
+            "mean_auc": 0.5284666666666666,
+            "std": 0.003761500882478814,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          },
+          "reverse_light_on_attack_1": {
+            "mean_auc": 0.5049333333333333,
+            "std": 0.01658439695081561,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          }
+        },
+        "mean_auc": 0.5263333333333333,
+        "std_auc": 0.004492729929811329,
+        "n_seeds": 3,
+        "mean_delta": 0.0
+      }
+    },
+    "K4": {
+      "0.0": {
+        "per_attack": {
+          "correlated_signal_attack_1": {
+            "mean_auc": 0.5337999999999999,
+            "std": 0.008054812226240927,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          },
+          "fuzzing_attack_1": {
+            "mean_auc": 0.5782666666666667,
+            "std": 0.001506283137026023,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          },
+          "max_speedometer_attack_1": {
+            "mean_auc": 0.4862,
+            "std": 0.003990822805721476,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          },
+          "reverse_light_off_attack_1": {
+            "mean_auc": 0.5284666666666666,
+            "std": 0.003761500882478814,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          },
+          "reverse_light_on_attack_1": {
+            "mean_auc": 0.5049333333333333,
+            "std": 0.01658439695081561,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          }
+        },
+        "mean_auc": 0.5263333333333333,
+        "std_auc": 0.004492729929811329,
+        "n_seeds": 3,
+        "mean_delta": 0.0
+      }
+    }
+  },
+  "records": [
+    {
+      "model": "lstm",
+      "knob": 1,
+      "level": 0.0,
+      "seed": 42,
+      "dataset": "road",
+      "sampling": "windows",
+      "attack_results": {
+        "correlated_signal_attack_1": {
+          "roc_auc": 0.5226,
+          "pr_auc": 0.2098,
+          "n_test_frames": 281262
+        },
+        "fuzzing_attack_1": {
+          "roc_auc": 0.5767,
+          "pr_auc": 0.0959,
+          "n_test_frames": 249342
+        },
+        "max_speedometer_attack_1": {
+          "roc_auc": 0.4914,
+          "pr_auc": 0.1531,
+          "n_test_frames": 413397
+        },
+        "reverse_light_off_attack_1": {
+          "roc_auc": 0.5235,
+          "pr_auc": 0.0927,
+          "n_test_frames": 267902
+        },
+        "reverse_light_on_attack_1": {
+          "roc_auc": 0.4915,
+          "pr_auc": 0.1542,
+          "n_test_frames": 333237
+        }
+      },
+      "fit_s": 7.277077500009909,
+      "score_s": {
+        "correlated_signal_attack_1": 0.09170439996523783,
+        "fuzzing_attack_1": 0.06807410001056269,
+        "max_speedometer_attack_1": 0.1246229000389576,
+        "reverse_light_off_attack_1": 0.08668140001827851,
+        "reverse_light_on_attack_1": 0.09679769998183474
+      },
+      "n_params": 40139,
+      "model_config": {
+        "window_size": 32,
+        "n_epochs": 30,
+        "lr": 0.001,
+        "batch_size": 256,
+        "max_train_frames": 200000,
+        "max_train_windows": 12500,
+        "hidden_dim": 64,
+        "sampling": "windows"
+      }
+    },
+    {
+      "model": "lstm",
+      "knob": 1,
+      "level": 0.0,
+      "seed": 123,
+      "dataset": "road",
+      "sampling": "windows",
+      "attack_results": {
+        "correlated_signal_attack_1": {
+          "roc_auc": 0.5412,
+          "pr_auc": 0.241,
+          "n_test_frames": 281262
+        },
+        "fuzzing_attack_1": {
+          "roc_auc": 0.5778,
+          "pr_auc": 0.1048,
+          "n_test_frames": 249342
+        },
+        "max_speedometer_attack_1": {
+          "roc_auc": 0.4855,
+          "pr_auc": 0.1498,
+          "n_test_frames": 413397
+        },
+        "reverse_light_off_attack_1": {
+          "roc_auc": 0.5293,
+          "pr_auc": 0.0829,
+          "n_test_frames": 267902
+        },
+        "reverse_light_on_attack_1": {
+          "roc_auc": 0.495,
+          "pr_auc": 0.162,
+          "n_test_frames": 333237
+        }
+      },
+      "fit_s": 5.278580000041984,
+      "score_s": {
+        "correlated_signal_attack_1": 0.09040079999249429,
+        "fuzzing_attack_1": 0.07305750000523403,
+        "max_speedometer_attack_1": 0.11666320002404973,
+        "reverse_light_off_attack_1": 0.07659640000201762,
+        "reverse_light_on_attack_1": 0.08973649999825284
+      },
+      "n_params": 40139,
+      "model_config": {
+        "window_size": 32,
+        "n_epochs": 30,
+        "lr": 0.001,
+        "batch_size": 256,
+        "max_train_frames": 200000,
+        "max_train_windows": 12500,
+        "hidden_dim": 64,
+        "sampling": "windows"
+      }
+    },
+    {
+      "model": "lstm",
+      "knob": 1,
+      "level": 0.0,
+      "seed": 456,
+      "dataset": "road",
+      "sampling": "windows",
+      "attack_results": {
+        "correlated_signal_attack_1": {
+          "roc_auc": 0.5376,
+          "pr_auc": 0.239,
+          "n_test_frames": 281262
+        },
+        "fuzzing_attack_1": {
+          "roc_auc": 0.5803,
+          "pr_auc": 0.1002,
+          "n_test_frames": 249342
+        },
+        "max_speedometer_attack_1": {
+          "roc_auc": 0.4817,
+          "pr_auc": 0.1484,
+          "n_test_frames": 413397
+        },
+        "reverse_light_off_attack_1": {
+          "roc_auc": 0.5326,
+          "pr_auc": 0.0948,
+          "n_test_frames": 267902
+        },
+        "reverse_light_on_attack_1": {
+          "roc_auc": 0.5283,
+          "pr_auc": 0.1741,
+          "n_test_frames": 333237
+        }
+      },
+      "fit_s": 5.064254500030074,
+      "score_s": {
+        "correlated_signal_attack_1": 0.07870740001089871,
+        "fuzzing_attack_1": 0.08146060002036393,
+        "max_speedometer_attack_1": 0.12484630005201325,
+        "reverse_light_off_attack_1": 0.0751583999954164,
+        "reverse_light_on_attack_1": 0.09087260003434494
+      },
+      "n_params": 40139,
+      "model_config": {
+        "window_size": 32,
+        "n_epochs": 30,
+        "lr": 0.001,
+        "batch_size": 256,
+        "max_train_frames": 200000,
+        "max_train_windows": 12500,
+        "hidden_dim": 64,
+        "sampling": "windows"
+      }
+    },
+    {
+      "model": "lstm",
+      "knob": 4,
+      "level": 0.0,
+      "seed": 42,
+      "dataset": "road",
+      "sampling": "windows",
+      "attack_results": {
+        "correlated_signal_attack_1": {
+          "roc_auc": 0.5226,
+          "pr_auc": 0.2098,
+          "n_test_frames": 281262
+        },
+        "fuzzing_attack_1": {
+          "roc_auc": 0.5767,
+          "pr_auc": 0.0959,
+          "n_test_frames": 249342
+        },
+        "max_speedometer_attack_1": {
+          "roc_auc": 0.4914,
+          "pr_auc": 0.1531,
+          "n_test_frames": 413397
+        },
+        "reverse_light_off_attack_1": {
+          "roc_auc": 0.5235,
+          "pr_auc": 0.0927,
+          "n_test_frames": 267902
+        },
+        "reverse_light_on_attack_1": {
+          "roc_auc": 0.4915,
+          "pr_auc": 0.1542,
+          "n_test_frames": 333237
+        }
+      },
+      "fit_s": 7.277077500009909,
+      "score_s": {
+        "correlated_signal_attack_1": 0.09170439996523783,
+        "fuzzing_attack_1": 0.06807410001056269,
+        "max_speedometer_attack_1": 0.1246229000389576,
+        "reverse_light_off_attack_1": 0.08668140001827851,
+        "reverse_light_on_attack_1": 0.09679769998183474
+      },
+      "n_params": 40139,
+      "model_config": {
+        "window_size": 32,
+        "n_epochs": 30,
+        "lr": 0.001,
+        "batch_size": 256,
+        "max_train_frames": 200000,
+        "max_train_windows": 12500,
+        "hidden_dim": 64,
+        "sampling": "windows"
+      }
+    },
+    {
+      "model": "lstm",
+      "knob": 4,
+      "level": 0.0,
+      "seed": 123,
+      "dataset": "road",
+      "sampling": "windows",
+      "attack_results": {
+        "correlated_signal_attack_1": {
+          "roc_auc": 0.5412,
+          "pr_auc": 0.241,
+          "n_test_frames": 281262
+        },
+        "fuzzing_attack_1": {
+          "roc_auc": 0.5778,
+          "pr_auc": 0.1048,
+          "n_test_frames": 249342
+        },
+        "max_speedometer_attack_1": {
+          "roc_auc": 0.4855,
+          "pr_auc": 0.1498,
+          "n_test_frames": 413397
+        },
+        "reverse_light_off_attack_1": {
+          "roc_auc": 0.5293,
+          "pr_auc": 0.0829,
+          "n_test_frames": 267902
+        },
+        "reverse_light_on_attack_1": {
+          "roc_auc": 0.495,
+          "pr_auc": 0.162,
+          "n_test_frames": 333237
+        }
+      },
+      "fit_s": 5.278580000041984,
+      "score_s": {
+        "correlated_signal_attack_1": 0.09040079999249429,
+        "fuzzing_attack_1": 0.07305750000523403,
+        "max_speedometer_attack_1": 0.11666320002404973,
+        "reverse_light_off_attack_1": 0.07659640000201762,
+        "reverse_light_on_attack_1": 0.08973649999825284
+      },
+      "n_params": 40139,
+      "model_config": {
+        "window_size": 32,
+        "n_epochs": 30,
+        "lr": 0.001,
+        "batch_size": 256,
+        "max_train_frames": 200000,
+        "max_train_windows": 12500,
+        "hidden_dim": 64,
+        "sampling": "windows"
+      }
+    },
+    {
+      "model": "lstm",
+      "knob": 4,
+      "level": 0.0,
+      "seed": 456,
+      "dataset": "road",
+      "sampling": "windows",
+      "attack_results": {
+        "correlated_signal_attack_1": {
+          "roc_auc": 0.5376,
+          "pr_auc": 0.239,
+          "n_test_frames": 281262
+        },
+        "fuzzing_attack_1": {
+          "roc_auc": 0.5803,
+          "pr_auc": 0.1002,
+          "n_test_frames": 249342
+        },
+        "max_speedometer_attack_1": {
+          "roc_auc": 0.4817,
+          "pr_auc": 0.1484,
+          "n_test_frames": 413397
+        },
+        "reverse_light_off_attack_1": {
+          "roc_auc": 0.5326,
+          "pr_auc": 0.0948,
+          "n_test_frames": 267902
+        },
+        "reverse_light_on_attack_1": {
+          "roc_auc": 0.5283,
+          "pr_auc": 0.1741,
+          "n_test_frames": 333237
+        }
+      },
+      "fit_s": 5.064254500030074,
+      "score_s": {
+        "correlated_signal_attack_1": 0.07870740001089871,
+        "fuzzing_attack_1": 0.08146060002036393,
+        "max_speedometer_attack_1": 0.12484630005201325,
+        "reverse_light_off_attack_1": 0.0751583999954164,
+        "reverse_light_on_attack_1": 0.09087260003434494
+      },
+      "n_params": 40139,
+      "model_config": {
+        "window_size": 32,
+        "n_epochs": 30,
+        "lr": 0.001,
+        "batch_size": 256,
+        "max_train_frames": 200000,
+        "max_train_windows": 12500,
+        "hidden_dim": 64,
+        "sampling": "windows"
+      }
+    }
+  ]
+}

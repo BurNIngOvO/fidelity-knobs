@@ -1,0 +1,60 @@
+% Generated from the canonical table; words changed since the submitted version are wrapped in \CumAdded{...}.
+\begin{table*}[t]
+  \centering
+  \caption{ROC-AUC change ($\Delta$AUC) from degradation level 0.0 to 1.0 across all knob--baseline combinations. ``$\approx 0$'' denotes $|\Delta| < 0.005$. The final column reports the \emph{\CumAdded{absolute endpoint change} relative \CumAdded{to} above-chance \CumAdded{baseline} AUC}, computed as $|\Delta\text{AUC}_\text{target}| / \max(\text{AUC}_0 - 0.5,\, 0.01)$. \CumAdded{The sign of $\Delta$AUC distinguishes gains from losses}. Column abbreviations: Tim = TimingIDS; Seq = SequenceIDS; Pay = PayloadIDS; Hyb = HybridIDS; H-Tim = HybridTimingIDS; H-Freq = HybridFreqIDS; H-Pay = HybridPayloadIDS; Pay-Pct = PayloadPctIDS; T-KS = TimingKSIDS; T-GMM = TimingGMMIDS.}
+  \label{tab:v4-delta-auc}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+
+  \textbf{(a) Car-Hacking} (10 seeds)
+
+  \vspace{0.3em}
+  \begin{tabular}{lrrrrrrrrrr r}
+    \toprule
+    Knob & Tim & Seq & Pay & Hyb & H-Tim & H-Freq & H-Pay & Pay-Pct & T-KS & T-GMM & Tgt rel. $\Delta$ \\
+    \midrule
+    K1: Timing Jitter & \textcolor{gray}{-0.061}$^\dagger$ & $\approx 0$ & $\approx 0$ & $\approx 0$ & \cellcolor{red!10}-0.331 & $\approx 0$ & $\approx 0$ & $\approx 0$ & \textcolor{gray}{-0.171}$^\dagger$ & \cellcolor{green!15}\textbf{-0.465} & 117\% \\
+    K2: ID Scheduling & \textcolor{gray}{-0.009}$^\dagger$ & \cellcolor{green!15}\textbf{-0.121} & $\approx 0$ & $\approx 0$ & $\approx 0$ & +0.020 & $\approx 0$ & $\approx 0$ & \textcolor{gray}{-0.028}$^\dagger$ & \cellcolor{red!10}-0.346 & 32\% \\
+    K4: Payload Degrad. & \textcolor{gray}{+0.000}$^\dagger$ & $\approx 0$ & \cellcolor{green!15}\textbf{-0.143} & \cellcolor{red!10}-0.123 & $\approx 0$ & $\approx 0$ & \cellcolor{red!10}-0.474 & \cellcolor{red!10}-0.150 & \textcolor{gray}{+0.000}$^\dagger$ & $\approx 0$ & 37\% \\
+
+K5: \CumAdded{Byte Resampling} & \textcolor{gray}{+0.000}$^\dagger$ & $\approx 0$ & $\approx 0$ & $\approx 0$ & $\approx 0$ & $\approx 0$ & $\approx 0$ & $\approx 0$ & \textcolor{gray}{+0.000}$^\dagger$ & $\approx 0$ & -- \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.8em}
+  \textbf{(b) CAN-MIRGU} (10 seeds)
+
+  \vspace{0.3em}
+  \begin{tabular}{lrrrrrrrrrr r}
+    \toprule
+    Knob & Tim & Seq & Pay & Hyb & H-Tim & H-Freq & H-Pay & Pay-Pct & T-KS & T-GMM & Tgt rel. $\Delta$ \\
+    \midrule
+    K1: Timing Jitter & \textcolor{gray}{-0.033}$^\dagger$ & \textcolor{gray}{+0.000}$^\dagger$ & $\approx 0$ & -0.017 & \cellcolor{red!10}-0.174 & $\approx 0$ & $\approx 0$ & $\approx 0$ & \cellcolor{green!15}\textbf{-0.100} & \textcolor{gray}{-0.046}$^\dagger$ & 108\% \\
+    K2: ID Scheduling & \textcolor{gray}{-0.003}$^\dagger$ & \textcolor{gray}{-0.028}$^\dagger$ & $\approx 0$ & \cellcolor{red!10}-0.182 & $\approx 0$ & \cellcolor{red!10}-0.344 & -0.007 & $\approx 0$ & \cellcolor{red!10}-0.134 & \textcolor{gray}{-0.054}$^\dagger$ & -- \\
+    K3: Burst Ablation & \textcolor{gray}{-0.040}$^\dagger$ & \textcolor{gray}{+0.000}$^\dagger$ & $\approx 0$ & -0.007 & \cellcolor{red!10}-0.174 & $\approx 0$ & $\approx 0$ & $\approx 0$ & \cellcolor{green!15}\textbf{-0.099} & \textcolor{gray}{-0.048}$^\dagger$ & 107\% \\
+    K4: Payload Degrad. & \textcolor{gray}{+0.000}$^\dagger$ & \textcolor{gray}{+0.000}$^\dagger$ & \cellcolor{green!15}\textbf{-0.057} & \cellcolor{red!10}-0.073 & $\approx 0$ & $\approx 0$ & \cellcolor{red!10}-0.070 & \cellcolor{red!10}-0.071 & $\approx 0$ & \textcolor{gray}{+0.000}$^\dagger$ & 90\% \\
+
+K5: \CumAdded{Byte Resampling} & \textcolor{gray}{+0.000}$^\dagger$ & \textcolor{gray}{+0.000}$^\dagger$ & $\approx 0$ & -0.018 & $\approx 0$ & $\approx 0$ & $\approx 0$ & $\approx 0$ & $\approx 0$ & \textcolor{gray}{+0.000}$^\dagger$ & -- \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.8em}
+  \textbf{(c) ROAD} (5 seeds)
+
+  \vspace{0.3em}
+  \begin{tabular}{lrrrrrrrrrr r}
+    \toprule
+    Knob & Tim & Seq & Pay & Hyb & H-Tim & H-Freq & H-Pay & Pay-Pct & T-KS & T-GMM & Tgt rel. $\Delta$ \\
+    \midrule
+    K1: Timing Jitter & \textcolor{gray}{-0.012}$^\dagger$ & \textcolor{gray}{+0.000}$^\dagger$ & \textcolor{gray}{+0.000}$^\dagger$ & +0.035 & \textcolor{gray}{+0.107}$^\dagger$ & $\approx 0$ & $\approx 0$ & \textcolor{gray}{+0.000}$^\dagger$ & \textcolor{gray}{+0.002}$^\dagger$ & \textcolor{gray}{-0.030}$^\dagger$ & -- \\
+    K2: ID Scheduling & \textcolor{gray}{-0.002}$^\dagger$ & \textcolor{gray}{-0.011}$^\dagger$ & \textcolor{gray}{+0.000}$^\dagger$ & \cellcolor{red!10}-0.077 & \textcolor{gray}{+0.000}$^\dagger$ & \cellcolor{red!10}-0.165 & +0.009 & \textcolor{gray}{+0.000}$^\dagger$ & \textcolor{gray}{-0.008}$^\dagger$ & \textcolor{gray}{-0.029}$^\dagger$ & -- \\
+    K3: Burst Ablation & \textcolor{gray}{-0.028}$^\dagger$ & \textcolor{gray}{+0.000}$^\dagger$ & \textcolor{gray}{+0.000}$^\dagger$ & +0.046 & \textcolor{gray}{+0.107}$^\dagger$ & $\approx 0$ & $\approx 0$ & \textcolor{gray}{+0.000}$^\dagger$ & \textcolor{gray}{+0.001}$^\dagger$ & \textcolor{gray}{-0.029}$^\dagger$ & -- \\
+    K4: Payload Degrad. & \textcolor{gray}{+0.000}$^\dagger$ & \textcolor{gray}{+0.000}$^\dagger$ & \textcolor{gray}{-0.024}$^\dagger$ & +0.016 & \textcolor{gray}{+0.000}$^\dagger$ & $\approx 0$ & +0.037 & \textcolor{gray}{+0.037}$^\dagger$ & \textcolor{gray}{+0.000}$^\dagger$ & \textcolor{gray}{+0.000}$^\dagger$ & -- \\
+
+K5: \CumAdded{Byte Resampling} & \textcolor{gray}{+0.000}$^\dagger$ & \textcolor{gray}{+0.000}$^\dagger$ & \textcolor{gray}{+0.000}$^\dagger$ & +0.013 & \textcolor{gray}{+0.000}$^\dagger$ & $\approx 0$ & $\approx 0$ & \textcolor{gray}{+0.000}$^\dagger$ & \textcolor{gray}{+0.000}$^\dagger$ & \textcolor{gray}{+0.000}$^\dagger$ & -- \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.5em}
+  {\footnotesize $\dagger$ Near-random baseline (AUC$_0$ $<$ 0.55). Bold green = target baseline with $|\Delta| > 0.05$. Red = off-target with $|\Delta| > 0.05$ (cross-coupling). ``Tgt rel. $\Delta$'' = target-baseline relative degradation, defined as $|\Delta\text{AUC}_\text{target}| / \max(\text{AUC}_0 - 0.5,\, 0.01)$; ``--'' if all target baselines are near-random on the dataset (K1--K4 on ROAD; K2 on CAN-MIRGU) or the knob has no target (K5).}
+\end{table*}

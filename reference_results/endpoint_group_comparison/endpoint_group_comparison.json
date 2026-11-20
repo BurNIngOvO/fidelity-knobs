@@ -1,0 +1,2921 @@
+{
+  "metadata": {
+    "date": "2026-10-12",
+    "analysis_type": "New descriptive arithmetic summary of existing archived AUCs; no model retraining, rescoring or source edits.",
+    "formulas": {
+      "A_jks": "Equally weighted mean of recorded attack-file AUCs, within a dataset, knob, seed, level and probe.",
+      "e_jks": "abs(A_jks(1) - A_jks(0)); absolute value AFTER attack-file averaging and BEFORE seed averaging.",
+      "E_T_ks": "mean_j_in_eligible_target e_jks",
+      "E_O_ks": "mean_j_in_eligible_off_target e_jks",
+      "C_ks": "E_T_ks - E_O_ks",
+      "group_normalized_endpoint_ratio": "E_T_ks/(E_T_ks+E_O_ks), calculated per seed and then averaged."
+    },
+    "mask": "AUC0 >= 0.55 using the same fixed dataset/probe mask as the current DR and PKG5 reanalysis; baseline means seed-within-attack, then attack, then available level-zero knobs.",
+    "retention": "C uses every complete paired seed under the fixed eligibility mask and target map, without a total-response gate: it remains defined when all responses are zero. For these six archived cells all ten seeds also pass both endpoint and max-grid DR total-response gates (.005), so C and existing DR happen to use identical seed sets. Small individual probe responses are never discarded.",
+    "intervals": "Pointwise Student t 95% seed intervals: mean +/- t(.975,n-1)*sample_sd/sqrt(n); C intervals use paired within-seed E_T-E_O, not independent-group standard errors.",
+    "interpretation": "Descriptive conditional summaries of seed variation on fixed recordings, probe panel, target map and screen. No multiplicity-adjusted hypothesis test, no general population/vehicle inference and no causal isolation of a physical data property.",
+    "precision": "Inputs are archived per-attack AUCs rounded to 4 decimals; full arithmetic precision is retained downstream but does not restore lost input precision.",
+    "no_significance_labels_or_pvalues": true,
+    "abs_response_includes_improvements": true,
+    "unavailable": "K5 has no target; ROAD has no eligible predefined target; K2 CAN-MIRGU has no eligible sequence target; K3 Car-Hacking inapplicable. Unavailable comparisons are not null/zero responses or disconfirmations.",
+    "existing_DR_retained": "The maximum-over-grid DR and its group-normalized version remain separate descriptive summaries; this endpoint comparison does not replace them.",
+    "source_sha256": {
+      "E:\\Code\\dataset\\Car-Hacking Dataset\\outputs\\car_hacking\\step3_v4\\step3_results.json": "da1a8e303f38f6d1f256f41c36bab7c86623a67aef0bdaba488cc8495ea82dbd",
+      "E:\\Code\\dataset\\Car-Hacking Dataset\\outputs\\mirgu\\step3_v4\\step3_results.json": "39cb5dc1d7505de2e3819089d8bbf66e675c6fe2789dd0ba208b9ab91e73f55a",
+      "E:\\Code\\dataset\\Car-Hacking Dataset\\outputs\\road\\step3_v4\\step3_results.json": "b13cbd2a6c0b2ba96a43e724b96d4b083f07545a86a5bfe8d804c3b5ff85f059",
+      "E:\\Code\\dataset\\Car-Hacking Dataset\\outputs\\reviewer\\13_followup_2026-09-07\\01_reanalysis\\dr_comparison.json": "a27d3bec23d0b5ed1bec95a613f271eb0e5e77776c2f78dba6cd45eae4f08c02"
+    },
+    "script_sha256": "0c5e0b411ca9ff70c46c0d5932fb87f3cc1339f40c9a49bdd1910ade313b3b49",
+    "portable_input_file": "endpoint_auc_inputs.csv",
+    "portable_reproduction_script": "reproduce_endpoint_groups.py",
+    "portable_input_sha256": "158f917d2115c8b946e40aab16234b2143dde0523b4f157913c8b1fa1c20bb55"
+  },
+  "baseline_screen": {
+    "car_hacking|timing": {
+      "auc0": 0.46537500000000004,
+      "eligible": false
+    },
+    "car_hacking|sequence": {
+      "auc0": 0.883075,
+      "eligible": true
+    },
+    "car_hacking|payload": {
+      "auc0": 0.89125,
+      "eligible": true
+    },
+    "car_hacking|hybrid": {
+      "auc0": 0.8749374999999999,
+      "eligible": true
+    },
+    "car_hacking|hybrid_timing": {
+      "auc0": 0.8136525000000001,
+      "eligible": true
+    },
+    "car_hacking|hybrid_frequency": {
+      "auc0": 0.8385150000000001,
+      "eligible": true
+    },
+    "car_hacking|hybrid_payload": {
+      "auc0": 0.8769825,
+      "eligible": true
+    },
+    "car_hacking|payload_pct": {
+      "auc0": 0.876375,
+      "eligible": true
+    },
+    "car_hacking|timing_ks": {
+      "auc0": 0.49815,
+      "eligible": false
+    },
+    "car_hacking|timing_gmm": {
+      "auc0": 0.8962999999999999,
+      "eligible": true
+    },
+    "mirgu|timing": {
+      "auc0": 0.54142,
+      "eligible": false
+    },
+    "mirgu|sequence": {
+      "auc0": 0.5397000000000001,
+      "eligible": false
+    },
+    "mirgu|payload": {
+      "auc0": 0.5635600000000001,
+      "eligible": true
+    },
+    "mirgu|hybrid": {
+      "auc0": 0.7959440000000001,
+      "eligible": true
+    },
+    "mirgu|hybrid_timing": {
+      "auc0": 0.6736500000000001,
+      "eligible": true
+    },
+    "mirgu|hybrid_frequency": {
+      "auc0": 0.699686,
+      "eligible": true
+    },
+    "mirgu|hybrid_payload": {
+      "auc0": 0.646314,
+      "eligible": true
+    },
+    "mirgu|payload_pct": {
+      "auc0": 0.57202,
+      "eligible": true
+    },
+    "mirgu|timing_ks": {
+      "auc0": 0.59226,
+      "eligible": true
+    },
+    "mirgu|timing_gmm": {
+      "auc0": 0.54734,
+      "eligible": false
+    },
+    "road|timing": {
+      "auc0": 0.5202199999999999,
+      "eligible": false
+    },
+    "road|sequence": {
+      "auc0": 0.51614,
+      "eligible": false
+    },
+    "road|payload": {
+      "auc0": 0.5303199999999999,
+      "eligible": false
+    },
+    "road|hybrid": {
+      "auc0": 0.651628,
+      "eligible": true
+    },
+    "road|hybrid_timing": {
+      "auc0": 0.39298399999999994,
+      "eligible": false
+    },
+    "road|hybrid_frequency": {
+      "auc0": 0.6154200000000001,
+      "eligible": true
+    },
+    "road|hybrid_payload": {
+      "auc0": 0.6604119999999999,
+      "eligible": true
+    },
+    "road|payload_pct": {
+      "auc0": 0.5089,
+      "eligible": false
+    },
+    "road|timing_ks": {
+      "auc0": 0.49376,
+      "eligible": false
+    },
+    "road|timing_gmm": {
+      "auc0": 0.52098,
+      "eligible": false
+    }
+  },
+  "cells": [
+    {
+      "dataset": "car_hacking",
+      "knob": 1,
+      "canonical_targets": [
+        "timing",
+        "timing_ks",
+        "timing_gmm"
+      ],
+      "eligible_targets": [
+        "timing_gmm"
+      ],
+      "eligible_off_targets": [
+        "sequence",
+        "payload",
+        "hybrid",
+        "hybrid_timing",
+        "hybrid_frequency",
+        "hybrid_payload",
+        "payload_pct"
+      ],
+      "n_targets": 1,
+      "n_off_targets": 7,
+      "status": "computed",
+      "retained_seed_ids": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "n_seeds": 10,
+      "excluded_seed_details": [],
+      "below_DR_total_gate_diagnostics": [],
+      "E_T": {
+        "mean": 0.4652350000000001,
+        "sample_sd": 0.0032543389839139784,
+        "se": 0.0010291123467446237,
+        "ci95_low": 0.4629069861334302,
+        "ci95_high": 0.46756301386657007,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "E_O": {
+        "mean": 0.04745785714285714,
+        "sample_sd": 0.0014407357105850741,
+        "se": 0.00045560063517899953,
+        "ci95_low": 0.04642721690258609,
+        "ci95_high": 0.048488497383128194,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "C": {
+        "mean": 0.41777714285714296,
+        "sample_sd": 0.003864958718497739,
+        "se": 0.0012222072612978407,
+        "ci95_low": 0.4150123179465058,
+        "ci95_high": 0.42054196776778013,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "endpoint_group_normalized_DR": {
+        "mean": 0.9074341153166104,
+        "sample_sd": 0.0027426112646736665,
+        "se": 0.0008672898332803681,
+        "ci95_low": 0.9054721694079847,
+        "ci95_high": 0.9093960612252362,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "per_seed": [
+        {
+          "dataset": "car_hacking",
+          "knob": 1,
+          "seed": 42,
+          "E_T": 0.4664500000000001,
+          "E_O": 0.04671428571428574,
+          "C_target_minus_off": 0.4197357142857143,
+          "endpoint_group_normalized_DR": 0.9089681666968249,
+          "endpoint_original_DR": 0.5878757325603378,
+          "endpoint_total_absolute_response": 0.7934500000000002,
+          "max_grid_total_absolute_response": 0.9226250000000003,
+          "target_probe_magnitudes": {
+            "timing_gmm": 0.4664500000000001
+          },
+          "off_target_probe_magnitudes": {
+            "sequence": 0.0,
+            "payload": 0.0,
+            "hybrid": 0.0026250000000000995,
+            "hybrid_timing": 0.3243750000000001,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_gmm": -0.4664500000000001,
+            "sequence": 0.0,
+            "payload": 0.0,
+            "hybrid": 0.0026250000000000995,
+            "hybrid_timing": -0.3243750000000001,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 1,
+          "seed": 123,
+          "E_T": 0.46755000000000013,
+          "E_O": 0.047028571428571406,
+          "C_target_minus_off": 0.4205214285714287,
+          "endpoint_group_normalized_DR": 0.9086075984508821,
+          "endpoint_original_DR": 0.5868214621901476,
+          "endpoint_total_absolute_response": 0.79675,
+          "max_grid_total_absolute_response": 0.88375,
+          "target_probe_magnitudes": {
+            "timing_gmm": 0.46755000000000013
+          },
+          "off_target_probe_magnitudes": {
+            "sequence": 0.0,
+            "payload": 0.0,
+            "hybrid": 0.0007499999999999174,
+            "hybrid_timing": 0.3284499999999999,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_gmm": -0.46755000000000013,
+            "sequence": 0.0,
+            "payload": 0.0,
+            "hybrid": 0.0007499999999999174,
+            "hybrid_timing": -0.3284499999999999,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 1,
+          "seed": 456,
+          "E_T": 0.4654750000000001,
+          "E_O": 0.04901428571428569,
+          "C_target_minus_off": 0.4164607142857144,
+          "endpoint_group_normalized_DR": 0.9047321546332355,
+          "endpoint_original_DR": 0.5756732523266241,
+          "endpoint_total_absolute_response": 0.8085749999999999,
+          "max_grid_total_absolute_response": 0.932825,
+          "target_probe_magnitudes": {
+            "timing_gmm": 0.4654750000000001
+          },
+          "off_target_probe_magnitudes": {
+            "sequence": 0.0,
+            "payload": 0.0,
+            "hybrid": 0.00029999999999996696,
+            "hybrid_timing": 0.3427999999999999,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_gmm": -0.4654750000000001,
+            "sequence": 0.0,
+            "payload": 0.0,
+            "hybrid": 0.00029999999999996696,
+            "hybrid_timing": -0.3427999999999999,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 1,
+          "seed": 789,
+          "E_T": 0.4611250000000001,
+          "E_O": 0.0470857142857143,
+          "C_target_minus_off": 0.41403928571428583,
+          "endpoint_group_normalized_DR": 0.9073500165145223,
+          "endpoint_original_DR": 0.5831673464225868,
+          "endpoint_total_absolute_response": 0.7907250000000002,
+          "max_grid_total_absolute_response": 0.9192750000000002,
+          "target_probe_magnitudes": {
+            "timing_gmm": 0.4611250000000001
+          },
+          "off_target_probe_magnitudes": {
+            "sequence": 0.0,
+            "payload": 0.0,
+            "hybrid": 0.0009750000000000592,
+            "hybrid_timing": 0.32862500000000006,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_gmm": -0.4611250000000001,
+            "sequence": 0.0,
+            "payload": 0.0,
+            "hybrid": 0.0009750000000000592,
+            "hybrid_timing": -0.32862500000000006,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 1,
+          "seed": 1024,
+          "E_T": 0.4618500000000001,
+          "E_O": 0.046032142857142855,
+          "C_target_minus_off": 0.41581785714285724,
+          "endpoint_group_normalized_DR": 0.9093645179210588,
+          "endpoint_original_DR": 0.5890380384529542,
+          "endpoint_total_absolute_response": 0.7840750000000001,
+          "max_grid_total_absolute_response": 0.9212500000000001,
+          "target_probe_magnitudes": {
+            "timing_gmm": 0.4618500000000001
+          },
+          "off_target_probe_magnitudes": {
+            "sequence": 0.0,
+            "payload": 0.0,
+            "hybrid": 0.0016999999999999238,
+            "hybrid_timing": 0.32052500000000006,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_gmm": -0.4618500000000001,
+            "sequence": 0.0,
+            "payload": 0.0,
+            "hybrid": 0.0016999999999999238,
+            "hybrid_timing": -0.32052500000000006,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 1,
+          "seed": 2048,
+          "E_T": 0.4631250000000001,
+          "E_O": 0.0506535714285714,
+          "C_target_minus_off": 0.4124714285714287,
+          "endpoint_group_normalized_DR": 0.901409723477318,
+          "endpoint_original_DR": 0.5663751987281401,
+          "endpoint_total_absolute_response": 0.8176999999999999,
+          "max_grid_total_absolute_response": 0.9369750000000001,
+          "target_probe_magnitudes": {
+            "timing_gmm": 0.4631250000000001
+          },
+          "off_target_probe_magnitudes": {
+            "sequence": 0.0,
+            "payload": 0.0,
+            "hybrid": 0.001374999999999904,
+            "hybrid_timing": 0.3531999999999999,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_gmm": -0.4631250000000001,
+            "sequence": 0.0,
+            "payload": 0.0,
+            "hybrid": 0.001374999999999904,
+            "hybrid_timing": -0.3531999999999999,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 1,
+          "seed": 3333,
+          "E_T": 0.4642500000000001,
+          "E_O": 0.04675,
+          "C_target_minus_off": 0.4175000000000001,
+          "endpoint_group_normalized_DR": 0.9085127201565558,
+          "endpoint_original_DR": 0.5865445356917246,
+          "endpoint_total_absolute_response": 0.7915000000000001,
+          "max_grid_total_absolute_response": 0.9209500000000002,
+          "target_probe_magnitudes": {
+            "timing_gmm": 0.4642500000000001
+          },
+          "off_target_probe_magnitudes": {
+            "sequence": 0.0,
+            "payload": 0.0,
+            "hybrid": 0.0014250000000000096,
+            "hybrid_timing": 0.325825,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_gmm": -0.4642500000000001,
+            "sequence": 0.0,
+            "payload": 0.0,
+            "hybrid": 0.0014250000000000096,
+            "hybrid_timing": -0.325825,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 1,
+          "seed": 4096,
+          "E_T": 0.4721750000000001,
+          "E_O": 0.045960714285714264,
+          "C_target_minus_off": 0.4262142857142859,
+          "endpoint_group_normalized_DR": 0.911295992500586,
+          "endpoint_original_DR": 0.5947537473233406,
+          "endpoint_total_absolute_response": 0.7939,
+          "max_grid_total_absolute_response": 0.9414750000000001,
+          "target_probe_magnitudes": {
+            "timing_gmm": 0.4721750000000001
+          },
+          "off_target_probe_magnitudes": {
+            "sequence": 0.0,
+            "payload": 0.0,
+            "hybrid": 0.0006499999999999284,
+            "hybrid_timing": 0.32107499999999994,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_gmm": -0.4721750000000001,
+            "sequence": 0.0,
+            "payload": 0.0,
+            "hybrid": 0.0006499999999999284,
+            "hybrid_timing": -0.32107499999999994,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 1,
+          "seed": 5555,
+          "E_T": 0.46697500000000014,
+          "E_O": 0.04806071428571428,
+          "C_target_minus_off": 0.41891428571428585,
+          "endpoint_group_normalized_DR": 0.9066846959295473,
+          "endpoint_original_DR": 0.5812484441125219,
+          "endpoint_total_absolute_response": 0.8034000000000001,
+          "max_grid_total_absolute_response": 0.9498000000000001,
+          "target_probe_magnitudes": {
+            "timing_gmm": 0.46697500000000014
+          },
+          "off_target_probe_magnitudes": {
+            "sequence": 0.0,
+            "payload": 0.0,
+            "hybrid": 0.0032999999999999696,
+            "hybrid_timing": 0.333125,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_gmm": -0.46697500000000014,
+            "sequence": 0.0,
+            "payload": 0.0,
+            "hybrid": 0.0032999999999999696,
+            "hybrid_timing": -0.333125,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 1,
+          "seed": 7777,
+          "E_T": 0.4633750000000001,
+          "E_O": 0.04727857142857144,
+          "C_target_minus_off": 0.41609642857142864,
+          "endpoint_group_normalized_DR": 0.9074155668855739,
+          "endpoint_original_DR": 0.5833569382809304,
+          "endpoint_total_absolute_response": 0.7943250000000002,
+          "max_grid_total_absolute_response": 1.0462500000000001,
+          "target_probe_magnitudes": {
+            "timing_gmm": 0.4633750000000001
+          },
+          "off_target_probe_magnitudes": {
+            "sequence": 0.0,
+            "payload": 0.0,
+            "hybrid": 0.0006500000000000394,
+            "hybrid_timing": 0.33030000000000004,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_gmm": -0.4633750000000001,
+            "sequence": 0.0,
+            "payload": 0.0,
+            "hybrid": -0.0006500000000000394,
+            "hybrid_timing": -0.33030000000000004,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "car_hacking",
+      "knob": 2,
+      "canonical_targets": [
+        "sequence"
+      ],
+      "eligible_targets": [
+        "sequence"
+      ],
+      "eligible_off_targets": [
+        "payload",
+        "hybrid",
+        "hybrid_timing",
+        "hybrid_frequency",
+        "hybrid_payload",
+        "payload_pct",
+        "timing_gmm"
+      ],
+      "n_targets": 1,
+      "n_off_targets": 7,
+      "status": "computed",
+      "retained_seed_ids": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "n_seeds": 10,
+      "excluded_seed_details": [],
+      "below_DR_total_gate_diagnostics": [],
+      "E_T": {
+        "mean": 0.12098249999999995,
+        "sample_sd": 0.023902850393717586,
+        "se": 0.007558744981440007,
+        "ci95_low": 0.10388343089804797,
+        "ci95_high": 0.13808156910195193,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "E_O": {
+        "mean": 0.052990000000000016,
+        "sample_sd": 0.0020852418469066614,
+        "se": 0.0006594113708521187,
+        "ci95_low": 0.05149830784415946,
+        "ci95_high": 0.054481692155840575,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "C": {
+        "mean": 0.06799249999999994,
+        "sample_sd": 0.024970146827121925,
+        "se": 0.0078962537482532,
+        "ci95_low": 0.05012993302367544,
+        "ci95_high": 0.08585506697632445,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "endpoint_group_normalized_DR": {
+        "mean": 0.6898793807206867,
+        "sample_sd": 0.04776116877166287,
+        "se": 0.015103407703016113,
+        "ci95_low": 0.655713098801803,
+        "ci95_high": 0.7240456626395704,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "per_seed": [
+        {
+          "dataset": "car_hacking",
+          "knob": 2,
+          "seed": 42,
+          "E_T": 0.11285,
+          "E_O": 0.05455000000000002,
+          "C_target_minus_off": 0.058299999999999984,
+          "endpoint_group_normalized_DR": 0.6741338112305854,
+          "endpoint_original_DR": 0.22811805134424898,
+          "endpoint_total_absolute_response": 0.49470000000000014,
+          "max_grid_total_absolute_response": 0.49507500000000004,
+          "target_probe_magnitudes": {
+            "sequence": 0.11285
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.002775000000000083,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.028450000000000086,
+            "hybrid_payload": 0.0010749999999999371,
+            "payload_pct": 0.0,
+            "timing_gmm": 0.34955
+          },
+          "signed_endpoint_changes": {
+            "sequence": -0.11285,
+            "payload": 0.0,
+            "hybrid": 0.002775000000000083,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.028450000000000086,
+            "hybrid_payload": 0.0010749999999999371,
+            "payload_pct": 0.0,
+            "timing_gmm": -0.34955
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 2,
+          "seed": 123,
+          "E_T": 0.09409999999999996,
+          "E_O": 0.05013571428571427,
+          "C_target_minus_off": 0.04396428571428569,
+          "endpoint_group_normalized_DR": 0.6524042985192888,
+          "endpoint_original_DR": 0.21143691720031457,
+          "endpoint_total_absolute_response": 0.44504999999999983,
+          "max_grid_total_absolute_response": 0.4703749999999999,
+          "target_probe_magnitudes": {
+            "sequence": 0.09409999999999996
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.002749999999999919,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0013999999999999568,
+            "hybrid_payload": 0.0016499999999999293,
+            "payload_pct": 0.0,
+            "timing_gmm": 0.34515000000000007
+          },
+          "signed_endpoint_changes": {
+            "sequence": -0.09409999999999996,
+            "payload": 0.0,
+            "hybrid": 0.002749999999999919,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0013999999999999568,
+            "hybrid_payload": 0.0016499999999999293,
+            "payload_pct": 0.0,
+            "timing_gmm": -0.34515000000000007
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 2,
+          "seed": 456,
+          "E_T": 0.08409999999999995,
+          "E_O": 0.05526071428571427,
+          "C_target_minus_off": 0.028839285714285685,
+          "endpoint_group_normalized_DR": 0.6034699264498602,
+          "endpoint_original_DR": 0.17858470032383073,
+          "endpoint_total_absolute_response": 0.4709249999999998,
+          "max_grid_total_absolute_response": 0.4724499999999997,
+          "target_probe_magnitudes": {
+            "sequence": 0.08409999999999995
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.0008749999999999591,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.03192499999999998,
+            "hybrid_payload": 0.0015999999999998238,
+            "payload_pct": 0.0,
+            "timing_gmm": 0.3524250000000001
+          },
+          "signed_endpoint_changes": {
+            "sequence": -0.08409999999999995,
+            "payload": 0.0,
+            "hybrid": 0.0008749999999999591,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.03192499999999998,
+            "hybrid_payload": 0.0015999999999998238,
+            "payload_pct": 0.0,
+            "timing_gmm": -0.3524250000000001
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 2,
+          "seed": 789,
+          "E_T": 0.1329999999999999,
+          "E_O": 0.05411785714285717,
+          "C_target_minus_off": 0.07888214285714273,
+          "endpoint_group_normalized_DR": 0.7107819746912754,
+          "endpoint_original_DR": 0.2598544424363794,
+          "endpoint_total_absolute_response": 0.5118250000000001,
+          "max_grid_total_absolute_response": 0.5129750000000001,
+          "target_probe_magnitudes": {
+            "sequence": 0.1329999999999999
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.003149999999999986,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.02740000000000009,
+            "hybrid_payload": 0.0016249999999999876,
+            "payload_pct": 0.0,
+            "timing_gmm": 0.3466500000000001
+          },
+          "signed_endpoint_changes": {
+            "sequence": -0.1329999999999999,
+            "payload": 0.0,
+            "hybrid": 0.003149999999999986,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.02740000000000009,
+            "hybrid_payload": 0.0016249999999999876,
+            "payload_pct": 0.0,
+            "timing_gmm": -0.3466500000000001
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 2,
+          "seed": 1024,
+          "E_T": 0.11667499999999986,
+          "E_O": 0.05355,
+          "C_target_minus_off": 0.06312499999999986,
+          "endpoint_group_normalized_DR": 0.6854163606990745,
+          "endpoint_original_DR": 0.2373734804943795,
+          "endpoint_total_absolute_response": 0.4915249999999999,
+          "max_grid_total_absolute_response": 0.49497499999999983,
+          "target_probe_magnitudes": {
+            "sequence": 0.11667499999999986
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.003149999999999875,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.028100000000000014,
+            "hybrid_payload": 0.0018000000000000238,
+            "payload_pct": 0.0,
+            "timing_gmm": 0.3418000000000001
+          },
+          "signed_endpoint_changes": {
+            "sequence": -0.11667499999999986,
+            "payload": 0.0,
+            "hybrid": 0.003149999999999875,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.028100000000000014,
+            "hybrid_payload": 0.0018000000000000238,
+            "payload_pct": 0.0,
+            "timing_gmm": -0.3418000000000001
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 2,
+          "seed": 2048,
+          "E_T": 0.15849999999999997,
+          "E_O": 0.050464285714285725,
+          "C_target_minus_off": 0.10803571428571425,
+          "endpoint_group_normalized_DR": 0.7585028200307639,
+          "endpoint_original_DR": 0.3097215437225207,
+          "endpoint_total_absolute_response": 0.51175,
+          "max_grid_total_absolute_response": 0.5385250000000001,
+          "target_probe_magnitudes": {
+            "sequence": 0.15849999999999997
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.0022999999999999687,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0008999999999999009,
+            "hybrid_payload": 0.0022000000000000908,
+            "payload_pct": 0.0,
+            "timing_gmm": 0.3478500000000001
+          },
+          "signed_endpoint_changes": {
+            "sequence": -0.15849999999999997,
+            "payload": 0.0,
+            "hybrid": 0.0022999999999999687,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": -0.0008999999999999009,
+            "hybrid_payload": 0.0022000000000000908,
+            "payload_pct": 0.0,
+            "timing_gmm": -0.3478500000000001
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 2,
+          "seed": 3333,
+          "E_T": 0.12619999999999998,
+          "E_O": 0.05318928571428573,
+          "C_target_minus_off": 0.07301071428571425,
+          "endpoint_group_normalized_DR": 0.703497979255012,
+          "endpoint_original_DR": 0.25314678300987903,
+          "endpoint_total_absolute_response": 0.4985250000000001,
+          "max_grid_total_absolute_response": 0.5006250000000001,
+          "target_probe_magnitudes": {
+            "sequence": 0.12619999999999998
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.001574999999999882,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.02715000000000012,
+            "hybrid_payload": 0.001774999999999971,
+            "payload_pct": 0.0,
+            "timing_gmm": 0.34182500000000016
+          },
+          "signed_endpoint_changes": {
+            "sequence": -0.12619999999999998,
+            "payload": 0.0,
+            "hybrid": 0.001574999999999882,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.02715000000000012,
+            "hybrid_payload": 0.001774999999999971,
+            "payload_pct": 0.0,
+            "timing_gmm": -0.34182500000000016
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 2,
+          "seed": 4096,
+          "E_T": 0.14800000000000002,
+          "E_O": 0.0497214285714286,
+          "C_target_minus_off": 0.09827857142857142,
+          "endpoint_group_normalized_DR": 0.7485278711029225,
+          "endpoint_original_DR": 0.2983570204616469,
+          "endpoint_total_absolute_response": 0.4960500000000002,
+          "max_grid_total_absolute_response": 0.5256750000000002,
+          "target_probe_magnitudes": {
+            "sequence": 0.14800000000000002
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.001475000000000004,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0014000000000000679,
+            "hybrid_payload": 0.0008250000000000757,
+            "payload_pct": 0.0,
+            "timing_gmm": 0.34435000000000004
+          },
+          "signed_endpoint_changes": {
+            "sequence": -0.14800000000000002,
+            "payload": 0.0,
+            "hybrid": 0.001475000000000004,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0014000000000000679,
+            "hybrid_payload": 0.0008250000000000757,
+            "payload_pct": 0.0,
+            "timing_gmm": -0.34435000000000004
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 2,
+          "seed": 5555,
+          "E_T": 0.13622499999999993,
+          "E_O": 0.054000000000000034,
+          "C_target_minus_off": 0.0822249999999999,
+          "endpoint_group_normalized_DR": 0.7161256406886579,
+          "endpoint_original_DR": 0.264913218921678,
+          "endpoint_total_absolute_response": 0.5142250000000002,
+          "max_grid_total_absolute_response": 0.5177750000000003,
+          "target_probe_magnitudes": {
+            "sequence": 0.13622499999999993
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.003850000000000131,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.02587499999999998,
+            "hybrid_payload": 0.0017000000000000348,
+            "payload_pct": 0.0,
+            "timing_gmm": 0.3465750000000001
+          },
+          "signed_endpoint_changes": {
+            "sequence": -0.13622499999999993,
+            "payload": 0.0,
+            "hybrid": 0.003850000000000131,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.02587499999999998,
+            "hybrid_payload": 0.0017000000000000348,
+            "payload_pct": 0.0,
+            "timing_gmm": -0.3465750000000001
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 2,
+          "seed": 7777,
+          "E_T": 0.1001749999999999,
+          "E_O": 0.05491071428571429,
+          "C_target_minus_off": 0.04526428571428561,
+          "endpoint_group_normalized_DR": 0.645933124539425,
+          "endpoint_original_DR": 0.20673821071096876,
+          "endpoint_total_absolute_response": 0.4845499999999999,
+          "max_grid_total_absolute_response": 0.48487499999999983,
+          "target_probe_magnitudes": {
+            "sequence": 0.1001749999999999
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.004275000000000029,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.029675000000000007,
+            "hybrid_payload": 0.0017499999999999183,
+            "payload_pct": 0.0,
+            "timing_gmm": 0.34867500000000007
+          },
+          "signed_endpoint_changes": {
+            "sequence": -0.1001749999999999,
+            "payload": 0.0,
+            "hybrid": 0.004275000000000029,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.029675000000000007,
+            "hybrid_payload": 0.0017499999999999183,
+            "payload_pct": 0.0,
+            "timing_gmm": -0.34867500000000007
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "car_hacking",
+      "knob": 3,
+      "canonical_targets": [
+        "timing",
+        "timing_ks",
+        "timing_gmm"
+      ],
+      "eligible_targets": [
+        "timing_gmm"
+      ],
+      "eligible_off_targets": [
+        "sequence",
+        "payload",
+        "hybrid",
+        "hybrid_timing",
+        "hybrid_frequency",
+        "hybrid_payload",
+        "payload_pct"
+      ],
+      "n_targets": 1,
+      "n_off_targets": 7,
+      "status": "not_evaluable",
+      "reason": "K3 is inapplicable to the evaluated Car-Hacking training trace; no archived K3 grid"
+    },
+    {
+      "dataset": "car_hacking",
+      "knob": 4,
+      "canonical_targets": [
+        "payload"
+      ],
+      "eligible_targets": [
+        "payload"
+      ],
+      "eligible_off_targets": [
+        "sequence",
+        "hybrid",
+        "hybrid_timing",
+        "hybrid_frequency",
+        "hybrid_payload",
+        "payload_pct",
+        "timing_gmm"
+      ],
+      "n_targets": 1,
+      "n_off_targets": 7,
+      "status": "computed",
+      "retained_seed_ids": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "n_seeds": 10,
+      "excluded_seed_details": [],
+      "below_DR_total_gate_diagnostics": [],
+      "E_T": {
+        "mean": 0.14317500000000005,
+        "sample_sd": 5.2704627669467185e-05,
+        "se": 1.666666666666483e-05,
+        "ci95_low": 0.14313729738061914,
+        "ci95_high": 0.14321270261938096,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "E_O": {
+        "mean": 0.10677214285714287,
+        "sample_sd": 0.009163014857013005,
+        "se": 0.002897599718212318,
+        "ci95_low": 0.10021731689950486,
+        "ci95_high": 0.11332696881478088,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "C": {
+        "mean": 0.036402857142857195,
+        "sample_sd": 0.009174246217035676,
+        "se": 0.0029011513861016184,
+        "ci95_low": 0.02983999675426332,
+        "ci95_high": 0.04296571753145107,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "endpoint_group_normalized_DR": {
+        "mean": 0.5735377263715107,
+        "sample_sd": 0.021767689082678125,
+        "se": 0.006883547689964415,
+        "ci95_low": 0.5579660596588099,
+        "ci95_high": 0.5891093930842115,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "per_seed": [
+        {
+          "dataset": "car_hacking",
+          "knob": 4,
+          "seed": 42,
+          "E_T": 0.14312500000000006,
+          "E_O": 0.11174285714285712,
+          "C_target_minus_off": 0.03138214285714294,
+          "endpoint_group_normalized_DR": 0.561565517144739,
+          "endpoint_original_DR": 0.15467538432442665,
+          "endpoint_total_absolute_response": 0.9253249999999998,
+          "max_grid_total_absolute_response": 1.041175,
+          "target_probe_magnitudes": {
+            "payload": 0.14312500000000006
+          },
+          "off_target_probe_magnitudes": {
+            "sequence": 0.0,
+            "hybrid": 0.07137499999999986,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.5647,
+            "payload_pct": 0.14612499999999995,
+            "timing_gmm": 0.0
+          },
+          "signed_endpoint_changes": {
+            "payload": -0.14312500000000006,
+            "sequence": 0.0,
+            "hybrid": -0.07137499999999986,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": -0.5647,
+            "payload_pct": -0.14612499999999995,
+            "timing_gmm": 0.0
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 4,
+          "seed": 123,
+          "E_T": 0.14312500000000006,
+          "E_O": 0.11089642857142856,
+          "C_target_minus_off": 0.032228571428571495,
+          "endpoint_group_normalized_DR": 0.563436717937182,
+          "endpoint_original_DR": 0.15567217750706988,
+          "endpoint_total_absolute_response": 0.9194,
+          "max_grid_total_absolute_response": 1.0343,
+          "target_probe_magnitudes": {
+            "payload": 0.14312500000000006
+          },
+          "off_target_probe_magnitudes": {
+            "sequence": 0.0,
+            "hybrid": 0.14695000000000003,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.47112499999999996,
+            "payload_pct": 0.1582,
+            "timing_gmm": 0.0
+          },
+          "signed_endpoint_changes": {
+            "payload": -0.14312500000000006,
+            "sequence": 0.0,
+            "hybrid": -0.14695000000000003,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": -0.47112499999999996,
+            "payload_pct": -0.1582,
+            "timing_gmm": 0.0
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 4,
+          "seed": 456,
+          "E_T": 0.14312500000000006,
+          "E_O": 0.10670714285714288,
+          "C_target_minus_off": 0.03641785714285718,
+          "endpoint_group_normalized_DR": 0.5728846511228969,
+          "endpoint_original_DR": 0.1608010560907789,
+          "endpoint_total_absolute_response": 0.8900750000000002,
+          "max_grid_total_absolute_response": 0.9962750000000001,
+          "target_probe_magnitudes": {
+            "payload": 0.14312500000000006
+          },
+          "off_target_probe_magnitudes": {
+            "sequence": 0.0,
+            "hybrid": 0.09757500000000008,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.4973000000000001,
+            "payload_pct": 0.15207499999999996,
+            "timing_gmm": 0.0
+          },
+          "signed_endpoint_changes": {
+            "payload": -0.14312500000000006,
+            "sequence": 0.0,
+            "hybrid": -0.09757500000000008,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": -0.4973000000000001,
+            "payload_pct": -0.15207499999999996,
+            "timing_gmm": 0.0
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 4,
+          "seed": 789,
+          "E_T": 0.14322500000000005,
+          "E_O": 0.11324642857142853,
+          "C_target_minus_off": 0.02997857142857152,
+          "endpoint_group_normalized_DR": 0.5584442711524538,
+          "endpoint_original_DR": 0.15302633687697,
+          "endpoint_total_absolute_response": 0.9359499999999997,
+          "max_grid_total_absolute_response": 0.9671249999999999,
+          "target_probe_magnitudes": {
+            "payload": 0.14322500000000005
+          },
+          "off_target_probe_magnitudes": {
+            "sequence": 0.0,
+            "hybrid": 0.18174999999999986,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.4636499999999999,
+            "payload_pct": 0.14732499999999993,
+            "timing_gmm": 0.0
+          },
+          "signed_endpoint_changes": {
+            "payload": -0.14322500000000005,
+            "sequence": 0.0,
+            "hybrid": -0.18174999999999986,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": -0.4636499999999999,
+            "payload_pct": -0.14732499999999993,
+            "timing_gmm": 0.0
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 4,
+          "seed": 1024,
+          "E_T": 0.14312500000000006,
+          "E_O": 0.09887857142857144,
+          "C_target_minus_off": 0.04424642857142862,
+          "endpoint_group_normalized_DR": 0.5914168917223773,
+          "endpoint_original_DR": 0.17135075274610162,
+          "endpoint_total_absolute_response": 0.8352750000000001,
+          "max_grid_total_absolute_response": 0.9074250000000001,
+          "target_probe_magnitudes": {
+            "payload": 0.14312500000000006
+          },
+          "off_target_probe_magnitudes": {
+            "sequence": 0.0,
+            "hybrid": 0.11992500000000006,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.43179999999999996,
+            "payload_pct": 0.14042500000000002,
+            "timing_gmm": 0.0
+          },
+          "signed_endpoint_changes": {
+            "payload": -0.14312500000000006,
+            "sequence": 0.0,
+            "hybrid": -0.11992500000000006,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": -0.43179999999999996,
+            "payload_pct": -0.14042500000000002,
+            "timing_gmm": 0.0
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 4,
+          "seed": 2048,
+          "E_T": 0.14322500000000005,
+          "E_O": 0.10425357142857142,
+          "C_target_minus_off": 0.03897142857142863,
+          "endpoint_group_normalized_DR": 0.5787369757843392,
+          "endpoint_original_DR": 0.16406071019473087,
+          "endpoint_total_absolute_response": 0.873,
+          "max_grid_total_absolute_response": 0.938675,
+          "target_probe_magnitudes": {
+            "payload": 0.14322500000000005
+          },
+          "off_target_probe_magnitudes": {
+            "sequence": 0.0,
+            "hybrid": 0.16690000000000005,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.4114,
+            "payload_pct": 0.15147499999999992,
+            "timing_gmm": 0.0
+          },
+          "signed_endpoint_changes": {
+            "payload": -0.14322500000000005,
+            "sequence": 0.0,
+            "hybrid": -0.16690000000000005,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": -0.4114,
+            "payload_pct": -0.15147499999999992,
+            "timing_gmm": 0.0
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 4,
+          "seed": 3333,
+          "E_T": 0.14322500000000005,
+          "E_O": 0.1020107142857143,
+          "C_target_minus_off": 0.041214285714285745,
+          "endpoint_group_normalized_DR": 0.5840299420382723,
+          "endpoint_original_DR": 0.1670652047124694,
+          "endpoint_total_absolute_response": 0.8573000000000002,
+          "max_grid_total_absolute_response": 0.9750000000000001,
+          "target_probe_magnitudes": {
+            "payload": 0.14322500000000005
+          },
+          "off_target_probe_magnitudes": {
+            "sequence": 0.0,
+            "hybrid": 0.061875000000000124,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.501625,
+            "payload_pct": 0.15057500000000001,
+            "timing_gmm": 0.0
+          },
+          "signed_endpoint_changes": {
+            "payload": -0.14322500000000005,
+            "sequence": 0.0,
+            "hybrid": -0.061875000000000124,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": -0.501625,
+            "payload_pct": -0.15057500000000001,
+            "timing_gmm": 0.0
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 4,
+          "seed": 4096,
+          "E_T": 0.14312500000000006,
+          "E_O": 0.11477857142857142,
+          "C_target_minus_off": 0.028346428571428633,
+          "endpoint_group_normalized_DR": 0.5549554789303867,
+          "endpoint_original_DR": 0.15120302141932762,
+          "endpoint_total_absolute_response": 0.946575,
+          "max_grid_total_absolute_response": 1.0564749999999998,
+          "target_probe_magnitudes": {
+            "payload": 0.14312500000000006
+          },
+          "off_target_probe_magnitudes": {
+            "sequence": 0.0,
+            "hybrid": 0.08510000000000006,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.5726249999999999,
+            "payload_pct": 0.145725,
+            "timing_gmm": 0.0
+          },
+          "signed_endpoint_changes": {
+            "payload": -0.14312500000000006,
+            "sequence": 0.0,
+            "hybrid": -0.08510000000000006,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": -0.5726249999999999,
+            "payload_pct": -0.145725,
+            "timing_gmm": 0.0
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 4,
+          "seed": 5555,
+          "E_T": 0.14322500000000005,
+          "E_O": 0.118125,
+          "C_target_minus_off": 0.025100000000000053,
+          "endpoint_group_normalized_DR": 0.5480198966902622,
+          "endpoint_original_DR": 0.1476394186166375,
+          "endpoint_total_absolute_response": 0.9701,
+          "max_grid_total_absolute_response": 0.978275,
+          "target_probe_magnitudes": {
+            "payload": 0.14322500000000005
+          },
+          "off_target_probe_magnitudes": {
+            "sequence": 0.0,
+            "hybrid": 0.19189999999999996,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.47937499999999994,
+            "payload_pct": 0.15560000000000007,
+            "timing_gmm": 0.0
+          },
+          "signed_endpoint_changes": {
+            "payload": -0.14322500000000005,
+            "sequence": 0.0,
+            "hybrid": -0.19189999999999996,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": -0.47937499999999994,
+            "payload_pct": -0.15560000000000007,
+            "timing_gmm": 0.0
+          }
+        },
+        {
+          "dataset": "car_hacking",
+          "knob": 4,
+          "seed": 7777,
+          "E_T": 0.14322500000000005,
+          "E_O": 0.08708214285714287,
+          "C_target_minus_off": 0.056142857142857175,
+          "endpoint_group_normalized_DR": 0.6218869211921968,
+          "endpoint_original_DR": 0.1902563761955367,
+          "endpoint_total_absolute_response": 0.7528000000000001,
+          "max_grid_total_absolute_response": 0.8361250000000001,
+          "target_probe_magnitudes": {
+            "payload": 0.14322500000000005
+          },
+          "off_target_probe_magnitudes": {
+            "sequence": 0.0,
+            "hybrid": 0.11050000000000004,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.34735000000000005,
+            "payload_pct": 0.151725,
+            "timing_gmm": 0.0
+          },
+          "signed_endpoint_changes": {
+            "payload": -0.14322500000000005,
+            "sequence": 0.0,
+            "hybrid": -0.11050000000000004,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": -0.34735000000000005,
+            "payload_pct": -0.151725,
+            "timing_gmm": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "car_hacking",
+      "knob": 5,
+      "canonical_targets": [],
+      "eligible_targets": [],
+      "eligible_off_targets": [
+        "sequence",
+        "payload",
+        "hybrid",
+        "hybrid_timing",
+        "hybrid_frequency",
+        "hybrid_payload",
+        "payload_pct",
+        "timing_gmm"
+      ],
+      "n_targets": 0,
+      "n_off_targets": 8,
+      "status": "not_evaluable",
+      "reason": "No predefined target set for K5"
+    },
+    {
+      "dataset": "mirgu",
+      "knob": 1,
+      "canonical_targets": [
+        "timing",
+        "timing_ks",
+        "timing_gmm"
+      ],
+      "eligible_targets": [
+        "timing_ks"
+      ],
+      "eligible_off_targets": [
+        "payload",
+        "hybrid",
+        "hybrid_timing",
+        "hybrid_frequency",
+        "hybrid_payload",
+        "payload_pct"
+      ],
+      "n_targets": 1,
+      "n_off_targets": 6,
+      "status": "computed",
+      "retained_seed_ids": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "n_seeds": 10,
+      "excluded_seed_details": [],
+      "below_DR_total_gate_diagnostics": [],
+      "E_T": {
+        "mean": 0.09968000000000002,
+        "sample_sd": 0.005992484181595038,
+        "se": 0.001894989885637038,
+        "ci95_low": 0.09539323505667012,
+        "ci95_high": 0.10396676494332992,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "E_O": {
+        "mean": 0.03277566666666666,
+        "sample_sd": 0.004280769242629424,
+        "se": 0.0013536980944302938,
+        "ci95_low": 0.029713388826009227,
+        "ci95_high": 0.035837944507324096,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "C": {
+        "mean": 0.06690433333333337,
+        "sample_sd": 0.006951835897493482,
+        "se": 0.0021983635355800235,
+        "ci95_low": 0.06193128951476376,
+        "ci95_high": 0.07187737715190298,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "endpoint_group_normalized_DR": {
+        "mean": 0.7528546694279064,
+        "sample_sd": 0.024688304406330117,
+        "se": 0.007807127349157428,
+        "ci95_low": 0.7351937203736958,
+        "ci95_high": 0.7705156184821169,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "per_seed": [
+        {
+          "dataset": "mirgu",
+          "knob": 1,
+          "seed": 42,
+          "E_T": 0.10120000000000007,
+          "E_O": 0.02901999999999999,
+          "C_target_minus_off": 0.07218000000000008,
+          "endpoint_group_normalized_DR": 0.7771463676854555,
+          "endpoint_original_DR": 0.36757227952927524,
+          "endpoint_total_absolute_response": 0.27532,
+          "max_grid_total_absolute_response": 0.28266000000000013,
+          "target_probe_magnitudes": {
+            "timing_ks": 0.10120000000000007
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.0014799999999999258,
+            "hybrid_timing": 0.17264000000000002,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_ks": -0.10120000000000007,
+            "payload": 0.0,
+            "hybrid": 0.0014799999999999258,
+            "hybrid_timing": -0.17264000000000002,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 1,
+          "seed": 123,
+          "E_T": 0.10887999999999998,
+          "E_O": 0.03319333333333333,
+          "C_target_minus_off": 0.07568666666666665,
+          "endpoint_group_normalized_DR": 0.7663647881375816,
+          "endpoint_original_DR": 0.3534605895338267,
+          "endpoint_total_absolute_response": 0.30804,
+          "max_grid_total_absolute_response": 0.32897999999999994,
+          "target_probe_magnitudes": {
+            "timing_ks": 0.10887999999999998
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.019499999999999962,
+            "hybrid_timing": 0.17966000000000004,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_ks": -0.10887999999999998,
+            "payload": 0.0,
+            "hybrid": -0.019499999999999962,
+            "hybrid_timing": -0.17966000000000004,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 1,
+          "seed": 456,
+          "E_T": 0.10287999999999997,
+          "E_O": 0.030899999999999966,
+          "C_target_minus_off": 0.07198,
+          "endpoint_group_normalized_DR": 0.7690237703692632,
+          "endpoint_original_DR": 0.3568752601637299,
+          "endpoint_total_absolute_response": 0.28827999999999976,
+          "max_grid_total_absolute_response": 0.28827999999999976,
+          "target_probe_magnitudes": {
+            "timing_ks": 0.10287999999999997
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.012139999999999818,
+            "hybrid_timing": 0.17325999999999997,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_ks": -0.10287999999999997,
+            "payload": 0.0,
+            "hybrid": -0.012139999999999818,
+            "hybrid_timing": -0.17325999999999997,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 1,
+          "seed": 789,
+          "E_T": 0.09281999999999996,
+          "E_O": 0.032370000000000045,
+          "C_target_minus_off": 0.060449999999999914,
+          "endpoint_group_normalized_DR": 0.7414330218068532,
+          "endpoint_original_DR": 0.3233695652173909,
+          "endpoint_total_absolute_response": 0.28704000000000024,
+          "max_grid_total_absolute_response": 0.2911600000000003,
+          "target_probe_magnitudes": {
+            "timing_ks": 0.09281999999999996
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.0209600000000002,
+            "hybrid_timing": 0.17326000000000008,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_ks": -0.09281999999999996,
+            "payload": 0.0,
+            "hybrid": -0.0209600000000002,
+            "hybrid_timing": -0.17326000000000008,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 1,
+          "seed": 1024,
+          "E_T": 0.09443999999999997,
+          "E_O": 0.029933333333333312,
+          "C_target_minus_off": 0.06450666666666666,
+          "endpoint_group_normalized_DR": 0.7593267581475129,
+          "endpoint_original_DR": 0.34462122317909805,
+          "endpoint_total_absolute_response": 0.27403999999999984,
+          "max_grid_total_absolute_response": 0.2904399999999998,
+          "target_probe_magnitudes": {
+            "timing_ks": 0.09443999999999997
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.010979999999999879,
+            "hybrid_timing": 0.16862,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_ks": -0.09443999999999997,
+            "payload": 0.0,
+            "hybrid": -0.010979999999999879,
+            "hybrid_timing": -0.16862,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 1,
+          "seed": 2048,
+          "E_T": 0.10318000000000005,
+          "E_O": 0.042766666666666696,
+          "C_target_minus_off": 0.060413333333333354,
+          "endpoint_group_normalized_DR": 0.7069705828613191,
+          "endpoint_original_DR": 0.28678636944799596,
+          "endpoint_total_absolute_response": 0.3597800000000002,
+          "max_grid_total_absolute_response": 0.3597800000000002,
+          "target_probe_magnitudes": {
+            "timing_ks": 0.10318000000000005
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.07448000000000021,
+            "hybrid_timing": 0.18211999999999995,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_ks": -0.10318000000000005,
+            "payload": 0.0,
+            "hybrid": -0.07448000000000021,
+            "hybrid_timing": -0.18211999999999995,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 1,
+          "seed": 3333,
+          "E_T": 0.09776000000000007,
+          "E_O": 0.03283999999999998,
+          "C_target_minus_off": 0.06492000000000009,
+          "endpoint_group_normalized_DR": 0.7485451761102606,
+          "endpoint_original_DR": 0.331614654002714,
+          "endpoint_total_absolute_response": 0.29479999999999995,
+          "max_grid_total_absolute_response": 0.29816,
+          "target_probe_magnitudes": {
+            "timing_ks": 0.09776000000000007
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.01851999999999987,
+            "hybrid_timing": 0.17852,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_ks": -0.09776000000000007,
+            "payload": 0.0,
+            "hybrid": -0.01851999999999987,
+            "hybrid_timing": -0.17852,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 1,
+          "seed": 4096,
+          "E_T": 0.09477999999999998,
+          "E_O": 0.028376666666666623,
+          "C_target_minus_off": 0.06640333333333336,
+          "endpoint_group_normalized_DR": 0.7695888705442935,
+          "endpoint_original_DR": 0.35760639903410835,
+          "endpoint_total_absolute_response": 0.2650399999999997,
+          "max_grid_total_absolute_response": 0.2907799999999998,
+          "target_probe_magnitudes": {
+            "timing_ks": 0.09477999999999998
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.011419999999999764,
+            "hybrid_timing": 0.15883999999999998,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_ks": -0.09477999999999998,
+            "payload": 0.0,
+            "hybrid": 0.011419999999999764,
+            "hybrid_timing": -0.15883999999999998,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 1,
+          "seed": 5555,
+          "E_T": 0.09300000000000008,
+          "E_O": 0.03698666666666665,
+          "C_target_minus_off": 0.056013333333333436,
+          "endpoint_group_normalized_DR": 0.7154579956918662,
+          "endpoint_original_DR": 0.2953130953893055,
+          "endpoint_total_absolute_response": 0.31492,
+          "max_grid_total_absolute_response": 0.32707999999999987,
+          "target_probe_magnitudes": {
+            "timing_ks": 0.09300000000000008
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.04183999999999988,
+            "hybrid_timing": 0.18008000000000002,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_ks": -0.09300000000000008,
+            "payload": 0.0,
+            "hybrid": -0.04183999999999988,
+            "hybrid_timing": -0.18008000000000002,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 1,
+          "seed": 7777,
+          "E_T": 0.10786000000000007,
+          "E_O": 0.03137000000000001,
+          "C_target_minus_off": 0.07649000000000006,
+          "endpoint_group_normalized_DR": 0.7746893629246571,
+          "endpoint_original_DR": 0.3642934342069712,
+          "endpoint_total_absolute_response": 0.2960800000000001,
+          "max_grid_total_absolute_response": 0.3034800000000001,
+          "target_probe_magnitudes": {
+            "timing_ks": 0.10786000000000007
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.01872000000000007,
+            "hybrid_timing": 0.16949999999999998,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_ks": -0.10786000000000007,
+            "payload": 0.0,
+            "hybrid": 0.01872000000000007,
+            "hybrid_timing": -0.16949999999999998,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "mirgu",
+      "knob": 2,
+      "canonical_targets": [
+        "sequence"
+      ],
+      "eligible_targets": [],
+      "eligible_off_targets": [
+        "payload",
+        "hybrid",
+        "hybrid_timing",
+        "hybrid_frequency",
+        "hybrid_payload",
+        "payload_pct",
+        "timing_ks"
+      ],
+      "n_targets": 0,
+      "n_off_targets": 7,
+      "status": "not_evaluable",
+      "reason": "No canonical target passes the fixed dataset baseline screen at AUC0 >= 0.55"
+    },
+    {
+      "dataset": "mirgu",
+      "knob": 3,
+      "canonical_targets": [
+        "timing",
+        "timing_ks",
+        "timing_gmm"
+      ],
+      "eligible_targets": [
+        "timing_ks"
+      ],
+      "eligible_off_targets": [
+        "payload",
+        "hybrid",
+        "hybrid_timing",
+        "hybrid_frequency",
+        "hybrid_payload",
+        "payload_pct"
+      ],
+      "n_targets": 1,
+      "n_off_targets": 6,
+      "status": "computed",
+      "retained_seed_ids": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "n_seeds": 10,
+      "excluded_seed_details": [],
+      "below_DR_total_gate_diagnostics": [],
+      "E_T": {
+        "mean": 0.09856000000000009,
+        "sample_sd": 0.0,
+        "se": 0.0,
+        "ci95_low": 0.09856000000000009,
+        "ci95_high": 0.09856000000000009,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "E_O": {
+        "mean": 0.031203666666666664,
+        "sample_sd": 0.0024233679502341935,
+        "se": 0.0007663362331393627,
+        "ci95_low": 0.029470093667715826,
+        "ci95_high": 0.032937239665617506,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "C": {
+        "mean": 0.06735633333333343,
+        "sample_sd": 0.0024233679502341935,
+        "se": 0.0007663362331393627,
+        "ci95_low": 0.0656227603343826,
+        "ci95_high": 0.06908990633228428,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "endpoint_group_normalized_DR": {
+        "mean": 0.7597689277866662,
+        "sample_sd": 0.013941404811067084,
+        "se": 0.00440865929854014,
+        "ci95_low": 0.7497958475758902,
+        "ci95_high": 0.7697420079974421,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "per_seed": [
+        {
+          "dataset": "mirgu",
+          "knob": 3,
+          "seed": 42,
+          "E_T": 0.09856000000000009,
+          "E_O": 0.029096666666666642,
+          "C_target_minus_off": 0.06946333333333345,
+          "endpoint_group_normalized_DR": 0.7720709193931643,
+          "endpoint_original_DR": 0.3608405945668892,
+          "endpoint_total_absolute_response": 0.27313999999999994,
+          "max_grid_total_absolute_response": 0.30225999999999986,
+          "target_probe_magnitudes": {
+            "timing_ks": 0.09856000000000009
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.0019399999999998307,
+            "hybrid_timing": 0.17264000000000002,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_ks": -0.09856000000000009,
+            "payload": 0.0,
+            "hybrid": 0.0019399999999998307,
+            "hybrid_timing": -0.17264000000000002,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 3,
+          "seed": 123,
+          "E_T": 0.09856000000000009,
+          "E_O": 0.03206666666666667,
+          "C_target_minus_off": 0.06649333333333343,
+          "endpoint_group_normalized_DR": 0.7545166887822805,
+          "endpoint_original_DR": 0.33874072037393477,
+          "endpoint_total_absolute_response": 0.2909600000000001,
+          "max_grid_total_absolute_response": 0.2956200000000001,
+          "target_probe_magnitudes": {
+            "timing_ks": 0.09856000000000009
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.012739999999999974,
+            "hybrid_timing": 0.17966000000000004,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_ks": -0.09856000000000009,
+            "payload": 0.0,
+            "hybrid": -0.012739999999999974,
+            "hybrid_timing": -0.17966000000000004,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 3,
+          "seed": 456,
+          "E_T": 0.09856000000000009,
+          "E_O": 0.031186666666666696,
+          "C_target_minus_off": 0.0673733333333334,
+          "endpoint_group_normalized_DR": 0.7596341588737026,
+          "endpoint_original_DR": 0.34500140016802017,
+          "endpoint_total_absolute_response": 0.28568000000000027,
+          "max_grid_total_absolute_response": 0.33622000000000024,
+          "target_probe_magnitudes": {
+            "timing_ks": 0.09856000000000009
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.013860000000000205,
+            "hybrid_timing": 0.17325999999999997,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_ks": -0.09856000000000009,
+            "payload": 0.0,
+            "hybrid": 0.013860000000000205,
+            "hybrid_timing": -0.17325999999999997,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 3,
+          "seed": 789,
+          "E_T": 0.09856000000000009,
+          "E_O": 0.030703333333333343,
+          "C_target_minus_off": 0.06785666666666675,
+          "endpoint_group_normalized_DR": 0.7624745351865703,
+          "endpoint_original_DR": 0.3485395006719006,
+          "endpoint_total_absolute_response": 0.28278000000000014,
+          "max_grid_total_absolute_response": 0.35794000000000015,
+          "target_probe_magnitudes": {
+            "timing_ks": 0.09856000000000009
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.01095999999999997,
+            "hybrid_timing": 0.17326000000000008,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_ks": -0.09856000000000009,
+            "payload": 0.0,
+            "hybrid": -0.01095999999999997,
+            "hybrid_timing": -0.17326000000000008,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 3,
+          "seed": 1024,
+          "E_T": 0.09856000000000009,
+          "E_O": 0.030676666666666668,
+          "C_target_minus_off": 0.06788333333333342,
+          "endpoint_group_normalized_DR": 0.7626318640220786,
+          "endpoint_original_DR": 0.3487368197579791,
+          "endpoint_total_absolute_response": 0.2826200000000001,
+          "max_grid_total_absolute_response": 0.28604000000000007,
+          "target_probe_magnitudes": {
+            "timing_ks": 0.09856000000000009
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.01544000000000001,
+            "hybrid_timing": 0.16862,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_ks": -0.09856000000000009,
+            "payload": 0.0,
+            "hybrid": -0.01544000000000001,
+            "hybrid_timing": -0.16862,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 3,
+          "seed": 2048,
+          "E_T": 0.09856000000000009,
+          "E_O": 0.03635333333333335,
+          "C_target_minus_off": 0.06220666666666674,
+          "endpoint_group_normalized_DR": 0.7305430646835006,
+          "endpoint_original_DR": 0.31122900088417343,
+          "endpoint_total_absolute_response": 0.3166800000000002,
+          "max_grid_total_absolute_response": 0.3591600000000002,
+          "target_probe_magnitudes": {
+            "timing_ks": 0.09856000000000009
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.03600000000000014,
+            "hybrid_timing": 0.18211999999999995,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_ks": -0.09856000000000009,
+            "payload": 0.0,
+            "hybrid": -0.03600000000000014,
+            "hybrid_timing": -0.18211999999999995,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 3,
+          "seed": 3333,
+          "E_T": 0.09856000000000009,
+          "E_O": 0.03012999999999999,
+          "C_target_minus_off": 0.0684300000000001,
+          "endpoint_group_normalized_DR": 0.7658714740850107,
+          "endpoint_original_DR": 0.3528316746617029,
+          "endpoint_total_absolute_response": 0.27934000000000003,
+          "max_grid_total_absolute_response": 0.30928000000000005,
+          "target_probe_magnitudes": {
+            "timing_ks": 0.09856000000000009
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.0022599999999999287,
+            "hybrid_timing": 0.17852,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_ks": -0.09856000000000009,
+            "payload": 0.0,
+            "hybrid": -0.0022599999999999287,
+            "hybrid_timing": -0.17852,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 3,
+          "seed": 4096,
+          "E_T": 0.09856000000000009,
+          "E_O": 0.02891333333333331,
+          "C_target_minus_off": 0.06964666666666679,
+          "endpoint_group_normalized_DR": 0.7731813189686735,
+          "endpoint_original_DR": 0.36229966181443946,
+          "endpoint_total_absolute_response": 0.27203999999999995,
+          "max_grid_total_absolute_response": 0.2739799999999999,
+          "target_probe_magnitudes": {
+            "timing_ks": 0.09856000000000009
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.014639999999999875,
+            "hybrid_timing": 0.15883999999999998,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_ks": -0.09856000000000009,
+            "payload": 0.0,
+            "hybrid": 0.014639999999999875,
+            "hybrid_timing": -0.15883999999999998,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 3,
+          "seed": 5555,
+          "E_T": 0.09856000000000009,
+          "E_O": 0.034109999999999994,
+          "C_target_minus_off": 0.06445000000000009,
+          "endpoint_group_normalized_DR": 0.7428959071380118,
+          "endpoint_original_DR": 0.3250445221291474,
+          "endpoint_total_absolute_response": 0.30322000000000005,
+          "max_grid_total_absolute_response": 0.30322000000000005,
+          "target_probe_magnitudes": {
+            "timing_ks": 0.09856000000000009
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.024579999999999935,
+            "hybrid_timing": 0.18008000000000002,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_ks": -0.09856000000000009,
+            "payload": 0.0,
+            "hybrid": -0.024579999999999935,
+            "hybrid_timing": -0.18008000000000002,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 3,
+          "seed": 7777,
+          "E_T": 0.09856000000000009,
+          "E_O": 0.028799999999999975,
+          "C_target_minus_off": 0.06976000000000011,
+          "endpoint_group_normalized_DR": 0.7738693467336687,
+          "endpoint_original_DR": 0.36320754716981174,
+          "endpoint_total_absolute_response": 0.27135999999999993,
+          "max_grid_total_absolute_response": 0.32524,
+          "target_probe_magnitudes": {
+            "timing_ks": 0.09856000000000009
+          },
+          "off_target_probe_magnitudes": {
+            "payload": 0.0,
+            "hybrid": 0.0032999999999998586,
+            "hybrid_timing": 0.16949999999999998,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          },
+          "signed_endpoint_changes": {
+            "timing_ks": -0.09856000000000009,
+            "payload": 0.0,
+            "hybrid": -0.0032999999999998586,
+            "hybrid_timing": -0.16949999999999998,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0,
+            "payload_pct": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "mirgu",
+      "knob": 4,
+      "canonical_targets": [
+        "payload"
+      ],
+      "eligible_targets": [
+        "payload"
+      ],
+      "eligible_off_targets": [
+        "hybrid",
+        "hybrid_timing",
+        "hybrid_frequency",
+        "hybrid_payload",
+        "payload_pct",
+        "timing_ks"
+      ],
+      "n_targets": 1,
+      "n_off_targets": 6,
+      "status": "computed",
+      "retained_seed_ids": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "n_seeds": 10,
+      "excluded_seed_details": [],
+      "below_DR_total_gate_diagnostics": [],
+      "E_T": {
+        "mean": 0.057252000000000025,
+        "sample_sd": 1.3984117975563079e-05,
+        "se": 4.422166387128219e-06,
+        "ci95_low": 0.05724199636463205,
+        "ci95_high": 0.057262003635368,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "E_O": {
+        "mean": 0.035678333333333326,
+        "sample_sd": 0.007402265127131431,
+        "se": 0.002340801764617117,
+        "ci95_low": 0.0303830718546832,
+        "ci95_high": 0.040973594811983455,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "C": {
+        "mean": 0.0215736666666667,
+        "sample_sd": 0.007410281554438372,
+        "se": 0.0023433367815158274,
+        "ci95_low": 0.0162726705813812,
+        "ci95_high": 0.0268746627519522,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "endpoint_group_normalized_DR": {
+        "mean": 0.6196593994569612,
+        "sample_sd": 0.05019197369638711,
+        "se": 0.015872095713984385,
+        "ci95_low": 0.5837542244480656,
+        "ci95_high": 0.6555645744658569,
+        "n_seeds": 10,
+        "df": 9
+      },
+      "per_seed": [
+        {
+          "dataset": "mirgu",
+          "knob": 4,
+          "seed": 42,
+          "E_T": 0.05724000000000007,
+          "E_O": 0.04121333333333336,
+          "C_target_minus_off": 0.01602666666666671,
+          "endpoint_group_normalized_DR": 0.581392199349946,
+          "endpoint_original_DR": 0.1879679495599633,
+          "endpoint_total_absolute_response": 0.30452000000000023,
+          "max_grid_total_absolute_response": 0.5113200000000001,
+          "target_probe_magnitudes": {
+            "payload": 0.05724000000000007
+          },
+          "off_target_probe_magnitudes": {
+            "hybrid": 0.1062200000000002,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0696,
+            "payload_pct": 0.07145999999999997,
+            "timing_ks": 0.0
+          },
+          "signed_endpoint_changes": {
+            "payload": -0.05724000000000007,
+            "hybrid": -0.1062200000000002,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": -0.0696,
+            "payload_pct": -0.07145999999999997,
+            "timing_ks": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 4,
+          "seed": 123,
+          "E_T": 0.05728,
+          "E_O": 0.023403333333333293,
+          "C_target_minus_off": 0.03387666666666671,
+          "endpoint_group_normalized_DR": 0.7099359636438756,
+          "endpoint_original_DR": 0.2897319170460297,
+          "endpoint_total_absolute_response": 0.19769999999999976,
+          "max_grid_total_absolute_response": 0.47923999999999967,
+          "target_probe_magnitudes": {
+            "payload": 0.05728
+          },
+          "off_target_probe_magnitudes": {
+            "hybrid": 0.007519999999999971,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.06221999999999994,
+            "payload_pct": 0.07067999999999985,
+            "timing_ks": 0.0
+          },
+          "signed_endpoint_changes": {
+            "payload": -0.05728,
+            "hybrid": -0.007519999999999971,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": -0.06221999999999994,
+            "payload_pct": -0.07067999999999985,
+            "timing_ks": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 4,
+          "seed": 456,
+          "E_T": 0.05725999999999998,
+          "E_O": 0.02969999999999995,
+          "C_target_minus_off": 0.02756000000000003,
+          "endpoint_group_normalized_DR": 0.6584636614535422,
+          "endpoint_original_DR": 0.24318355559330695,
+          "endpoint_total_absolute_response": 0.23545999999999967,
+          "max_grid_total_absolute_response": 0.47469999999999973,
+          "target_probe_magnitudes": {
+            "payload": 0.05725999999999998
+          },
+          "off_target_probe_magnitudes": {
+            "hybrid": 0.0461999999999998,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.06251999999999991,
+            "payload_pct": 0.06947999999999999,
+            "timing_ks": 0.0
+          },
+          "signed_endpoint_changes": {
+            "payload": -0.05725999999999998,
+            "hybrid": -0.0461999999999998,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": -0.06251999999999991,
+            "payload_pct": -0.06947999999999999,
+            "timing_ks": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 4,
+          "seed": 789,
+          "E_T": 0.05725999999999998,
+          "E_O": 0.03281333333333336,
+          "C_target_minus_off": 0.024446666666666617,
+          "endpoint_group_normalized_DR": 0.6357042409888236,
+          "endpoint_original_DR": 0.22530888486660874,
+          "endpoint_total_absolute_response": 0.25414000000000014,
+          "max_grid_total_absolute_response": 0.5465400000000001,
+          "target_probe_magnitudes": {
+            "payload": 0.05725999999999998
+          },
+          "off_target_probe_magnitudes": {
+            "hybrid": 0.03180000000000005,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.09312000000000009,
+            "payload_pct": 0.07196000000000002,
+            "timing_ks": 0.0
+          },
+          "signed_endpoint_changes": {
+            "payload": -0.05725999999999998,
+            "hybrid": -0.03180000000000005,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": -0.09312000000000009,
+            "payload_pct": -0.07196000000000002,
+            "timing_ks": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 4,
+          "seed": 1024,
+          "E_T": 0.05725999999999998,
+          "E_O": 0.04199666666666666,
+          "C_target_minus_off": 0.015263333333333316,
+          "endpoint_group_normalized_DR": 0.5768882023037915,
+          "endpoint_original_DR": 0.1851636269564092,
+          "endpoint_total_absolute_response": 0.30923999999999996,
+          "max_grid_total_absolute_response": 0.53742,
+          "target_probe_magnitudes": {
+            "payload": 0.05725999999999998
+          },
+          "off_target_probe_magnitudes": {
+            "hybrid": 0.08579999999999988,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.09478000000000009,
+            "payload_pct": 0.07140000000000002,
+            "timing_ks": 0.0
+          },
+          "signed_endpoint_changes": {
+            "payload": -0.05725999999999998,
+            "hybrid": -0.08579999999999988,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": -0.09478000000000009,
+            "payload_pct": -0.07140000000000002,
+            "timing_ks": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 4,
+          "seed": 2048,
+          "E_T": 0.05724000000000007,
+          "E_O": 0.045916666666666696,
+          "C_target_minus_off": 0.011323333333333373,
+          "endpoint_group_normalized_DR": 0.5548841567841796,
+          "endpoint_original_DR": 0.17202620664783322,
+          "endpoint_total_absolute_response": 0.33274000000000026,
+          "max_grid_total_absolute_response": 0.5736400000000001,
+          "target_probe_magnitudes": {
+            "payload": 0.05724000000000007
+          },
+          "off_target_probe_magnitudes": {
+            "hybrid": 0.15602000000000016,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.0484,
+            "payload_pct": 0.07108000000000003,
+            "timing_ks": 0.0
+          },
+          "signed_endpoint_changes": {
+            "payload": -0.05724000000000007,
+            "hybrid": -0.15602000000000016,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": -0.0484,
+            "payload_pct": -0.07108000000000003,
+            "timing_ks": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 4,
+          "seed": 3333,
+          "E_T": 0.05725999999999998,
+          "E_O": 0.036079999999999994,
+          "C_target_minus_off": 0.021179999999999984,
+          "endpoint_group_normalized_DR": 0.613456181701307,
+          "endpoint_original_DR": 0.20917659092569588,
+          "endpoint_total_absolute_response": 0.27373999999999993,
+          "max_grid_total_absolute_response": 0.4924199999999999,
+          "target_probe_magnitudes": {
+            "payload": 0.05725999999999998
+          },
+          "off_target_probe_magnitudes": {
+            "hybrid": 0.06399999999999995,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.07933999999999997,
+            "payload_pct": 0.07314000000000004,
+            "timing_ks": 0.0
+          },
+          "signed_endpoint_changes": {
+            "payload": -0.05725999999999998,
+            "hybrid": -0.06399999999999995,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": -0.07933999999999997,
+            "payload_pct": -0.07314000000000004,
+            "timing_ks": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 4,
+          "seed": 4096,
+          "E_T": 0.05724000000000007,
+          "E_O": 0.04389333333333336,
+          "C_target_minus_off": 0.013346666666666708,
+          "endpoint_group_normalized_DR": 0.5659854976928149,
+          "endpoint_original_DR": 0.178540237055521,
+          "endpoint_total_absolute_response": 0.3206000000000002,
+          "max_grid_total_absolute_response": 0.5010800000000002,
+          "target_probe_magnitudes": {
+            "payload": 0.05724000000000007
+          },
+          "off_target_probe_magnitudes": {
+            "hybrid": 0.11162000000000016,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.08206000000000002,
+            "payload_pct": 0.06967999999999996,
+            "timing_ks": 0.0
+          },
+          "signed_endpoint_changes": {
+            "payload": -0.05724000000000007,
+            "hybrid": -0.11162000000000016,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": -0.08206000000000002,
+            "payload_pct": -0.06967999999999996,
+            "timing_ks": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 4,
+          "seed": 5555,
+          "E_T": 0.05724000000000007,
+          "E_O": 0.03306333333333331,
+          "C_target_minus_off": 0.024176666666666756,
+          "endpoint_group_normalized_DR": 0.6338636447528704,
+          "endpoint_original_DR": 0.223926140364604,
+          "endpoint_total_absolute_response": 0.25561999999999996,
+          "max_grid_total_absolute_response": 0.5199999999999998,
+          "target_probe_magnitudes": {
+            "payload": 0.05724000000000007
+          },
+          "off_target_probe_magnitudes": {
+            "hybrid": 0.08357999999999988,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.044300000000000006,
+            "payload_pct": 0.07050000000000001,
+            "timing_ks": 0.0
+          },
+          "signed_endpoint_changes": {
+            "payload": -0.05724000000000007,
+            "hybrid": -0.08357999999999988,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": -0.044300000000000006,
+            "payload_pct": -0.07050000000000001,
+            "timing_ks": 0.0
+          }
+        },
+        {
+          "dataset": "mirgu",
+          "knob": 4,
+          "seed": 7777,
+          "E_T": 0.05724000000000007,
+          "E_O": 0.028703333333333265,
+          "C_target_minus_off": 0.028536666666666804,
+          "endpoint_group_normalized_DR": 0.6660202458984611,
+          "endpoint_original_DR": 0.24945524274383402,
+          "endpoint_total_absolute_response": 0.22945999999999966,
+          "max_grid_total_absolute_response": 0.5034799999999997,
+          "target_probe_magnitudes": {
+            "payload": 0.05724000000000007
+          },
+          "off_target_probe_magnitudes": {
+            "hybrid": 0.04007999999999978,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": 0.060699999999999865,
+            "payload_pct": 0.07143999999999995,
+            "timing_ks": 0.0
+          },
+          "signed_endpoint_changes": {
+            "payload": -0.05724000000000007,
+            "hybrid": -0.04007999999999978,
+            "hybrid_timing": 0.0,
+            "hybrid_frequency": 0.0,
+            "hybrid_payload": -0.060699999999999865,
+            "payload_pct": -0.07143999999999995,
+            "timing_ks": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "mirgu",
+      "knob": 5,
+      "canonical_targets": [],
+      "eligible_targets": [],
+      "eligible_off_targets": [
+        "payload",
+        "hybrid",
+        "hybrid_timing",
+        "hybrid_frequency",
+        "hybrid_payload",
+        "payload_pct",
+        "timing_ks"
+      ],
+      "n_targets": 0,
+      "n_off_targets": 7,
+      "status": "not_evaluable",
+      "reason": "No predefined target set for K5"
+    },
+    {
+      "dataset": "road",
+      "knob": 1,
+      "canonical_targets": [
+        "timing",
+        "timing_ks",
+        "timing_gmm"
+      ],
+      "eligible_targets": [],
+      "eligible_off_targets": [
+        "hybrid",
+        "hybrid_frequency",
+        "hybrid_payload"
+      ],
+      "n_targets": 0,
+      "n_off_targets": 3,
+      "status": "not_evaluable",
+      "reason": "No canonical target passes the fixed dataset baseline screen at AUC0 >= 0.55"
+    },
+    {
+      "dataset": "road",
+      "knob": 2,
+      "canonical_targets": [
+        "sequence"
+      ],
+      "eligible_targets": [],
+      "eligible_off_targets": [
+        "hybrid",
+        "hybrid_frequency",
+        "hybrid_payload"
+      ],
+      "n_targets": 0,
+      "n_off_targets": 3,
+      "status": "not_evaluable",
+      "reason": "No canonical target passes the fixed dataset baseline screen at AUC0 >= 0.55"
+    },
+    {
+      "dataset": "road",
+      "knob": 3,
+      "canonical_targets": [
+        "timing",
+        "timing_ks",
+        "timing_gmm"
+      ],
+      "eligible_targets": [],
+      "eligible_off_targets": [
+        "hybrid",
+        "hybrid_frequency",
+        "hybrid_payload"
+      ],
+      "n_targets": 0,
+      "n_off_targets": 3,
+      "status": "not_evaluable",
+      "reason": "No canonical target passes the fixed dataset baseline screen at AUC0 >= 0.55"
+    },
+    {
+      "dataset": "road",
+      "knob": 4,
+      "canonical_targets": [
+        "payload"
+      ],
+      "eligible_targets": [],
+      "eligible_off_targets": [
+        "hybrid",
+        "hybrid_frequency",
+        "hybrid_payload"
+      ],
+      "n_targets": 0,
+      "n_off_targets": 3,
+      "status": "not_evaluable",
+      "reason": "No canonical target passes the fixed dataset baseline screen at AUC0 >= 0.55"
+    },
+    {
+      "dataset": "road",
+      "knob": 5,
+      "canonical_targets": [],
+      "eligible_targets": [],
+      "eligible_off_targets": [
+        "hybrid",
+        "hybrid_frequency",
+        "hybrid_payload"
+      ],
+      "n_targets": 0,
+      "n_off_targets": 3,
+      "status": "not_evaluable",
+      "reason": "No predefined target set for K5"
+    }
+  ],
+  "validation": {
+    "computed_cells": 6,
+    "not_evaluable_cells": 9,
+    "per_seed_rows": 60,
+    "probe_seed_rows": 450,
+    "source_hashes_unchanged": true,
+    "checks": [
+      {
+        "dataset": "car_hacking",
+        "knob": 1,
+        "field": "dr_norm_mean",
+        "independent_unrounded": 0.9074341153166104,
+        "archived_4dp": 0.9074,
+        "match_at_archived_precision": true
+      },
+      {
+        "dataset": "car_hacking",
+        "knob": 1,
+        "field": "dr_norm_ci_lo",
+        "independent_unrounded": 0.9054721694079847,
+        "archived_4dp": 0.9055,
+        "match_at_archived_precision": true
+      },
+      {
+        "dataset": "car_hacking",
+        "knob": 1,
+        "field": "dr_norm_ci_hi",
+        "independent_unrounded": 0.9093960612252362,
+        "archived_4dp": 0.9094,
+        "match_at_archived_precision": true
+      },
+      {
+        "dataset": "car_hacking",
+        "knob": 2,
+        "field": "dr_norm_mean",
+        "independent_unrounded": 0.6898793807206867,
+        "archived_4dp": 0.6899,
+        "match_at_archived_precision": true
+      },
+      {
+        "dataset": "car_hacking",
+        "knob": 2,
+        "field": "dr_norm_ci_lo",
+        "independent_unrounded": 0.655713098801803,
+        "archived_4dp": 0.6557,
+        "match_at_archived_precision": true
+      },
+      {
+        "dataset": "car_hacking",
+        "knob": 2,
+        "field": "dr_norm_ci_hi",
+        "independent_unrounded": 0.7240456626395704,
+        "archived_4dp": 0.724,
+        "match_at_archived_precision": true
+      },
+      {
+        "dataset": "car_hacking",
+        "knob": 4,
+        "field": "dr_norm_mean",
+        "independent_unrounded": 0.5735377263715107,
+        "archived_4dp": 0.5735,
+        "match_at_archived_precision": true
+      },
+      {
+        "dataset": "car_hacking",
+        "knob": 4,
+        "field": "dr_norm_ci_lo",
+        "independent_unrounded": 0.5579660596588099,
+        "archived_4dp": 0.558,
+        "match_at_archived_precision": true
+      },
+      {
+        "dataset": "car_hacking",
+        "knob": 4,
+        "field": "dr_norm_ci_hi",
+        "independent_unrounded": 0.5891093930842115,
+        "archived_4dp": 0.5891,
+        "match_at_archived_precision": true
+      },
+      {
+        "dataset": "mirgu",
+        "knob": 1,
+        "field": "dr_norm_mean",
+        "independent_unrounded": 0.7528546694279064,
+        "archived_4dp": 0.7529,
+        "match_at_archived_precision": true
+      },
+      {
+        "dataset": "mirgu",
+        "knob": 1,
+        "field": "dr_norm_ci_lo",
+        "independent_unrounded": 0.7351937203736958,
+        "archived_4dp": 0.7352,
+        "match_at_archived_precision": true
+      },
+      {
+        "dataset": "mirgu",
+        "knob": 1,
+        "field": "dr_norm_ci_hi",
+        "independent_unrounded": 0.7705156184821169,
+        "archived_4dp": 0.7705,
+        "match_at_archived_precision": true
+      },
+      {
+        "dataset": "mirgu",
+        "knob": 3,
+        "field": "dr_norm_mean",
+        "independent_unrounded": 0.7597689277866662,
+        "archived_4dp": 0.7598,
+        "match_at_archived_precision": true
+      },
+      {
+        "dataset": "mirgu",
+        "knob": 3,
+        "field": "dr_norm_ci_lo",
+        "independent_unrounded": 0.7497958475758902,
+        "archived_4dp": 0.7498,
+        "match_at_archived_precision": true
+      },
+      {
+        "dataset": "mirgu",
+        "knob": 3,
+        "field": "dr_norm_ci_hi",
+        "independent_unrounded": 0.7697420079974421,
+        "archived_4dp": 0.7697,
+        "match_at_archived_precision": true
+      },
+      {
+        "dataset": "mirgu",
+        "knob": 4,
+        "field": "dr_norm_mean",
+        "independent_unrounded": 0.6196593994569612,
+        "archived_4dp": 0.6197,
+        "match_at_archived_precision": true
+      },
+      {
+        "dataset": "mirgu",
+        "knob": 4,
+        "field": "dr_norm_ci_lo",
+        "independent_unrounded": 0.5837542244480656,
+        "archived_4dp": 0.5838,
+        "match_at_archived_precision": true
+      },
+      {
+        "dataset": "mirgu",
+        "knob": 4,
+        "field": "dr_norm_ci_hi",
+        "independent_unrounded": 0.6555645744658569,
+        "archived_4dp": 0.6556,
+        "match_at_archived_precision": true
+      },
+      {
+        "check": "current_estimator_mask_seed_and_ratio_crosscheck",
+        "passed": true
+      }
+    ],
+    "portable_all_probe_endpoint_rows": 1150
+  },
+  "summary_zh": "六个可计算条件的target组endpoint平均绝对响应均大于off-target组平均；各C的pointwise seed区间均为正。这是固定设置下的描述性支持，不代表每个target超过每个off-target，也不是跨模型/车辆总体的独立确认。"
+}

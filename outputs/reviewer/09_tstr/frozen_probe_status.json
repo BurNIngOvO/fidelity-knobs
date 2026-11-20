@@ -1,0 +1,62 @@
+{
+  "timing": {
+    "auc0_mean": 0.4654,
+    "ci95_lower": 0.4654,
+    "sd": 0.0,
+    "status": "descriptive"
+  },
+  "sequence": {
+    "auc0_mean": 0.8831,
+    "ci95_lower": 0.8831,
+    "sd": 0.0,
+    "status": "confirmatory"
+  },
+  "payload": {
+    "auc0_mean": 0.8912,
+    "ci95_lower": 0.8912,
+    "sd": 0.0,
+    "status": "confirmatory"
+  },
+  "hybrid": {
+    "auc0_mean": 0.8749,
+    "ci95_lower": 0.8742,
+    "sd": 0.00098,
+    "status": "confirmatory"
+  },
+  "hybrid_timing": {
+    "auc0_mean": 0.8137,
+    "ci95_lower": 0.8084,
+    "sd": 0.00733,
+    "status": "confirmatory"
+  },
+  "hybrid_frequency": {
+    "auc0_mean": 0.8385,
+    "ci95_lower": 0.8378,
+    "sd": 0.00106,
+    "status": "confirmatory"
+  },
+  "hybrid_payload": {
+    "auc0_mean": 0.877,
+    "ci95_lower": 0.8767,
+    "sd": 0.00038,
+    "status": "confirmatory"
+  },
+  "payload_pct": {
+    "auc0_mean": 0.8764,
+    "ci95_lower": 0.8764,
+    "sd": 0.0,
+    "status": "confirmatory"
+  },
+  "timing_ks": {
+    "auc0_mean": 0.4981,
+    "ci95_lower": 0.4981,
+    "sd": 0.0,
+    "status": "descriptive"
+  },
+  "timing_gmm": {
+    "auc0_mean": 0.8963,
+    "ci95_lower": 0.8963,
+    "sd": 0.0,
+    "status": "confirmatory"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "original_evidence_archive_sha256": "abecbcd4b93d6ed48f5f0054cbbe08e534da00eef0e4833c474a042aad131a9d",
+  "original_sources": [
+    {
+      "path": "scripts/baseline.py",
+      "source_member": "source_snapshot/external_model/scripts/baseline.py",
+      "sha256": "73e3e851c917cbabb1eea5cebd563272509fd24cd65ff1a46c6eebf25e5b0d9a"
+    },
+    {
+      "path": "scripts/road_data.py",
+      "source_member": "source_snapshot/external_model/scripts/road_data.py",
+      "sha256": "ee125691e4c854d7742518147e9f79e276e5752c13b193e5dc3aa0f813cefe5a"
+    },
+    {
+      "path": "scripts/road_knob_data.py",
+      "source_member": "source_snapshot/external_model/scripts/road_knob_data.py",
+      "sha256": "cbdda041dea37fd222a03254821077e01764dbed0cd81e7f1f4ed5561b4ba13f"
+    },
+    {
+      "path": "scripts/run_pilot.py",
+      "source_member": "source_snapshot/external_model/scripts/run_pilot.py",
+      "sha256": "a6bc7fb2902c04cdd7cd86acd4c9f5af6db59c0414bf0d9491c70d4623861c6d"
+    },
+    {
+      "path": "scripts/run_road_knobs.py",
+      "source_member": "source_snapshot/external_model/scripts/run_road_knobs.py",
+      "sha256": "edd4cd05bde581d44e1b8ec119708bad30fac13e42128715be16d079dcc8875b"
+    },
+    {
+      "path": "configs/road_pilot_v1.json",
+      "source_member": "source_snapshot/external_model/configs/road_pilot_v1.json",
+      "sha256": "782f7a354e6cd18cc83fca60efb1bb5871670c7150a2971fae0b3d75559befb8"
+    },
+    {
+      "path": "configs/road_knobs_2026-09-07.json",
+      "source_member": "source_snapshot/external_model/configs/road_knobs_2026-09-07.json",
+      "sha256": "16bf204835fefc2eb937b21b67383c0109477040252925e1ac1a852a06402284"
+    },
+    {
+      "path": "historical_knobs/knobs.py",
+      "source_member": "source_snapshot/historical/pre_code_audit_8d147dd/src/step3/knobs.py",
+      "sha256": "7e2dff07b73381c319f66afb0466d06650604ffcf625f58e0d8d33481941cfaa"
+    }
+  ],
+  "historical_knob_only_for_R7": true,
+  "portable_adapter_is_new_producer_identity": true
+}

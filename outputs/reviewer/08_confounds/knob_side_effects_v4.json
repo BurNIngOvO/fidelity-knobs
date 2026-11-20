@@ -1,0 +1,2623 @@
+{
+  "_metadata": {
+    "source": "E:\\Code\\dataset\\Car-Hacking Dataset\\outputs\\paper_figures\\knob_validation_metrics.json",
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "levels": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "primary_metrics": {
+      "timing": "iat_kl",
+      "scheduling": "bigram_entropy_delta",
+      "burst": "burst_ratio_delta",
+      "payload": "payload_entropy_delta",
+      "cross_signal": "cross_byte_corr_delta"
+    },
+    "knob_targets": {
+      "1": "timing",
+      "2": "scheduling",
+      "3": "timing",
+      "4": "payload",
+      "5": "cross_signal"
+    },
+    "flag_ratio": 0.25,
+    "identity_value_note": "iat_std_ratio and byte_range_ratio equal 1 when unchanged; all other metrics equal 0"
+  },
+  "levels": {
+    "0.5": {
+      "per_dataset": {
+        "car_hacking": {
+          "K1": {
+            "iat_kl": {
+              "mean": 9.982544,
+              "std": 0.059054
+            },
+            "iat_std_ratio": {
+              "mean": 82.581417,
+              "std": 0.540405
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "local_freq_mae": {
+              "mean": 5.647292,
+              "std": 0.013365
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.031205,
+              "std": 0.002653
+            },
+            "payload_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "byte_range_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "cross_byte_corr_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "temporal_autocorr_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "K2": {
+            "iat_kl": {
+              "mean": 1.168628,
+              "std": 0.004169
+            },
+            "iat_std_ratio": {
+              "mean": 21.618154,
+              "std": 0.059974
+            },
+            "bigram_entropy_delta": {
+              "mean": 2.256184,
+              "std": 0.000751
+            },
+            "local_freq_mae": {
+              "mean": 0.530189,
+              "std": 0.000592
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.255032,
+              "std": 0.03968
+            },
+            "payload_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "byte_range_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "cross_byte_corr_delta": {
+              "mean": -0.0,
+              "std": 0.0
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.027516,
+              "std": 0.000283
+            }
+          },
+          "K4": {
+            "iat_kl": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "iat_std_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "local_freq_mae": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "payload_entropy_delta": {
+              "mean": 3.808584,
+              "std": 0.00407
+            },
+            "byte_range_ratio": {
+              "mean": 29.641707,
+              "std": 0.00122
+            },
+            "cross_byte_corr_delta": {
+              "mean": 0.227357,
+              "std": 0.000699
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.584677,
+              "std": 0.000961
+            }
+          },
+          "K5": {
+            "iat_kl": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "iat_std_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "local_freq_mae": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "payload_entropy_delta": {
+              "mean": -0.001167,
+              "std": 0.000336
+            },
+            "byte_range_ratio": {
+              "mean": 0.999109,
+              "std": 0.000795
+            },
+            "cross_byte_corr_delta": {
+              "mean": -0.066704,
+              "std": 4.7e-05
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.459027,
+              "std": 0.000769
+            }
+          }
+        },
+        "mirgu": {
+          "K1": {
+            "iat_kl": {
+              "mean": 14.919883,
+              "std": 0.295922
+            },
+            "iat_std_ratio": {
+              "mean": 996.589417,
+              "std": 30.980223
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "local_freq_mae": {
+              "mean": 2.749159,
+              "std": 0.005422
+            },
+            "burst_ratio_delta": {
+              "mean": 9e-06,
+              "std": 3e-06
+            },
+            "bimodal_gap_delta": {
+              "mean": -0.125489,
+              "std": 0.004037
+            },
+            "payload_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "byte_range_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "cross_byte_corr_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "temporal_autocorr_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "K2": {
+            "iat_kl": {
+              "mean": 1.125326,
+              "std": 0.001272
+            },
+            "iat_std_ratio": {
+              "mean": 27.233357,
+              "std": 0.096941
+            },
+            "bigram_entropy_delta": {
+              "mean": 2.63366,
+              "std": 0.000795
+            },
+            "local_freq_mae": {
+              "mean": 0.321394,
+              "std": 0.000941
+            },
+            "burst_ratio_delta": {
+              "mean": 0.035151,
+              "std": 4.7e-05
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.124083,
+              "std": 6.4e-05
+            },
+            "payload_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "byte_range_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "cross_byte_corr_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.028874,
+              "std": 0.000275
+            }
+          },
+          "K3": {
+            "iat_kl": {
+              "mean": 26.195937,
+              "std": 0.0
+            },
+            "iat_std_ratio": {
+              "mean": 723.523079,
+              "std": 0.0
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "local_freq_mae": {
+              "mean": 3.262604,
+              "std": 0.0
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "bimodal_gap_delta": {
+              "mean": -0.189108,
+              "std": 0.0
+            },
+            "payload_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "byte_range_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "cross_byte_corr_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "temporal_autocorr_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "K4": {
+            "iat_kl": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "iat_std_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "local_freq_mae": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "payload_entropy_delta": {
+              "mean": 4.295614,
+              "std": 0.004281
+            },
+            "byte_range_ratio": {
+              "mean": 31.584466,
+              "std": 0.00216
+            },
+            "cross_byte_corr_delta": {
+              "mean": 0.291131,
+              "std": 0.000758
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.496945,
+              "std": 0.00037
+            }
+          },
+          "K5": {
+            "iat_kl": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "iat_std_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "local_freq_mae": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "payload_entropy_delta": {
+              "mean": -0.000623,
+              "std": 5.6e-05
+            },
+            "byte_range_ratio": {
+              "mean": 0.999779,
+              "std": 0.000144
+            },
+            "cross_byte_corr_delta": {
+              "mean": -0.071621,
+              "std": 0.000954
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.390986,
+              "std": 0.001794
+            }
+          }
+        },
+        "road": {
+          "K1": {
+            "iat_kl": {
+              "mean": 16.88571,
+              "std": 0.216805
+            },
+            "iat_std_ratio": {
+              "mean": 11494.505356,
+              "std": 2127.661357
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "local_freq_mae": {
+              "mean": 2.149732,
+              "std": 0.045426
+            },
+            "burst_ratio_delta": {
+              "mean": -0.001458,
+              "std": 1.8e-05
+            },
+            "bimodal_gap_delta": {
+              "mean": -0.125792,
+              "std": 0.000392
+            },
+            "payload_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "byte_range_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "cross_byte_corr_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "temporal_autocorr_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "K2": {
+            "iat_kl": {
+              "mean": 1.103788,
+              "std": 0.003057
+            },
+            "iat_std_ratio": {
+              "mean": 23.554249,
+              "std": 0.054805
+            },
+            "bigram_entropy_delta": {
+              "mean": 3.123675,
+              "std": 0.00408
+            },
+            "local_freq_mae": {
+              "mean": 0.219095,
+              "std": 0.000847
+            },
+            "burst_ratio_delta": {
+              "mean": 0.014888,
+              "std": 0.000163
+            },
+            "bimodal_gap_delta": {
+              "mean": 1.2e-05,
+              "std": 5e-06
+            },
+            "payload_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "byte_range_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "cross_byte_corr_delta": {
+              "mean": -0.0,
+              "std": 0.0
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.004759,
+              "std": 6.4e-05
+            }
+          },
+          "K3": {
+            "iat_kl": {
+              "mean": 24.70003,
+              "std": 0.0
+            },
+            "iat_std_ratio": {
+              "mean": 2079.855721,
+              "std": 0.0
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "local_freq_mae": {
+              "mean": 2.200551,
+              "std": 0.0
+            },
+            "burst_ratio_delta": {
+              "mean": -0.003838,
+              "std": 0.0
+            },
+            "bimodal_gap_delta": {
+              "mean": -0.178321,
+              "std": 0.0
+            },
+            "payload_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "byte_range_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "cross_byte_corr_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "temporal_autocorr_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "K4": {
+            "iat_kl": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "iat_std_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "local_freq_mae": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "payload_entropy_delta": {
+              "mean": 4.212055,
+              "std": 0.006255
+            },
+            "byte_range_ratio": {
+              "mean": 37.085702,
+              "std": 0.103135
+            },
+            "cross_byte_corr_delta": {
+              "mean": 0.138173,
+              "std": 0.000585
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.515621,
+              "std": 0.002235
+            }
+          },
+          "K5": {
+            "iat_kl": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "iat_std_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "local_freq_mae": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "payload_entropy_delta": {
+              "mean": -0.003241,
+              "std": 0.000151
+            },
+            "byte_range_ratio": {
+              "mean": 0.996119,
+              "std": 0.001929
+            },
+            "cross_byte_corr_delta": {
+              "mean": -0.105812,
+              "std": 0.001249
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.404823,
+              "std": 0.002443
+            }
+          }
+        }
+      },
+      "pooled": {
+        "K1": {
+          "target_dimension": "timing",
+          "target_metric": "iat_kl",
+          "target_deviation": 13.929379000000003,
+          "metrics": {
+            "iat_kl": {
+              "mean": 13.929379000000003,
+              "sd_across_datasets": 2.9039339795526797,
+              "n_datasets": 3,
+              "deviation": 13.929379000000003,
+              "is_target_dimension": true,
+              "ratio_to_own_target_metric": 1.0,
+              "ratio_to_metric_owner_knob": 0.5473667098220181,
+              "metric_owner_knobs": [
+                "K1",
+                "K3"
+              ],
+              "flag_off_target": false
+            },
+            "iat_std_ratio": {
+              "mean": 4191.225396666667,
+              "sd_across_datasets": 5177.662038624249,
+              "n_datasets": 3,
+              "deviation": 4190.225396666667,
+              "is_target_dimension": true,
+              "ratio_to_own_target_metric": 300.81925379923007,
+              "ratio_to_metric_owner_knob": 1.0,
+              "metric_owner_knobs": [
+                "K1",
+                "K3"
+              ],
+              "flag_off_target": false
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K2"
+              ],
+              "flag_off_target": false
+            },
+            "local_freq_mae": {
+              "mean": 3.5153943333333335,
+              "sd_across_datasets": 1.5272129141972606,
+              "n_datasets": 3,
+              "deviation": 3.5153943333333335,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.2523726530330844,
+              "ratio_to_metric_owner_knob": 9.850004389741827,
+              "metric_owner_knobs": [
+                "K2"
+              ],
+              "flag_off_target": true
+            },
+            "burst_ratio_delta": {
+              "mean": -0.0004830000000000001,
+              "sd_across_datasets": 0.000689438902296643,
+              "n_datasets": 3,
+              "deviation": -0.0004830000000000001,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 3.4674912643270026e-05,
+              "ratio_to_metric_owner_knob": null,
+              "metric_owner_knobs": [],
+              "flag_off_target": false
+            },
+            "bimodal_gap_delta": {
+              "mean": -0.07335866666666667,
+              "sd_across_datasets": 0.07393778124131727,
+              "n_datasets": 3,
+              "deviation": -0.07335866666666667,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.005266470721104412,
+              "ratio_to_metric_owner_knob": null,
+              "metric_owner_knobs": [],
+              "flag_off_target": false
+            },
+            "payload_entropy_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K4"
+              ],
+              "flag_off_target": false
+            },
+            "byte_range_ratio": {
+              "mean": 1.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K4"
+              ],
+              "flag_off_target": false
+            },
+            "cross_byte_corr_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K5"
+              ],
+              "flag_off_target": false
+            },
+            "temporal_autocorr_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K5"
+              ],
+              "flag_off_target": false
+            }
+          }
+        },
+        "K2": {
+          "target_dimension": "scheduling",
+          "target_metric": "bigram_entropy_delta",
+          "target_deviation": 2.671173,
+          "metrics": {
+            "iat_kl": {
+              "mean": 1.1325806666666667,
+              "sd_across_datasets": 0.026963296550846463,
+              "n_datasets": 3,
+              "deviation": 1.1325806666666667,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.424001240903029,
+              "ratio_to_metric_owner_knob": 0.044505713651797466,
+              "metric_owner_knobs": [
+                "K1",
+                "K3"
+              ],
+              "flag_off_target": true
+            },
+            "iat_std_ratio": {
+              "mean": 24.135253333333335,
+              "sd_across_datasets": 2.3289197366041243,
+              "n_datasets": 3,
+              "deviation": 23.135253333333335,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 8.661083850927415,
+              "ratio_to_metric_owner_knob": 0.005521243165519802,
+              "metric_owner_knobs": [
+                "K1",
+                "K3"
+              ],
+              "flag_off_target": true
+            },
+            "bigram_entropy_delta": {
+              "mean": 2.671173,
+              "sd_across_datasets": 0.3551437057933966,
+              "n_datasets": 3,
+              "deviation": 2.671173,
+              "is_target_dimension": true,
+              "ratio_to_own_target_metric": 1.0,
+              "ratio_to_metric_owner_knob": 1.0,
+              "metric_owner_knobs": [
+                "K2"
+              ],
+              "flag_off_target": false
+            },
+            "local_freq_mae": {
+              "mean": 0.3568926666666667,
+              "sd_across_datasets": 0.12946038186856842,
+              "n_datasets": 3,
+              "deviation": 0.3568926666666667,
+              "is_target_dimension": true,
+              "ratio_to_own_target_metric": 0.13360896754596827,
+              "ratio_to_metric_owner_knob": 1.0,
+              "metric_owner_knobs": [
+                "K2"
+              ],
+              "flag_off_target": false
+            },
+            "burst_ratio_delta": {
+              "mean": 0.016679666666666666,
+              "sd_across_datasets": 0.014406150360947308,
+              "n_datasets": 3,
+              "deviation": 0.016679666666666666,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0062443228748818086,
+              "ratio_to_metric_owner_knob": null,
+              "metric_owner_knobs": [],
+              "flag_off_target": false
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.12637566666666666,
+              "sd_across_datasets": 0.10412410012522982,
+              "n_datasets": 3,
+              "deviation": 0.12637566666666666,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.04731092544985543,
+              "ratio_to_metric_owner_knob": null,
+              "metric_owner_knobs": [],
+              "flag_off_target": false
+            },
+            "payload_entropy_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K4"
+              ],
+              "flag_off_target": false
+            },
+            "byte_range_ratio": {
+              "mean": 1.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K4"
+              ],
+              "flag_off_target": false
+            },
+            "cross_byte_corr_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K5"
+              ],
+              "flag_off_target": false
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.020383,
+              "sd_across_datasets": 0.011061738049089153,
+              "n_datasets": 3,
+              "deviation": -0.020383,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0076307300201072705,
+              "ratio_to_metric_owner_knob": 0.04873067078088291,
+              "metric_owner_knobs": [
+                "K5"
+              ],
+              "flag_off_target": false
+            }
+          }
+        },
+        "K3": {
+          "target_dimension": "timing",
+          "target_metric": "iat_kl",
+          "target_deviation": 25.4479835,
+          "metrics": {
+            "iat_kl": {
+              "mean": 25.4479835,
+              "sd_across_datasets": 0.7479534999999995,
+              "n_datasets": 2,
+              "deviation": 25.4479835,
+              "is_target_dimension": true,
+              "ratio_to_own_target_metric": 1.0,
+              "ratio_to_metric_owner_knob": 1.0,
+              "metric_owner_knobs": [
+                "K1",
+                "K3"
+              ],
+              "flag_off_target": false
+            },
+            "iat_std_ratio": {
+              "mean": 1401.6894,
+              "sd_across_datasets": 678.1663209999999,
+              "n_datasets": 2,
+              "deviation": 1400.6894,
+              "is_target_dimension": true,
+              "ratio_to_own_target_metric": 55.041272720095876,
+              "ratio_to_metric_owner_knob": 0.3342754308907228,
+              "metric_owner_knobs": [
+                "K1",
+                "K3"
+              ],
+              "flag_off_target": false
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 2,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K2"
+              ],
+              "flag_off_target": false
+            },
+            "local_freq_mae": {
+              "mean": 2.7315775,
+              "sd_across_datasets": 0.5310265000000001,
+              "n_datasets": 2,
+              "deviation": 2.7315775,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.10733964441622655,
+              "ratio_to_metric_owner_knob": 7.653778727124308,
+              "metric_owner_knobs": [
+                "K2"
+              ],
+              "flag_off_target": true
+            },
+            "burst_ratio_delta": {
+              "mean": -0.001919,
+              "sd_across_datasets": 0.001919,
+              "n_datasets": 2,
+              "deviation": -0.001919,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 7.540872541040432e-05,
+              "ratio_to_metric_owner_knob": null,
+              "metric_owner_knobs": [],
+              "flag_off_target": false
+            },
+            "bimodal_gap_delta": {
+              "mean": -0.1837145,
+              "sd_across_datasets": 0.0053934999999999955,
+              "n_datasets": 2,
+              "deviation": -0.1837145,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.007219216406675209,
+              "ratio_to_metric_owner_knob": null,
+              "metric_owner_knobs": [],
+              "flag_off_target": false
+            },
+            "payload_entropy_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 2,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K4"
+              ],
+              "flag_off_target": false
+            },
+            "byte_range_ratio": {
+              "mean": 1.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 2,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K4"
+              ],
+              "flag_off_target": false
+            },
+            "cross_byte_corr_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 2,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K5"
+              ],
+              "flag_off_target": false
+            },
+            "temporal_autocorr_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 2,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K5"
+              ],
+              "flag_off_target": false
+            }
+          }
+        },
+        "K4": {
+          "target_dimension": "payload",
+          "target_metric": "payload_entropy_delta",
+          "target_deviation": 4.105417666666667,
+          "metrics": {
+            "iat_kl": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K1",
+                "K3"
+              ],
+              "flag_off_target": false
+            },
+            "iat_std_ratio": {
+              "mean": 1.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K1",
+                "K3"
+              ],
+              "flag_off_target": false
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K2"
+              ],
+              "flag_off_target": false
+            },
+            "local_freq_mae": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K2"
+              ],
+              "flag_off_target": false
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": null,
+              "metric_owner_knobs": [],
+              "flag_off_target": false
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": null,
+              "metric_owner_knobs": [],
+              "flag_off_target": false
+            },
+            "payload_entropy_delta": {
+              "mean": 4.105417666666667,
+              "sd_across_datasets": 0.21264711906557499,
+              "n_datasets": 3,
+              "deviation": 4.105417666666667,
+              "is_target_dimension": true,
+              "ratio_to_own_target_metric": 1.0,
+              "ratio_to_metric_owner_knob": 1.0,
+              "metric_owner_knobs": [
+                "K4"
+              ],
+              "flag_off_target": false
+            },
+            "byte_range_ratio": {
+              "mean": 32.770625,
+              "sd_across_datasets": 3.1526174596110863,
+              "n_datasets": 3,
+              "deviation": 31.770625000000003,
+              "is_target_dimension": true,
+              "ratio_to_own_target_metric": 7.7387071376335,
+              "ratio_to_metric_owner_knob": 1.0,
+              "metric_owner_knobs": [
+                "K4"
+              ],
+              "flag_off_target": false
+            },
+            "cross_byte_corr_delta": {
+              "mean": 0.21888699999999997,
+              "sd_across_datasets": 0.06273140157847583,
+              "n_datasets": 3,
+              "deviation": 0.21888699999999997,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0533166215406585,
+              "ratio_to_metric_owner_knob": 2.6897233930129394,
+              "metric_owner_knobs": [
+                "K5"
+              ],
+              "flag_off_target": true
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.5324143333333334,
+              "sd_across_datasets": 0.03773361003432115,
+              "n_datasets": 3,
+              "deviation": -0.5324143333333334,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.12968578998823752,
+              "ratio_to_metric_owner_knob": 1.2728699208502148,
+              "metric_owner_knobs": [
+                "K5"
+              ],
+              "flag_off_target": true
+            }
+          }
+        },
+        "K5": {
+          "target_dimension": "cross_signal",
+          "target_metric": "cross_byte_corr_delta",
+          "target_deviation": 0.08137899999999999,
+          "metrics": {
+            "iat_kl": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K1",
+                "K3"
+              ],
+              "flag_off_target": false
+            },
+            "iat_std_ratio": {
+              "mean": 1.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K1",
+                "K3"
+              ],
+              "flag_off_target": false
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K2"
+              ],
+              "flag_off_target": false
+            },
+            "local_freq_mae": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K2"
+              ],
+              "flag_off_target": false
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": null,
+              "metric_owner_knobs": [],
+              "flag_off_target": false
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": null,
+              "metric_owner_knobs": [],
+              "flag_off_target": false
+            },
+            "payload_entropy_delta": {
+              "mean": -0.0016769999999999999,
+              "sd_across_datasets": 0.001127994089819032,
+              "n_datasets": 3,
+              "deviation": -0.0016769999999999999,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.020607281976922794,
+              "ratio_to_metric_owner_knob": 0.0004084846259653808,
+              "metric_owner_knobs": [
+                "K4"
+              ],
+              "flag_off_target": false
+            },
+            "byte_range_ratio": {
+              "mean": 0.9983356666666667,
+              "sd_across_datasets": 0.001591107231528486,
+              "n_datasets": 3,
+              "deviation": -0.0016643333333332677,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.02045163166582617,
+              "ratio_to_metric_owner_knob": 5.238591728470144e-05,
+              "metric_owner_knobs": [
+                "K4"
+              ],
+              "flag_off_target": false
+            },
+            "cross_byte_corr_delta": {
+              "mean": -0.08137899999999999,
+              "sd_across_datasets": 0.017392964842142356,
+              "n_datasets": 3,
+              "deviation": -0.08137899999999999,
+              "is_target_dimension": true,
+              "ratio_to_own_target_metric": 1.0,
+              "ratio_to_metric_owner_knob": 1.0,
+              "metric_owner_knobs": [
+                "K5"
+              ],
+              "flag_off_target": false
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.4182786666666667,
+              "sd_across_datasets": 0.02936194412652012,
+              "n_datasets": 3,
+              "deviation": -0.4182786666666667,
+              "is_target_dimension": true,
+              "ratio_to_own_target_metric": 5.139884573006141,
+              "ratio_to_metric_owner_knob": 1.0,
+              "metric_owner_knobs": [
+                "K5"
+              ],
+              "flag_off_target": false
+            }
+          }
+        }
+      },
+      "side_effects": {
+        "K1": [
+          "local ID-frequency MAE: +3.515 (25% of own target metric; 985% of K2's change on this metric)"
+        ],
+        "K2": [
+          "IAT KL divergence: +1.133 (42% of own target metric; 4% of K1/K3's change on this metric)",
+          "IAT std ratio (1 = unchanged): +23.135 (866% of own target metric; 1% of K1/K3's change on this metric)"
+        ],
+        "K3": [
+          "local ID-frequency MAE: +2.732 (11% of own target metric; 765% of K2's change on this metric)"
+        ],
+        "K4": [
+          "cross-byte correlation \u0394: +0.219 (5% of own target metric; 269% of K5's change on this metric)",
+          "within-ID temporal autocorrelation \u0394: -0.532 (13% of own target metric; 127% of K5's change on this metric)"
+        ],
+        "K5": [
+          "none \u2265 25 % under either rule"
+        ]
+      }
+    },
+    "1.0": {
+      "per_dataset": {
+        "car_hacking": {
+          "K1": {
+            "iat_kl": {
+              "mean": 15.55399,
+              "std": 0.098777
+            },
+            "iat_std_ratio": {
+              "mean": 213.623721,
+              "std": 0.653545
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "local_freq_mae": {
+              "mean": 6.773727,
+              "std": 0.002321
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "std": 1e-06
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.05953,
+              "std": 0.009553
+            },
+            "payload_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "byte_range_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "cross_byte_corr_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "temporal_autocorr_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "K2": {
+            "iat_kl": {
+              "mean": 2.480453,
+              "std": 0.002789
+            },
+            "iat_std_ratio": {
+              "mean": 25.728612,
+              "std": 0.076865
+            },
+            "bigram_entropy_delta": {
+              "mean": 2.484955,
+              "std": 0.000183
+            },
+            "local_freq_mae": {
+              "mean": 0.650222,
+              "std": 0.003056
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.036363,
+              "std": 0.001267
+            },
+            "payload_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "byte_range_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "cross_byte_corr_delta": {
+              "mean": -0.0,
+              "std": 0.0
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.04207,
+              "std": 0.000203
+            }
+          },
+          "K4": {
+            "iat_kl": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "iat_std_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "local_freq_mae": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "payload_entropy_delta": {
+              "mean": 5.997987,
+              "std": 0.00069
+            },
+            "byte_range_ratio": {
+              "mean": 29.642579,
+              "std": 0.000617
+            },
+            "cross_byte_corr_delta": {
+              "mean": -0.127491,
+              "std": 0.000299
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.609704,
+              "std": 0.000705
+            }
+          },
+          "K5": {
+            "iat_kl": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "iat_std_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "local_freq_mae": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "payload_entropy_delta": {
+              "mean": -0.001313,
+              "std": 0.000379
+            },
+            "byte_range_ratio": {
+              "mean": 0.998647,
+              "std": 0.000392
+            },
+            "cross_byte_corr_delta": {
+              "mean": -0.130802,
+              "std": 0.001101
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.608959,
+              "std": 0.000992
+            }
+          }
+        },
+        "mirgu": {
+          "K1": {
+            "iat_kl": {
+              "mean": 17.049652,
+              "std": 0.080986
+            },
+            "iat_std_ratio": {
+              "mean": 2834.121764,
+              "std": 63.154779
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "local_freq_mae": {
+              "mean": 3.215639,
+              "std": 0.008723
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "bimodal_gap_delta": {
+              "mean": -0.14089,
+              "std": 0.002473
+            },
+            "payload_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "byte_range_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "cross_byte_corr_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "temporal_autocorr_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "K2": {
+            "iat_kl": {
+              "mean": 2.524531,
+              "std": 0.000874
+            },
+            "iat_std_ratio": {
+              "mean": 34.277765,
+              "std": 0.110738
+            },
+            "bigram_entropy_delta": {
+              "mean": 2.921731,
+              "std": 0.000573
+            },
+            "local_freq_mae": {
+              "mean": 0.424001,
+              "std": 0.001893
+            },
+            "burst_ratio_delta": {
+              "mean": 0.045391,
+              "std": 0.000175
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.082009,
+              "std": 0.059783
+            },
+            "payload_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "byte_range_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "cross_byte_corr_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.045925,
+              "std": 0.000156
+            }
+          },
+          "K3": {
+            "iat_kl": {
+              "mean": 25.527584,
+              "std": 0.0
+            },
+            "iat_std_ratio": {
+              "mean": 1447.020566,
+              "std": 0.0
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "local_freq_mae": {
+              "mean": 3.335226,
+              "std": 0.0
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "bimodal_gap_delta": {
+              "mean": -0.11968,
+              "std": 0.0
+            },
+            "payload_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "byte_range_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "cross_byte_corr_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "temporal_autocorr_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "K4": {
+            "iat_kl": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "iat_std_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "local_freq_mae": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "payload_entropy_delta": {
+              "mean": 6.882935,
+              "std": 0.000733
+            },
+            "byte_range_ratio": {
+              "mean": 31.58667,
+              "std": 0.000624
+            },
+            "cross_byte_corr_delta": {
+              "mean": -0.132299,
+              "std": 0.00025
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.523097,
+              "std": 0.000848
+            }
+          },
+          "K5": {
+            "iat_kl": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "iat_std_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "local_freq_mae": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "payload_entropy_delta": {
+              "mean": -0.000826,
+              "std": 0.000129
+            },
+            "byte_range_ratio": {
+              "mean": 0.999566,
+              "std": 0.000141
+            },
+            "cross_byte_corr_delta": {
+              "mean": -0.142115,
+              "std": 0.000192
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.522995,
+              "std": 0.00171
+            }
+          }
+        },
+        "road": {
+          "K1": {
+            "iat_kl": {
+              "mean": 18.54713,
+              "std": 0.118147
+            },
+            "iat_std_ratio": {
+              "mean": 32087.009252,
+              "std": 1312.520315
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "local_freq_mae": {
+              "mean": 2.219415,
+              "std": 0.007589
+            },
+            "burst_ratio_delta": {
+              "mean": -0.003834,
+              "std": 1e-06
+            },
+            "bimodal_gap_delta": {
+              "mean": -0.130795,
+              "std": 0.010201
+            },
+            "payload_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "byte_range_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "cross_byte_corr_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "temporal_autocorr_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "K2": {
+            "iat_kl": {
+              "mean": 2.728634,
+              "std": 0.080367
+            },
+            "iat_std_ratio": {
+              "mean": 29.991326,
+              "std": 0.105575
+            },
+            "bigram_entropy_delta": {
+              "mean": 3.499648,
+              "std": 0.00027
+            },
+            "local_freq_mae": {
+              "mean": 0.293544,
+              "std": 0.001115
+            },
+            "burst_ratio_delta": {
+              "mean": 0.020313,
+              "std": 9.3e-05
+            },
+            "bimodal_gap_delta": {
+              "mean": -0.149958,
+              "std": 4e-06
+            },
+            "payload_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "byte_range_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "cross_byte_corr_delta": {
+              "mean": -0.0,
+              "std": 0.0
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.007426,
+              "std": 0.000507
+            }
+          },
+          "K3": {
+            "iat_kl": {
+              "mean": 23.853914,
+              "std": 0.0
+            },
+            "iat_std_ratio": {
+              "mean": 4159.620391,
+              "std": 0.0
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "local_freq_mae": {
+              "mean": 2.227149,
+              "std": 0.0
+            },
+            "burst_ratio_delta": {
+              "mean": -0.003838,
+              "std": 0.0
+            },
+            "bimodal_gap_delta": {
+              "mean": -0.172422,
+              "std": 0.0
+            },
+            "payload_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "byte_range_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "cross_byte_corr_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "temporal_autocorr_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "K4": {
+            "iat_kl": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "iat_std_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "local_freq_mae": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "payload_entropy_delta": {
+              "mean": 6.799757,
+              "std": 0.000905
+            },
+            "byte_range_ratio": {
+              "mean": 37.1412,
+              "std": 0.080609
+            },
+            "cross_byte_corr_delta": {
+              "mean": -0.192787,
+              "std": 0.0004
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.537681,
+              "std": 0.001093
+            }
+          },
+          "K5": {
+            "iat_kl": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "iat_std_ratio": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "local_freq_mae": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "payload_entropy_delta": {
+              "mean": -0.003202,
+              "std": 0.000544
+            },
+            "byte_range_ratio": {
+              "mean": 0.994772,
+              "std": 0.001904
+            },
+            "cross_byte_corr_delta": {
+              "mean": -0.203493,
+              "std": 0.000297
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.537622,
+              "std": 0.001368
+            }
+          }
+        }
+      },
+      "pooled": {
+        "K1": {
+          "target_dimension": "timing",
+          "target_metric": "iat_kl",
+          "target_deviation": 17.050257333333334,
+          "metrics": {
+            "iat_kl": {
+              "mean": 17.050257333333334,
+              "sd_across_datasets": 1.2219443630873248,
+              "n_datasets": 3,
+              "deviation": 17.050257333333334,
+              "is_target_dimension": true,
+              "ratio_to_own_target_metric": 1.0,
+              "ratio_to_metric_owner_knob": 0.6905524548215745,
+              "metric_owner_knobs": [
+                "K1",
+                "K3"
+              ],
+              "flag_off_target": false
+            },
+            "iat_std_ratio": {
+              "mean": 11711.584912333334,
+              "sd_across_datasets": 14447.264799134178,
+              "n_datasets": 3,
+              "deviation": 11710.584912333334,
+              "is_target_dimension": true,
+              "ratio_to_own_target_metric": 686.8274585767738,
+              "ratio_to_metric_owner_knob": 1.0,
+              "metric_owner_knobs": [
+                "K1",
+                "K3"
+              ],
+              "flag_off_target": false
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K2"
+              ],
+              "flag_off_target": false
+            },
+            "local_freq_mae": {
+              "mean": 4.069593666666667,
+              "sd_across_datasets": 1.9548859093524842,
+              "n_datasets": 3,
+              "deviation": 4.069593666666667,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.23868224315363218,
+              "ratio_to_metric_owner_knob": 8.926067817106278,
+              "metric_owner_knobs": [
+                "K2"
+              ],
+              "flag_off_target": true
+            },
+            "burst_ratio_delta": {
+              "mean": -0.001278,
+              "sd_across_datasets": 0.0018073649327128157,
+              "n_datasets": 3,
+              "deviation": -0.001278,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 7.495488044637919e-05,
+              "ratio_to_metric_owner_knob": null,
+              "metric_owner_knobs": [],
+              "flag_off_target": false
+            },
+            "bimodal_gap_delta": {
+              "mean": -0.07071833333333333,
+              "sd_across_datasets": 0.0921916428184006,
+              "n_datasets": 3,
+              "deviation": -0.07071833333333333,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.004147640235029101,
+              "ratio_to_metric_owner_knob": null,
+              "metric_owner_knobs": [],
+              "flag_off_target": false
+            },
+            "payload_entropy_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K4"
+              ],
+              "flag_off_target": false
+            },
+            "byte_range_ratio": {
+              "mean": 1.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K4"
+              ],
+              "flag_off_target": false
+            },
+            "cross_byte_corr_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K5"
+              ],
+              "flag_off_target": false
+            },
+            "temporal_autocorr_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K5"
+              ],
+              "flag_off_target": false
+            }
+          }
+        },
+        "K2": {
+          "target_dimension": "scheduling",
+          "target_metric": "bigram_entropy_delta",
+          "target_deviation": 2.968778,
+          "metrics": {
+            "iat_kl": {
+              "mean": 2.5778726666666665,
+              "sd_across_datasets": 0.10811244838078961,
+              "n_datasets": 3,
+              "deviation": 2.5778726666666665,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.8683278664375264,
+              "ratio_to_metric_owner_knob": 0.10440641823650901,
+              "metric_owner_knobs": [
+                "K1",
+                "K3"
+              ],
+              "flag_off_target": true
+            },
+            "iat_std_ratio": {
+              "mean": 29.999234333333334,
+              "sd_across_datasets": 3.4901815770008633,
+              "n_datasets": 3,
+              "deviation": 28.999234333333334,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 9.768071015526703,
+              "ratio_to_metric_owner_knob": 0.002476326720691122,
+              "metric_owner_knobs": [
+                "K1",
+                "K3"
+              ],
+              "flag_off_target": true
+            },
+            "bigram_entropy_delta": {
+              "mean": 2.968778,
+              "sd_across_datasets": 0.41558034619794054,
+              "n_datasets": 3,
+              "deviation": 2.968778,
+              "is_target_dimension": true,
+              "ratio_to_own_target_metric": 1.0,
+              "ratio_to_metric_owner_knob": 1.0,
+              "metric_owner_knobs": [
+                "K2"
+              ],
+              "flag_off_target": false
+            },
+            "local_freq_mae": {
+              "mean": 0.4559223333333333,
+              "sd_across_datasets": 0.1473522481727223,
+              "n_datasets": 3,
+              "deviation": 0.4559223333333333,
+              "is_target_dimension": true,
+              "ratio_to_own_target_metric": 0.15357239016636923,
+              "ratio_to_metric_owner_knob": 1.0,
+              "metric_owner_knobs": [
+                "K2"
+              ],
+              "flag_off_target": false
+            },
+            "burst_ratio_delta": {
+              "mean": 0.02190133333333333,
+              "sd_across_datasets": 0.018564802222365732,
+              "n_datasets": 3,
+              "deviation": 0.02190133333333333,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0073772216492217785,
+              "ratio_to_metric_owner_knob": null,
+              "metric_owner_knobs": [],
+              "flag_off_target": false
+            },
+            "bimodal_gap_delta": {
+              "mean": -0.010528666666666667,
+              "sd_across_datasets": 0.10033707714277687,
+              "n_datasets": 3,
+              "deviation": -0.010528666666666667,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0035464647968513198,
+              "ratio_to_metric_owner_knob": null,
+              "metric_owner_knobs": [],
+              "flag_off_target": false
+            },
+            "payload_entropy_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K4"
+              ],
+              "flag_off_target": false
+            },
+            "byte_range_ratio": {
+              "mean": 1.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K4"
+              ],
+              "flag_off_target": false
+            },
+            "cross_byte_corr_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K5"
+              ],
+              "flag_off_target": false
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.031807,
+              "sd_across_datasets": 0.01731165555341256,
+              "n_datasets": 3,
+              "deviation": -0.031807,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.010713835793717147,
+              "ratio_to_metric_owner_knob": 0.057152834012947004,
+              "metric_owner_knobs": [
+                "K5"
+              ],
+              "flag_off_target": false
+            }
+          }
+        },
+        "K3": {
+          "target_dimension": "timing",
+          "target_metric": "iat_kl",
+          "target_deviation": 24.690749,
+          "metrics": {
+            "iat_kl": {
+              "mean": 24.690749,
+              "sd_across_datasets": 0.8368350000000007,
+              "n_datasets": 2,
+              "deviation": 24.690749,
+              "is_target_dimension": true,
+              "ratio_to_own_target_metric": 1.0,
+              "ratio_to_metric_owner_knob": 1.0,
+              "metric_owner_knobs": [
+                "K1",
+                "K3"
+              ],
+              "flag_off_target": false
+            },
+            "iat_std_ratio": {
+              "mean": 2803.3204785000003,
+              "sd_across_datasets": 1356.2999125000001,
+              "n_datasets": 2,
+              "deviation": 2802.3204785000003,
+              "is_target_dimension": true,
+              "ratio_to_own_target_metric": 113.49677883404834,
+              "ratio_to_metric_owner_knob": 0.23929807942801024,
+              "metric_owner_knobs": [
+                "K1",
+                "K3"
+              ],
+              "flag_off_target": false
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 2,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K2"
+              ],
+              "flag_off_target": false
+            },
+            "local_freq_mae": {
+              "mean": 2.7811874999999997,
+              "sd_across_datasets": 0.5540385000000001,
+              "n_datasets": 2,
+              "deviation": 2.7811874999999997,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.11264087209343061,
+              "ratio_to_metric_owner_knob": 6.100134379612902,
+              "metric_owner_knobs": [
+                "K2"
+              ],
+              "flag_off_target": true
+            },
+            "burst_ratio_delta": {
+              "mean": -0.001919,
+              "sd_across_datasets": 0.001919,
+              "n_datasets": 2,
+              "deviation": -0.001919,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 7.772141703761193e-05,
+              "ratio_to_metric_owner_knob": null,
+              "metric_owner_knobs": [],
+              "flag_off_target": false
+            },
+            "bimodal_gap_delta": {
+              "mean": -0.146051,
+              "sd_across_datasets": 0.026371,
+              "n_datasets": 2,
+              "deviation": -0.146051,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.005915211401646827,
+              "ratio_to_metric_owner_knob": null,
+              "metric_owner_knobs": [],
+              "flag_off_target": false
+            },
+            "payload_entropy_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 2,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K4"
+              ],
+              "flag_off_target": false
+            },
+            "byte_range_ratio": {
+              "mean": 1.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 2,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K4"
+              ],
+              "flag_off_target": false
+            },
+            "cross_byte_corr_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 2,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K5"
+              ],
+              "flag_off_target": false
+            },
+            "temporal_autocorr_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 2,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K5"
+              ],
+              "flag_off_target": false
+            }
+          }
+        },
+        "K4": {
+          "target_dimension": "payload",
+          "target_metric": "payload_entropy_delta",
+          "target_deviation": 6.560226333333333,
+          "metrics": {
+            "iat_kl": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K1",
+                "K3"
+              ],
+              "flag_off_target": false
+            },
+            "iat_std_ratio": {
+              "mean": 1.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K1",
+                "K3"
+              ],
+              "flag_off_target": false
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K2"
+              ],
+              "flag_off_target": false
+            },
+            "local_freq_mae": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K2"
+              ],
+              "flag_off_target": false
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": null,
+              "metric_owner_knobs": [],
+              "flag_off_target": false
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": null,
+              "metric_owner_knobs": [],
+              "flag_off_target": false
+            },
+            "payload_entropy_delta": {
+              "mean": 6.560226333333333,
+              "sd_across_datasets": 0.3990108151260507,
+              "n_datasets": 3,
+              "deviation": 6.560226333333333,
+              "is_target_dimension": true,
+              "ratio_to_own_target_metric": 1.0,
+              "ratio_to_metric_owner_knob": 1.0,
+              "metric_owner_knobs": [
+                "K4"
+              ],
+              "flag_off_target": false
+            },
+            "byte_range_ratio": {
+              "mean": 32.79014966666667,
+              "sd_across_datasets": 3.1773785533014807,
+              "n_datasets": 3,
+              "deviation": 31.79014966666667,
+              "is_target_dimension": true,
+              "ratio_to_own_target_metric": 4.84589220727598,
+              "ratio_to_metric_owner_knob": 1.0,
+              "metric_owner_knobs": [
+                "K4"
+              ],
+              "flag_off_target": false
+            },
+            "cross_byte_corr_delta": {
+              "mean": -0.150859,
+              "sd_across_datasets": 0.029712478904774443,
+              "n_datasets": 3,
+              "deviation": -0.150859,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.022996005371562638,
+              "ratio_to_metric_owner_knob": 0.9499737620956739,
+              "metric_owner_knobs": [
+                "K5"
+              ],
+              "flag_off_target": true
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.5568273333333335,
+              "sd_across_datasets": 0.037860530656021664,
+              "n_datasets": 3,
+              "deviation": -0.5568273333333335,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.08487928693923621,
+              "ratio_to_metric_owner_knob": 1.000542652745368,
+              "metric_owner_knobs": [
+                "K5"
+              ],
+              "flag_off_target": true
+            }
+          }
+        },
+        "K5": {
+          "target_dimension": "cross_signal",
+          "target_metric": "cross_byte_corr_delta",
+          "target_deviation": 0.15880333333333332,
+          "metrics": {
+            "iat_kl": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K1",
+                "K3"
+              ],
+              "flag_off_target": false
+            },
+            "iat_std_ratio": {
+              "mean": 1.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K1",
+                "K3"
+              ],
+              "flag_off_target": false
+            },
+            "bigram_entropy_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K2"
+              ],
+              "flag_off_target": false
+            },
+            "local_freq_mae": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": 0.0,
+              "metric_owner_knobs": [
+                "K2"
+              ],
+              "flag_off_target": false
+            },
+            "burst_ratio_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": null,
+              "metric_owner_knobs": [],
+              "flag_off_target": false
+            },
+            "bimodal_gap_delta": {
+              "mean": 0.0,
+              "sd_across_datasets": 0.0,
+              "n_datasets": 3,
+              "deviation": 0.0,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.0,
+              "ratio_to_metric_owner_knob": null,
+              "metric_owner_knobs": [],
+              "flag_off_target": false
+            },
+            "payload_entropy_delta": {
+              "mean": -0.0017803333333333334,
+              "sd_across_datasets": 0.0010247420271571877,
+              "n_datasets": 3,
+              "deviation": -0.0017803333333333334,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.01121093176045843,
+              "ratio_to_metric_owner_knob": 0.00027138291316066896,
+              "metric_owner_knobs": [
+                "K4"
+              ],
+              "flag_off_target": false
+            },
+            "byte_range_ratio": {
+              "mean": 0.9976616666666667,
+              "sd_across_datasets": 0.0020774616455879083,
+              "n_datasets": 3,
+              "deviation": -0.002338333333333331,
+              "is_target_dimension": false,
+              "ratio_to_own_target_metric": 0.014724711907810486,
+              "ratio_to_metric_owner_knob": 7.355527916199694e-05,
+              "metric_owner_knobs": [
+                "K4"
+              ],
+              "flag_off_target": false
+            },
+            "cross_byte_corr_delta": {
+              "mean": -0.15880333333333332,
+              "sd_across_datasets": 0.031936089536586804,
+              "n_datasets": 3,
+              "deviation": -0.15880333333333332,
+              "is_target_dimension": true,
+              "ratio_to_own_target_metric": 1.0,
+              "ratio_to_metric_owner_knob": 1.0,
+              "metric_owner_knobs": [
+                "K5"
+              ],
+              "flag_off_target": false
+            },
+            "temporal_autocorr_delta": {
+              "mean": -0.5565253333333333,
+              "sd_across_datasets": 0.037553999630162205,
+              "n_datasets": 3,
+              "deviation": -0.5565253333333333,
+              "is_target_dimension": true,
+              "ratio_to_own_target_metric": 3.5044940282529753,
+              "ratio_to_metric_owner_knob": 1.0,
+              "metric_owner_knobs": [
+                "K5"
+              ],
+              "flag_off_target": false
+            }
+          }
+        }
+      },
+      "side_effects": {
+        "K1": [
+          "local ID-frequency MAE: +4.070 (24% of own target metric; 893% of K2's change on this metric)"
+        ],
+        "K2": [
+          "IAT KL divergence: +2.578 (87% of own target metric; 10% of K1/K3's change on this metric)",
+          "IAT std ratio (1 = unchanged): +28.999 (977% of own target metric; 0% of K1/K3's change on this metric)"
+        ],
+        "K3": [
+          "local ID-frequency MAE: +2.781 (11% of own target metric; 610% of K2's change on this metric)"
+        ],
+        "K4": [
+          "cross-byte correlation \u0394: -0.151 (2% of own target metric; 95% of K5's change on this metric)",
+          "within-ID temporal autocorrelation \u0394: -0.557 (8% of own target metric; 100% of K5's change on this metric)"
+        ],
+        "K5": [
+          "none \u2265 25 % under either rule"
+        ]
+      }
+    }
+  }
+}

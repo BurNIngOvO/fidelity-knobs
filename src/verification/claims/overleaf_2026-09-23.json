@@ -1,0 +1,2661 @@
+{
+  "registry": "overleaf_2026-09-23",
+  "description": "Numeric assertions of the Overleaf snapshot 2026-09-23 (main.tex body) mapped to the artifact fields that must reproduce them. Built 2026-09-24 (audit Phase 3.3, B-11 / MG-19 / MG-03). Tolerance = half a unit of the printed precision unless 'tol' is given. status 'external' = artifact outside this repository; 'unwired' = registered but not mapped to a field; both are reported as not checked, never dropped.",
+  "manuscript": {
+    "path": "paper/manuscript_snapshot_2026-09-23.tex",
+    "sha256": "d2abed5cb00832ada3badf28e53079b0b68b2c5df23115da7d5e220de0fa76df",
+    "tables_sha256": {
+      "tables/v4_cross_dataset_summary.tex": "f6010b22ec336a5d5d3f7fcd942e3b00c8b83497ed3cf40e7ce5f172346aaaed",
+      "tables/knob_validation_table.tex": "00d489eba95361096bfb9cb3ee368e32ccbf2382b4e0d49e0064787d5661d522",
+      "tables/v4_baseline_auc0_table.tex": "0f87458e549df97583648d723327c3b018c79263dd648c6641721d0b8d51c4dd"
+    },
+    "figures": [
+      "fig2_feature_masking_k1",
+      "fig5_k2_frequency_cross_dataset",
+      "fig3_payload_spectrum_k4",
+      "fig4_category_confound_k4",
+      "fig6_road_paradox"
+    ],
+    "figure_generator": "src/step3/paper_figures_2026_09.py (provenance.json; checked by tests/test_paper_assets_2026_09.py)"
+  },
+  "claims": [
+    {
+      "id": "seeds_car_hacking",
+      "tex": "main.tex:267,299,362,465,535",
+      "text": "ten seeds for car_hacking",
+      "check": "n_seeds",
+      "args": {
+        "dataset": "car_hacking"
+      },
+      "expected": 10,
+      "exact": true
+    },
+    {
+      "id": "seeds_mirgu",
+      "tex": "main.tex:267,299,362,465,535",
+      "text": "ten seeds for mirgu",
+      "check": "n_seeds",
+      "args": {
+        "dataset": "mirgu"
+      },
+      "expected": 10,
+      "exact": true
+    },
+    {
+      "id": "seeds_road",
+      "tex": "main.tex:267,299,362,465,535",
+      "text": "five seeds for road",
+      "check": "n_seeds",
+      "args": {
+        "dataset": "road"
+      },
+      "expected": 5,
+      "exact": true
+    },
+    {
+      "id": "dr_six_cells_retain_ten_seeds",
+      "tex": "main.tex:267",
+      "text": "All six computable knob--dataset cells retain ten seeds",
+      "check": "dr_cells_retain_seeds",
+      "args": {
+        "file": "outputs/paper_figures/diagonal_ratio_summary_v4.json",
+        "seeds": 10
+      },
+      "expected": {
+        "n_cells": 6
+      }
+    },
+    {
+      "id": "dr_bootstrap_1000",
+      "tex": "main.tex:267",
+      "text": "The supplementary bootstrap resamples these ratios 1,000 times",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/paper_figures/dr_bootstrap_ci_v4.json",
+        "path": [
+          "1",
+          "car_hacking",
+          "n_boot"
+        ]
+      },
+      "expected": 1000,
+      "exact": true
+    },
+    {
+      "id": "dr_offtarget_seven_ch",
+      "tex": "main.tex:465",
+      "text": "seven off-target probes on Car-Hacking",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/paper_figures/diagonal_ratio_summary_v4.json",
+        "path": [
+          "aggregate_dr",
+          "1",
+          "car_hacking",
+          "n_valid_off_target"
+        ]
+      },
+      "expected": 7,
+      "exact": true
+    },
+    {
+      "id": "dr_offtarget_six_mirgu",
+      "tex": "main.tex:465",
+      "text": "six on CAN-MIRGU",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/paper_figures/diagonal_ratio_summary_v4.json",
+        "path": [
+          "aggregate_dr",
+          "1",
+          "mirgu",
+          "n_valid_off_target"
+        ]
+      },
+      "expected": 6,
+      "exact": true
+    },
+    {
+      "id": "dr_one_eligible_target_per_cell",
+      "tex": "main.tex:465",
+      "text": "Each cell has one eligible target",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/paper_figures/diagonal_ratio_summary_v4.json",
+        "path": [
+          "aggregate_dr",
+          "1",
+          "car_hacking",
+          "n_valid_targets"
+        ]
+      },
+      "expected": 1,
+      "exact": true
+    },
+    {
+      "id": "protocol_benign_cap_1e6",
+      "tex": "main.tex:299",
+      "text": "benign input capped at 1,000,000 frames before the chronological 80/20 split",
+      "status": "unwired",
+      "reason": "protocol parameter of the follow-up campaign (outputs/reviewer/13_followup_2026-09-07/02_duration/*/protocol.json); field name not mapped in this registry",
+      "expected": 1000000
+    },
+    {
+      "id": "dr_K1_car_hacking_mean",
+      "tex": "main.tex:271,460",
+      "text": "mean original DR 0.4971 on Car-Hacking",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/paper_figures/diagonal_ratio_summary_v4.json",
+        "path": [
+          "dr_with_ci",
+          "1",
+          "car_hacking",
+          "dr_mean"
+        ]
+      },
+      "expected": 0.4971,
+      "dp": 4
+    },
+    {
+      "id": "dr_K1_mirgu_mean",
+      "tex": "main.tex:271",
+      "text": "from 0.3366 ... on CAN-MIRGU",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/paper_figures/diagonal_ratio_summary_v4.json",
+        "path": [
+          "dr_with_ci",
+          "1",
+          "mirgu",
+          "dr_mean"
+        ]
+      },
+      "expected": 0.3366,
+      "dp": 4
+    },
+    {
+      "id": "dr_K2_car_hacking",
+      "tex": "main.tex:378",
+      "text": "SequenceIDS ... with DR = 0.240",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/paper_figures/diagonal_ratio_summary_v4.json",
+        "path": [
+          "dr_with_ci",
+          "2",
+          "car_hacking",
+          "dr_mean"
+        ]
+      },
+      "expected": 0.24,
+      "dp": 3
+    },
+    {
+      "id": "dr_K3_mirgu",
+      "tex": "main.tex:421",
+      "text": "On CAN-MIRGU ... with DR = 0.315",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/paper_figures/diagonal_ratio_summary_v4.json",
+        "path": [
+          "dr_with_ci",
+          "3",
+          "mirgu",
+          "dr_mean"
+        ]
+      },
+      "expected": 0.315,
+      "dp": 3
+    },
+    {
+      "id": "dr_alt_target_ch_0.9984",
+      "tex": "main.tex:271",
+      "text": "Adding HybridTimingIDS to the K1 target set changes the mean original DR from 0.4971 to 0.9984 on Car-Hacking",
+      "status": "external",
+      "reason": "Alternative-target DR from a historical analysis; its source artifact is not included in this registry.",
+      "expected": 0.9984
+    },
+    {
+      "id": "dr_alt_target_mirgu_0.9060",
+      "tex": "main.tex:271",
+      "text": "... and from 0.3366 to 0.9060 on CAN-MIRGU",
+      "status": "external",
+      "reason": "same PKG3 computation as dr_alt_target_ch_0.9984",
+      "expected": 0.906
+    },
+    {
+      "id": "drdef_K1_ch_max_over_grid",
+      "tex": "main.tex:460",
+      "text": "K1 DR on Car-Hacking 0.4971 (maximum over grid)",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/01_reanalysis/dr_comparison.json",
+        "path": [
+          "max_over_grid",
+          "per_seed_dr",
+          "1",
+          "car_hacking",
+          "dr_mean"
+        ]
+      },
+      "expected": 0.4971,
+      "dp": 4
+    },
+    {
+      "id": "drdef_K1_ch_endpoint",
+      "tex": "main.tex:460",
+      "text": "... to 0.5835 (endpoint)",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/01_reanalysis/dr_comparison.json",
+        "path": [
+          "endpoint",
+          "per_seed_dr",
+          "1",
+          "car_hacking",
+          "dr_mean"
+        ]
+      },
+      "expected": 0.5835,
+      "dp": 4
+    },
+    {
+      "id": "drdef_K4_mirgu_max_over_grid",
+      "tex": "main.tex:460",
+      "text": "K4 DR on CAN-MIRGU from 0.1118",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/01_reanalysis/dr_comparison.json",
+        "path": [
+          "max_over_grid",
+          "per_seed_dr",
+          "4",
+          "mirgu",
+          "dr_mean"
+        ]
+      },
+      "expected": 0.1118,
+      "dp": 4
+    },
+    {
+      "id": "drdef_K4_mirgu_endpoint",
+      "tex": "main.tex:460",
+      "text": "... to 0.2164",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/01_reanalysis/dr_comparison.json",
+        "path": [
+          "endpoint",
+          "per_seed_dr",
+          "4",
+          "mirgu",
+          "dr_mean"
+        ]
+      },
+      "expected": 0.2164,
+      "dp": 4
+    },
+    {
+      "id": "drdef_K4_mirgu_norm_max_over_grid",
+      "tex": "main.tex:460",
+      "text": "group-normalised K4 value from 0.4300",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/01_reanalysis/dr_comparison.json",
+        "path": [
+          "max_over_grid",
+          "per_seed_dr",
+          "4",
+          "mirgu",
+          "dr_norm_mean"
+        ]
+      },
+      "expected": 0.43,
+      "dp": 4
+    },
+    {
+      "id": "drdef_K4_mirgu_norm_endpoint",
+      "tex": "main.tex:460",
+      "text": "... to 0.6197",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/01_reanalysis/dr_comparison.json",
+        "path": [
+          "endpoint",
+          "per_seed_dr",
+          "4",
+          "mirgu",
+          "dr_norm_mean"
+        ]
+      },
+      "expected": 0.6197,
+      "dp": 4
+    },
+    {
+      "id": "k1_ch_timing_gmm_auc0",
+      "tex": "main.tex:341,351",
+      "text": "TimingGMMIDS initial AUC of 0.896",
+      "check": "curve_value",
+      "args": {
+        "dataset": "car_hacking",
+        "knob": 1,
+        "baseline": "timing_gmm",
+        "level": 0.0
+      },
+      "expected": 0.896,
+      "dp": 3
+    },
+    {
+      "id": "k1_ch_timing_gmm_delta",
+      "tex": "main.tex:341",
+      "text": "drops sharply under K1, with a dAUC of -0.465",
+      "check": "curve_endpoint_delta",
+      "args": {
+        "dataset": "car_hacking",
+        "knob": 1,
+        "baseline": "timing_gmm"
+      },
+      "expected": -0.465,
+      "dp": 3
+    },
+    {
+      "id": "k1_ch_timing_gmm_relative_loss_52pct",
+      "tex": "main.tex:341",
+      "text": "This corresponds to a 52% relative loss",
+      "check": "curve_relative_loss_pct",
+      "args": {
+        "dataset": "car_hacking",
+        "knob": 1,
+        "baseline": "timing_gmm"
+      },
+      "expected": 52,
+      "tol": 0.5
+    },
+    {
+      "id": "k1_ch_timing_auc0",
+      "tex": "main.tex:341",
+      "text": "TimingIDS AUC0 0.465",
+      "check": "curve_value",
+      "args": {
+        "dataset": "car_hacking",
+        "knob": 1,
+        "baseline": "timing",
+        "level": 0.0
+      },
+      "expected": 0.465,
+      "dp": 3
+    },
+    {
+      "id": "k1_ch_timing_ks_auc0",
+      "tex": "main.tex:341",
+      "text": "TimingKSIDS AUC0 0.498",
+      "check": "curve_value",
+      "args": {
+        "dataset": "car_hacking",
+        "knob": 1,
+        "baseline": "timing_ks",
+        "level": 0.0
+      },
+      "expected": 0.498,
+      "dp": 3
+    },
+    {
+      "id": "k1_ch_hybrid_delta_approx_zero",
+      "tex": "main.tex:343",
+      "text": "full HybridIDS shows negligible K1 sensitivity (dAUC ~ 0)",
+      "check": "curve_endpoint_delta",
+      "args": {
+        "dataset": "car_hacking",
+        "knob": 1,
+        "baseline": "hybrid"
+      },
+      "expected": 0.0,
+      "dp": 3,
+      "tol": 0.005
+    },
+    {
+      "id": "k1_ch_hybrid_timing_delta",
+      "tex": "main.tex:343",
+      "text": "HybridTimingIDS reveals dAUC = -0.331",
+      "check": "curve_endpoint_delta",
+      "args": {
+        "dataset": "car_hacking",
+        "knob": 1,
+        "baseline": "hybrid_timing"
+      },
+      "expected": -0.331,
+      "dp": 3
+    },
+    {
+      "id": "k1_ch_timing_gmm_at_0.25",
+      "tex": "main.tex:351",
+      "text": "AUC rises from 0.896 to 0.938 at level 0.25",
+      "check": "curve_value",
+      "args": {
+        "dataset": "car_hacking",
+        "knob": 1,
+        "baseline": "timing_gmm",
+        "level": 0.25
+      },
+      "expected": 0.938,
+      "dp": 3
+    },
+    {
+      "id": "k1_ch_timing_gmm_at_1.0",
+      "tex": "main.tex:351",
+      "text": "before collapsing to 0.431 at full degradation",
+      "check": "curve_value",
+      "args": {
+        "dataset": "car_hacking",
+        "knob": 1,
+        "baseline": "timing_gmm",
+        "level": 1.0
+      },
+      "expected": 0.431,
+      "dp": 3
+    },
+    {
+      "id": "k1_ch_timing_below_threshold_all_levels",
+      "tex": "main.tex:351",
+      "text": "timing remains below the eligibility threshold at every tested K1 level",
+      "check": "curve_max_below",
+      "args": {
+        "dataset": "car_hacking",
+        "knob": 1,
+        "baseline": "timing",
+        "bound": 0.55
+      },
+      "expected": true
+    },
+    {
+      "id": "k1_ch_timing_ks_below_threshold_all_levels",
+      "tex": "main.tex:351",
+      "text": "timing_ks remains below the eligibility threshold at every tested K1 level",
+      "check": "curve_max_below",
+      "args": {
+        "dataset": "car_hacking",
+        "knob": 1,
+        "baseline": "timing_ks",
+        "bound": 0.55
+      },
+      "expected": true
+    },
+    {
+      "id": "k1_footprint_duration_ratio_car_hacking",
+      "tex": "main.tex:353",
+      "text": "median duration ratio at level 1: 15.59 (car_hacking)",
+      "check": "csv_median",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/car_hacking/full_grid_diagnostics.csv",
+        "where": {
+          "knob": 1,
+          "level": 1.0
+        },
+        "column": "duration_ratio"
+      },
+      "expected": 15.59,
+      "dp": 2
+    },
+    {
+      "id": "k1_footprint_zero_fraction_car_hacking",
+      "tex": "main.tex:353",
+      "text": "median zero-interval fraction 48.51% (car_hacking)",
+      "check": "csv_median",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/car_hacking/full_grid_diagnostics.csv",
+        "where": {
+          "knob": 1,
+          "level": 1.0
+        },
+        "column": "zero_gap_fraction",
+        "transform": "pct"
+      },
+      "expected": 48.51,
+      "dp": 2
+    },
+    {
+      "id": "k1_footprint_original_zero_fraction_car_hacking",
+      "tex": "main.tex:353",
+      "text": "compared with 0.0% in the original stream (car_hacking)",
+      "check": "csv_median",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/car_hacking/full_grid_diagnostics.csv",
+        "where": {
+          "knob": 1,
+          "level": 1.0
+        },
+        "column": "original_zero_gap_fraction",
+        "transform": "pct"
+      },
+      "expected": 0.0,
+      "dp": 2
+    },
+    {
+      "id": "k1_footprint_duration_ratio_mirgu",
+      "tex": "main.tex:353",
+      "text": "median duration ratio at level 1: 20.37 (mirgu)",
+      "check": "csv_median",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/mirgu/full_grid_diagnostics.csv",
+        "where": {
+          "knob": 1,
+          "level": 1.0
+        },
+        "column": "duration_ratio"
+      },
+      "expected": 20.37,
+      "dp": 2
+    },
+    {
+      "id": "k1_footprint_zero_fraction_mirgu",
+      "tex": "main.tex:353",
+      "text": "median zero-interval fraction 48.26% (mirgu)",
+      "check": "csv_median",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/mirgu/full_grid_diagnostics.csv",
+        "where": {
+          "knob": 1,
+          "level": 1.0
+        },
+        "column": "zero_gap_fraction",
+        "transform": "pct"
+      },
+      "expected": 48.26,
+      "dp": 2
+    },
+    {
+      "id": "k1_footprint_original_zero_fraction_mirgu",
+      "tex": "main.tex:353",
+      "text": "compared with 1.88% in the original stream (mirgu)",
+      "check": "csv_median",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/mirgu/full_grid_diagnostics.csv",
+        "where": {
+          "knob": 1,
+          "level": 1.0
+        },
+        "column": "original_zero_gap_fraction",
+        "transform": "pct"
+      },
+      "expected": 1.88,
+      "dp": 2
+    },
+    {
+      "id": "k1_footprint_duration_ratio_road",
+      "tex": "main.tex:353",
+      "text": "median duration ratio at level 1: 64.06 (road)",
+      "check": "csv_median",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/road/full_grid_diagnostics.csv",
+        "where": {
+          "knob": 1,
+          "level": 1.0
+        },
+        "column": "duration_ratio"
+      },
+      "expected": 64.06,
+      "dp": 2
+    },
+    {
+      "id": "k1_footprint_zero_fraction_road",
+      "tex": "main.tex:353",
+      "text": "median zero-interval fraction 49.15% (road)",
+      "check": "csv_median",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/road/full_grid_diagnostics.csv",
+        "where": {
+          "knob": 1,
+          "level": 1.0
+        },
+        "column": "zero_gap_fraction",
+        "transform": "pct"
+      },
+      "expected": 49.15,
+      "dp": 2
+    },
+    {
+      "id": "k1_footprint_original_zero_fraction_road",
+      "tex": "main.tex:353",
+      "text": "compared with 1.45% in the original stream (road)",
+      "check": "csv_median",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/road/full_grid_diagnostics.csv",
+        "where": {
+          "knob": 1,
+          "level": 1.0
+        },
+        "column": "original_zero_gap_fraction",
+        "transform": "pct"
+      },
+      "expected": 1.45,
+      "dp": 2
+    },
+    {
+      "id": "ctrl_ch_timing_gmm_original",
+      "tex": "main.tex:355",
+      "text": "mean TimingGMMIDS AUC was 0.8963 before perturbation",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/car_hacking/contrasts.csv",
+        "where": {
+          "probe": "timing_gmm",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-original"
+        },
+        "column": "y_mean"
+      },
+      "expected": 0.8963,
+      "dp": 4
+    },
+    {
+      "id": "ctrl_ch_timing_gmm_after_k1",
+      "tex": "main.tex:355",
+      "text": "0.4326 after K1",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/car_hacking/contrasts.csv",
+        "where": {
+          "probe": "timing_gmm",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "y_mean"
+      },
+      "expected": 0.4326,
+      "dp": 4
+    },
+    {
+      "id": "ctrl_ch_timing_gmm_restored",
+      "tex": "main.tex:355",
+      "text": "0.9209 after restoring duration",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/car_hacking/contrasts.csv",
+        "where": {
+          "probe": "timing_gmm",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "x_mean"
+      },
+      "expected": 0.9209,
+      "dp": 4
+    },
+    {
+      "id": "ctrl_ch_duration_only_loss",
+      "tex": "main.tex:355",
+      "text": "Duration-only stretching produced a larger loss (dAUC = -0.7668)",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/car_hacking/contrasts.csv",
+        "where": {
+          "probe": "timing_gmm",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "duration_only-original"
+        },
+        "column": "mean_delta"
+      },
+      "expected": -0.7668,
+      "dp": 4
+    },
+    {
+      "id": "ctrl_ch_timing_gmm_restored_minus_k1",
+      "tex": "main.tex:355",
+      "text": "Restored-minus-K1 difference +0.4883 for timing_gmm on car_hacking",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/car_hacking/contrasts.csv",
+        "where": {
+          "probe": "timing_gmm",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "mean_delta"
+      },
+      "expected": 0.4883,
+      "dp": 4
+    },
+    {
+      "id": "ctrl_ch_timing_gmm_restored_minus_k1_ci_lo",
+      "tex": "main.tex:355",
+      "text": "95% CI lower 0.4854",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/car_hacking/contrasts.csv",
+        "where": {
+          "probe": "timing_gmm",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "ci95_lo"
+      },
+      "expected": 0.4854,
+      "dp": 4
+    },
+    {
+      "id": "ctrl_ch_timing_gmm_restored_minus_k1_ci_hi",
+      "tex": "main.tex:355",
+      "text": "95% CI upper 0.4912",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/car_hacking/contrasts.csv",
+        "where": {
+          "probe": "timing_gmm",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "ci95_hi"
+      },
+      "expected": 0.4912,
+      "dp": 4
+    },
+    {
+      "id": "ctrl_ch_timing_gmm_restored_minus_k1_bh_significant",
+      "tex": "main.tex:355",
+      "text": "These four differences passed the retained within-dataset BH correction",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/car_hacking/contrasts.csv",
+        "where": {
+          "probe": "timing_gmm",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "conclusion",
+        "as_text": true
+      },
+      "expected": "significant",
+      "exact": true
+    },
+    {
+      "id": "ctrl_ch_hybrid_timing_restored_minus_k1",
+      "tex": "main.tex:355",
+      "text": "Restored-minus-K1 difference +0.3521 for hybrid_timing on car_hacking",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/car_hacking/contrasts.csv",
+        "where": {
+          "probe": "hybrid_timing",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "mean_delta"
+      },
+      "expected": 0.3521,
+      "dp": 4
+    },
+    {
+      "id": "ctrl_ch_hybrid_timing_restored_minus_k1_ci_lo",
+      "tex": "main.tex:355",
+      "text": "95% CI lower 0.35",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/car_hacking/contrasts.csv",
+        "where": {
+          "probe": "hybrid_timing",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "ci95_lo"
+      },
+      "expected": 0.35,
+      "dp": 4
+    },
+    {
+      "id": "ctrl_ch_hybrid_timing_restored_minus_k1_ci_hi",
+      "tex": "main.tex:355",
+      "text": "95% CI upper 0.3542",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/car_hacking/contrasts.csv",
+        "where": {
+          "probe": "hybrid_timing",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "ci95_hi"
+      },
+      "expected": 0.3542,
+      "dp": 4
+    },
+    {
+      "id": "ctrl_ch_hybrid_timing_restored_minus_k1_bh_significant",
+      "tex": "main.tex:355",
+      "text": "These four differences passed the retained within-dataset BH correction",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/car_hacking/contrasts.csv",
+        "where": {
+          "probe": "hybrid_timing",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "conclusion",
+        "as_text": true
+      },
+      "expected": "significant",
+      "exact": true
+    },
+    {
+      "id": "ctrl_mirgu_timing_ks_restored_minus_k1",
+      "tex": "main.tex:355",
+      "text": "Restored-minus-K1 difference -0.0364 for timing_ks on mirgu",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/mirgu/contrasts.csv",
+        "where": {
+          "probe": "timing_ks",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "mean_delta"
+      },
+      "expected": -0.0364,
+      "dp": 4
+    },
+    {
+      "id": "ctrl_mirgu_timing_ks_restored_minus_k1_ci_lo",
+      "tex": "main.tex:355",
+      "text": "95% CI lower -0.0414",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/mirgu/contrasts.csv",
+        "where": {
+          "probe": "timing_ks",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "ci95_lo"
+      },
+      "expected": -0.0414,
+      "dp": 4
+    },
+    {
+      "id": "ctrl_mirgu_timing_ks_restored_minus_k1_ci_hi",
+      "tex": "main.tex:355",
+      "text": "95% CI upper -0.0314",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/mirgu/contrasts.csv",
+        "where": {
+          "probe": "timing_ks",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "ci95_hi"
+      },
+      "expected": -0.0314,
+      "dp": 4
+    },
+    {
+      "id": "ctrl_mirgu_timing_ks_restored_minus_k1_bh_significant",
+      "tex": "main.tex:355",
+      "text": "These four differences passed the retained within-dataset BH correction",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/mirgu/contrasts.csv",
+        "where": {
+          "probe": "timing_ks",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "conclusion",
+        "as_text": true
+      },
+      "expected": "significant",
+      "exact": true
+    },
+    {
+      "id": "ctrl_mirgu_hybrid_timing_restored_minus_k1",
+      "tex": "main.tex:355",
+      "text": "Restored-minus-K1 difference -0.1497 for hybrid_timing on mirgu",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/mirgu/contrasts.csv",
+        "where": {
+          "probe": "hybrid_timing",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "mean_delta"
+      },
+      "expected": -0.1497,
+      "dp": 4
+    },
+    {
+      "id": "ctrl_mirgu_hybrid_timing_restored_minus_k1_ci_lo",
+      "tex": "main.tex:355",
+      "text": "95% CI lower -0.17",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/mirgu/contrasts.csv",
+        "where": {
+          "probe": "hybrid_timing",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "ci95_lo"
+      },
+      "expected": -0.17,
+      "dp": 4
+    },
+    {
+      "id": "ctrl_mirgu_hybrid_timing_restored_minus_k1_ci_hi",
+      "tex": "main.tex:355",
+      "text": "95% CI upper -0.1294",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/mirgu/contrasts.csv",
+        "where": {
+          "probe": "hybrid_timing",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "ci95_hi"
+      },
+      "expected": -0.1294,
+      "dp": 4
+    },
+    {
+      "id": "ctrl_mirgu_hybrid_timing_restored_minus_k1_bh_significant",
+      "tex": "main.tex:355",
+      "text": "These four differences passed the retained within-dataset BH correction",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/mirgu/contrasts.csv",
+        "where": {
+          "probe": "hybrid_timing",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "conclusion",
+        "as_text": true
+      },
+      "expected": "significant",
+      "exact": true
+    },
+    {
+      "id": "ctrl_ch_hybrid_restored_minus_k1",
+      "tex": "main.tex:355",
+      "text": "full HybridIDS endpoint difference on Car-Hacking was -0.0012",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/car_hacking/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "mean_delta"
+      },
+      "expected": -0.0012,
+      "dp": 4
+    },
+    {
+      "id": "ctrl_road_hybrid_restored_minus_k1",
+      "tex": "main.tex:355",
+      "text": "ROAD's HybridIDS difference was -0.0073",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/road/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "mean_delta"
+      },
+      "expected": -0.0073,
+      "dp": 4
+    },
+    {
+      "id": "ctrl_road_hybrid_restored_minus_k1_ci_lo",
+      "tex": "main.tex:355",
+      "text": "[-0.0159, ...]",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/road/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "ci95_lo"
+      },
+      "expected": -0.0159,
+      "dp": 4
+    },
+    {
+      "id": "ctrl_road_hybrid_restored_minus_k1_ci_hi",
+      "tex": "main.tex:355",
+      "text": "[..., 0.0013]",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/road/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "ci95_hi"
+      },
+      "expected": 0.0013,
+      "dp": 4
+    },
+    {
+      "id": "ctrl_road_hybrid_restored_minus_k1_q",
+      "tex": "main.tex:355",
+      "text": "with BH q = 0.1025",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/road/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "p_t_bh"
+      },
+      "expected": 0.1025,
+      "dp": 4
+    },
+    {
+      "id": "precision_car_hacking_six_equivalent",
+      "tex": "main.tex:357",
+      "text": "All six K1 relative-minus-absolute-origin comparisons on car_hacking met the 0.005 equivalence criterion",
+      "check": "csv_count",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/car_hacking/contrasts.csv",
+        "where": {
+          "knob": 1,
+          "contrast": "relative-epoch",
+          "conclusion": "equivalent"
+        }
+      },
+      "expected": 6,
+      "exact": true
+    },
+    {
+      "id": "precision_mirgu_six_equivalent",
+      "tex": "main.tex:357",
+      "text": "All six K1 relative-minus-absolute-origin comparisons on mirgu met the 0.005 equivalence criterion",
+      "check": "csv_count",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/mirgu/contrasts.csv",
+        "where": {
+          "knob": 1,
+          "contrast": "relative-epoch",
+          "conclusion": "equivalent"
+        }
+      },
+      "expected": 6,
+      "exact": true
+    },
+    {
+      "id": "precision_road_hybrid_0.25_delta",
+      "tex": "main.tex:357",
+      "text": "relative-time restoration increased HybridIDS AUC by 0.0093 at level 0.25 on ROAD",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/road/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "knob": 1,
+          "level": 0.25,
+          "contrast": "relative-epoch"
+        },
+        "column": "mean_delta"
+      },
+      "expected": 0.0093,
+      "dp": 4
+    },
+    {
+      "id": "precision_road_hybrid_0.25_ci_lo",
+      "tex": "main.tex:357",
+      "text": "[0.0034, ...]",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/road/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "knob": 1,
+          "level": 0.25,
+          "contrast": "relative-epoch"
+        },
+        "column": "ci95_lo"
+      },
+      "expected": 0.0034,
+      "dp": 4
+    },
+    {
+      "id": "precision_road_hybrid_0.25_ci_hi",
+      "tex": "main.tex:357",
+      "text": "[..., 0.0153]",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/road/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "knob": 1,
+          "level": 0.25,
+          "contrast": "relative-epoch"
+        },
+        "column": "ci95_hi"
+      },
+      "expected": 0.0153,
+      "dp": 4
+    },
+    {
+      "id": "precision_road_hybrid_0.25_q",
+      "tex": "main.tex:357",
+      "text": "(BH q = 0.0478)",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/road/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "knob": 1,
+          "level": 0.25,
+          "contrast": "relative-epoch"
+        },
+        "column": "p_t_bh"
+      },
+      "expected": 0.0478,
+      "dp": 4
+    },
+    {
+      "id": "precision_road_hybrid_endpoint_equivalent",
+      "tex": "main.tex:357",
+      "text": "Its endpoint comparison met the equivalence criterion",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/road/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "knob": 1,
+          "level": 1.0,
+          "contrast": "relative-epoch"
+        },
+        "column": "conclusion",
+        "as_text": true
+      },
+      "expected": "equivalent",
+      "exact": true
+    },
+    {
+      "id": "k2_ch_sequence_delta",
+      "tex": "main.tex:378",
+      "text": "SequenceIDS endpoint dAUC = -0.121",
+      "check": "curve_endpoint_delta",
+      "args": {
+        "dataset": "car_hacking",
+        "knob": 2,
+        "baseline": "sequence"
+      },
+      "expected": -0.121,
+      "dp": 3
+    },
+    {
+      "id": "k2_ch_timing_gmm_delta",
+      "tex": "main.tex:378",
+      "text": "TimingGMMIDS shows a larger endpoint change of -0.346",
+      "check": "curve_endpoint_delta",
+      "args": {
+        "dataset": "car_hacking",
+        "knob": 2,
+        "baseline": "timing_gmm"
+      },
+      "expected": -0.346,
+      "dp": 3
+    },
+    {
+      "id": "k4_ch_hybrid_payload_delta",
+      "tex": "main.tex:395",
+      "text": "HybridPayloadIDS shows the largest single-cell effect: dAUC = -0.474",
+      "check": "curve_endpoint_delta",
+      "args": {
+        "dataset": "car_hacking",
+        "knob": 4,
+        "baseline": "hybrid_payload"
+      },
+      "expected": -0.474,
+      "dp": 3
+    },
+    {
+      "id": "k4_ch_payload_delta",
+      "tex": "main.tex:395",
+      "text": "PayloadIDS (dAUC = -0.143)",
+      "check": "curve_endpoint_delta",
+      "args": {
+        "dataset": "car_hacking",
+        "knob": 4,
+        "baseline": "payload"
+      },
+      "expected": -0.143,
+      "dp": 3
+    },
+    {
+      "id": "k4_ch_payload_pct_delta",
+      "tex": "main.tex:395",
+      "text": "PayloadPctIDS (dAUC = -0.150)",
+      "check": "curve_endpoint_delta",
+      "args": {
+        "dataset": "car_hacking",
+        "knob": 4,
+        "baseline": "payload_pct"
+      },
+      "expected": -0.15,
+      "dp": 3
+    },
+    {
+      "id": "k4_ch_payload_known_id_files",
+      "tex": "main.tex:403",
+      "text": "PayloadIDS changes by -0.283 on the known-ID files (RPM and gear)",
+      "check": "per_attack_group_delta",
+      "args": {
+        "dataset": "car_hacking",
+        "knob": 4,
+        "baseline": "payload",
+        "attacks": [
+          "RPM",
+          "gear"
+        ]
+      },
+      "expected": -0.283,
+      "dp": 3
+    },
+    {
+      "id": "k4_ch_payload_unknown_id_files",
+      "tex": "main.tex:403",
+      "text": "and by -0.003 on the unknown-ID files (DoS and fuzzing)",
+      "check": "per_attack_group_delta",
+      "args": {
+        "dataset": "car_hacking",
+        "knob": 4,
+        "baseline": "payload",
+        "attacks": [
+          "DoS",
+          "Fuzzy"
+        ]
+      },
+      "expected": -0.003,
+      "dp": 3
+    },
+    {
+      "id": "k4_ch_hybrid_unknown_id_files",
+      "tex": "main.tex:403",
+      "text": "hybrid probes lose AUC on the unknown-ID files (-0.130 for HybridIDS",
+      "check": "per_attack_group_delta",
+      "args": {
+        "dataset": "car_hacking",
+        "knob": 4,
+        "baseline": "hybrid",
+        "attacks": [
+          "DoS",
+          "Fuzzy"
+        ]
+      },
+      "expected": -0.13,
+      "dp": 3
+    },
+    {
+      "id": "k4_ch_hybrid_payload_unknown_id_files",
+      "tex": "main.tex:403",
+      "text": "and -0.459 for HybridPayloadIDS)",
+      "check": "per_attack_group_delta",
+      "args": {
+        "dataset": "car_hacking",
+        "knob": 4,
+        "baseline": "hybrid_payload",
+        "attacks": [
+          "DoS",
+          "Fuzzy"
+        ]
+      },
+      "expected": -0.459,
+      "dp": 3
+    },
+    {
+      "id": "k3_mirgu_hybrid_restored_minus_k3",
+      "tex": "main.tex:423",
+      "text": "restored-minus-K3 HybridIDS AUC was -0.0077 on mirgu",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/mirgu/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "knob": 3,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "mean_delta"
+      },
+      "expected": -0.0077,
+      "dp": 4
+    },
+    {
+      "id": "k3_mirgu_hybrid_restored_minus_k3_ci_lo",
+      "tex": "main.tex:423",
+      "text": "95% CI [-0.0134, ...]",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/mirgu/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "knob": 3,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "ci95_lo"
+      },
+      "expected": -0.0134,
+      "dp": 4
+    },
+    {
+      "id": "k3_mirgu_hybrid_restored_minus_k3_ci_hi",
+      "tex": "main.tex:423",
+      "text": "95% CI [..., -0.0021]",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/mirgu/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "knob": 3,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "ci95_hi"
+      },
+      "expected": -0.0021,
+      "dp": 4
+    },
+    {
+      "id": "k3_mirgu_hybrid_restored_minus_k3_q",
+      "tex": "main.tex:423",
+      "text": "BH q = 0.0263",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/mirgu/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "knob": 3,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "p_t_bh"
+      },
+      "expected": 0.0263,
+      "dp": 4
+    },
+    {
+      "id": "k3_road_hybrid_restored_minus_k3",
+      "tex": "main.tex:423",
+      "text": "restored-minus-K3 HybridIDS AUC was -0.0198 on road",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/road/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "knob": 3,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "mean_delta"
+      },
+      "expected": -0.0198,
+      "dp": 4
+    },
+    {
+      "id": "k3_road_hybrid_restored_minus_k3_ci_lo",
+      "tex": "main.tex:423",
+      "text": "95% CI [-0.0319, ...]",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/road/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "knob": 3,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "ci95_lo"
+      },
+      "expected": -0.0319,
+      "dp": 4
+    },
+    {
+      "id": "k3_road_hybrid_restored_minus_k3_ci_hi",
+      "tex": "main.tex:423",
+      "text": "95% CI [..., -0.0078]",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/road/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "knob": 3,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "ci95_hi"
+      },
+      "expected": -0.0078,
+      "dp": 4
+    },
+    {
+      "id": "k3_road_hybrid_restored_minus_k3_q",
+      "tex": "main.tex:423",
+      "text": "BH q = 0.0478",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/road/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "knob": 3,
+          "level": 1.0,
+          "contrast": "relative-operator"
+        },
+        "column": "p_t_bh"
+      },
+      "expected": 0.0478,
+      "dp": 4
+    },
+    {
+      "id": "k5_all_probes_except_hybrid_below_0.005",
+      "tex": "main.tex:429",
+      "text": "all primary probes except full HybridIDS have endpoint |dAUC| < 0.005 across the three datasets",
+      "check": "curve_abs_delta_below",
+      "args": {
+        "knob": 5,
+        "datasets": [
+          "car_hacking",
+          "mirgu",
+          "road"
+        ],
+        "exclude": [
+          "hybrid"
+        ],
+        "bound": 0.005
+      },
+      "expected": true
+    },
+    {
+      "id": "k5_mirgu_hybrid_mean_change",
+      "tex": "main.tex:429",
+      "text": "Full HybridIDS has a mean change of -0.01763 on CAN-MIRGU",
+      "check": "json_row",
+      "args": {
+        "file": "outputs/reviewer/02_significance/significance_grid_v4.json",
+        "path": [
+          "headline_cells"
+        ],
+        "where": {
+          "dataset": "mirgu",
+          "knob": 5,
+          "level": 1.0,
+          "baseline": "hybrid"
+        },
+        "field": "mean_delta"
+      },
+      "expected": -0.01763,
+      "dp": 5
+    },
+    {
+      "id": "k5_mirgu_hybrid_ci_lo",
+      "tex": "main.tex:429",
+      "text": "95% CI [-0.02972, ...]",
+      "check": "json_row",
+      "args": {
+        "file": "outputs/reviewer/02_significance/significance_grid_v4.json",
+        "path": [
+          "headline_cells"
+        ],
+        "where": {
+          "dataset": "mirgu",
+          "knob": 5,
+          "level": 1.0,
+          "baseline": "hybrid"
+        },
+        "field": "ci95_lo"
+      },
+      "expected": -0.02972,
+      "dp": 5
+    },
+    {
+      "id": "k5_mirgu_hybrid_ci_hi",
+      "tex": "main.tex:429",
+      "text": "95% CI [..., -0.00553]",
+      "check": "json_row",
+      "args": {
+        "file": "outputs/reviewer/02_significance/significance_grid_v4.json",
+        "path": [
+          "headline_cells"
+        ],
+        "where": {
+          "dataset": "mirgu",
+          "knob": 5,
+          "level": 1.0,
+          "baseline": "hybrid"
+        },
+        "field": "ci95_hi"
+      },
+      "expected": -0.00553,
+      "dp": 5
+    },
+    {
+      "id": "k5_road_hybrid_delta",
+      "tex": "main.tex:429",
+      "text": "and +0.013 on ROAD",
+      "check": "curve_endpoint_delta",
+      "args": {
+        "dataset": "road",
+        "knob": 5,
+        "baseline": "hybrid"
+      },
+      "expected": 0.013,
+      "dp": 3
+    },
+    {
+      "id": "k5_mirgu_payload_mean_change",
+      "tex": "main.tex:431",
+      "text": "For PayloadIDS on CAN-MIRGU, the mean change is +0.00012 AUC",
+      "check": "json_row",
+      "args": {
+        "file": "outputs/reviewer/02_significance/significance_grid_v4.json",
+        "path": [
+          "single_knob",
+          "mirgu",
+          "cells"
+        ],
+        "where": {
+          "knob": 5,
+          "level": 1.0,
+          "baseline": "payload"
+        },
+        "field": "mean_delta"
+      },
+      "expected": 0.00012,
+      "dp": 5
+    },
+    {
+      "id": "k5_mirgu_payload_ci_lo",
+      "tex": "main.tex:431",
+      "text": "95% CI [+0.00003, ...]",
+      "check": "json_row",
+      "args": {
+        "file": "outputs/reviewer/02_significance/significance_grid_v4.json",
+        "path": [
+          "single_knob",
+          "mirgu",
+          "cells"
+        ],
+        "where": {
+          "knob": 5,
+          "level": 1.0,
+          "baseline": "payload"
+        },
+        "field": "ci95_lo"
+      },
+      "expected": 3e-05,
+      "dp": 5
+    },
+    {
+      "id": "k5_mirgu_payload_ci_hi",
+      "tex": "main.tex:431",
+      "text": "95% CI [..., +0.00021]",
+      "check": "json_row",
+      "args": {
+        "file": "outputs/reviewer/02_significance/significance_grid_v4.json",
+        "path": [
+          "single_knob",
+          "mirgu",
+          "cells"
+        ],
+        "where": {
+          "knob": 5,
+          "level": 1.0,
+          "baseline": "payload"
+        },
+        "field": "ci95_hi"
+      },
+      "expected": 0.00021,
+      "dp": 5
+    },
+    {
+      "id": "k5_mirgu_payload_p_t",
+      "tex": "main.tex:431",
+      "text": "paired two-sided t-test p = 0.015",
+      "check": "json_row",
+      "args": {
+        "file": "outputs/reviewer/02_significance/significance_grid_v4.json",
+        "path": [
+          "single_knob",
+          "mirgu",
+          "cells"
+        ],
+        "where": {
+          "knob": 5,
+          "level": 1.0,
+          "baseline": "payload"
+        },
+        "field": "p_t"
+      },
+      "expected": 0.015,
+      "dp": 3
+    },
+    {
+      "id": "k5_mirgu_payload_q_t",
+      "tex": "main.tex:431",
+      "text": "endpoint BH q = 0.0196",
+      "check": "json_row",
+      "args": {
+        "file": "outputs/reviewer/02_significance/significance_grid_v4.json",
+        "path": [
+          "single_knob",
+          "mirgu",
+          "cells"
+        ],
+        "where": {
+          "knob": 5,
+          "level": 1.0,
+          "baseline": "payload"
+        },
+        "field": "p_t_bh_L1"
+      },
+      "expected": 0.0196,
+      "dp": 4
+    },
+    {
+      "id": "k5_mirgu_payload_p_wilcoxon",
+      "tex": "main.tex:431",
+      "text": "The corresponding Wilcoxon test gives p = 0.0625",
+      "check": "json_row",
+      "args": {
+        "file": "outputs/reviewer/02_significance/significance_grid_v4.json",
+        "path": [
+          "single_knob",
+          "mirgu",
+          "cells"
+        ],
+        "where": {
+          "knob": 5,
+          "level": 1.0,
+          "baseline": "payload"
+        },
+        "field": "p_w"
+      },
+      "expected": 0.0625,
+      "dp": 4
+    },
+    {
+      "id": "k5_mirgu_payload_q_wilcoxon",
+      "tex": "main.tex:431",
+      "text": "(endpoint BH q = 0.0817)",
+      "check": "json_row",
+      "args": {
+        "file": "outputs/reviewer/02_significance/significance_grid_v4.json",
+        "path": [
+          "single_knob",
+          "mirgu",
+          "cells"
+        ],
+        "where": {
+          "knob": 5,
+          "level": 1.0,
+          "baseline": "payload"
+        },
+        "field": "p_w_bh_L1"
+      },
+      "expected": 0.0817,
+      "dp": 4
+    },
+    {
+      "id": "joint_ch_hybrid_excess_loss",
+      "tex": "main.tex:55,434",
+      "text": "excess joint loss in the full hybrid probe of 0.1265 AUC (K1+K4, level 1, Car-Hacking)",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/03_interaction/car_hacking/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "pair": "K1+K4",
+          "level": 1.0,
+          "contrast": "interaction_AB"
+        },
+        "column": "mean_delta"
+      },
+      "expected": 0.1265,
+      "dp": 4
+    },
+    {
+      "id": "joint_ch_hybrid_ci_lo",
+      "tex": "main.tex:434",
+      "text": "95% CI [0.0646, ...]",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/03_interaction/car_hacking/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "pair": "K1+K4",
+          "level": 1.0,
+          "contrast": "interaction_AB"
+        },
+        "column": "ci95_lo"
+      },
+      "expected": 0.0646,
+      "dp": 4
+    },
+    {
+      "id": "joint_ch_hybrid_ci_hi",
+      "tex": "main.tex:434",
+      "text": "95% CI [..., 0.1885]",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/03_interaction/car_hacking/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "pair": "K1+K4",
+          "level": 1.0,
+          "contrast": "interaction_AB"
+        },
+        "column": "ci95_hi"
+      },
+      "expected": 0.1885,
+      "dp": 4
+    },
+    {
+      "id": "joint_ch_hybrid_q",
+      "tex": "main.tex:434",
+      "text": "BH q = 0.00250",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/03_interaction/car_hacking/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "pair": "K1+K4",
+          "level": 1.0,
+          "contrast": "interaction_AB"
+        },
+        "column": "p_t_bh"
+      },
+      "expected": 0.0025,
+      "dp": 5
+    },
+    {
+      "id": "joint_families_ch_4_of_24",
+      "tex": "main.tex:310",
+      "text": "BH correction ... cover every nonconstant interaction and order contrast: 4 of 24 on Car-Hacking",
+      "check": "csv_count",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/03_interaction/car_hacking/contrasts.csv",
+        "where": {
+          "test_status": "tested"
+        }
+      },
+      "expected": 4,
+      "exact": true
+    },
+    {
+      "id": "joint_families_ch_24_rows",
+      "tex": "main.tex:310",
+      "text": "... of 24 contrasts on Car-Hacking",
+      "check": "csv_count",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/03_interaction/car_hacking/contrasts.csv",
+        "where": {}
+      },
+      "expected": 24,
+      "exact": true
+    },
+    {
+      "id": "joint_families_mirgu_16_of_18",
+      "tex": "main.tex:310",
+      "text": "16 of 18 on CAN-MIRGU",
+      "check": "csv_count",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/03_interaction/mirgu/contrasts.csv",
+        "where": {
+          "test_status": "tested"
+        }
+      },
+      "expected": 16,
+      "exact": true
+    },
+    {
+      "id": "joint_families_mirgu_18_rows",
+      "tex": "main.tex:310",
+      "text": "... of 18 contrasts on CAN-MIRGU",
+      "check": "csv_count",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/03_interaction/mirgu/contrasts.csv",
+        "where": {}
+      },
+      "expected": 18,
+      "exact": true
+    },
+    {
+      "id": "joint_mirgu_timing_ks_ab_auc_0.5",
+      "tex": "main.tex:436",
+      "text": "joint temporal perturbations give TimingKSIDS AUC of about 0.493 at level 0.5 (artifact: 0.4937 / 0.4938, i.e. 0.494 at 3 dp; the text says 'about', tolerance 0.001 -- author note TXT-01)",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/03_interaction/mirgu/contrasts.csv",
+        "where": {
+          "probe": "timing_ks",
+          "pair": "K1+K3",
+          "level": 0.5,
+          "contrast": "interaction_AB"
+        },
+        "column": "ab_mean"
+      },
+      "expected": 0.493,
+      "tol": 0.001
+    },
+    {
+      "id": "joint_mirgu_hybrid_timing_ab_auc_0.5",
+      "tex": "main.tex:436",
+      "text": "HybridTimingIDS AUC 0.5000 at level 0.5",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/03_interaction/mirgu/contrasts.csv",
+        "where": {
+          "probe": "hybrid_timing",
+          "pair": "K1+K3",
+          "level": 0.5,
+          "contrast": "interaction_AB"
+        },
+        "column": "ab_mean"
+      },
+      "expected": 0.5,
+      "dp": 4
+    },
+    {
+      "id": "joint_mirgu_timing_ks_order_equivalent_0.5",
+      "tex": "main.tex:436",
+      "text": "TimingKSIDS order differences meet the 0.005 equivalence margin at level 0.5",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/03_interaction/mirgu/contrasts.csv",
+        "where": {
+          "probe": "timing_ks",
+          "pair": "K1+K3",
+          "level": 0.5,
+          "contrast": "order_AB-minus-BA"
+        },
+        "column": "equivalent_tost",
+        "as_text": true
+      },
+      "expected": "True",
+      "exact": true
+    },
+    {
+      "id": "joint_mirgu_timing_ks_ab_auc_1.0",
+      "tex": "main.tex:436",
+      "text": "joint temporal perturbations give TimingKSIDS AUC of about 0.493 at level 1.0 (artifact: 0.4937 / 0.4938, i.e. 0.494 at 3 dp; the text says 'about', tolerance 0.001 -- author note TXT-01)",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/03_interaction/mirgu/contrasts.csv",
+        "where": {
+          "probe": "timing_ks",
+          "pair": "K1+K3",
+          "level": 1.0,
+          "contrast": "interaction_AB"
+        },
+        "column": "ab_mean"
+      },
+      "expected": 0.493,
+      "tol": 0.001
+    },
+    {
+      "id": "joint_mirgu_hybrid_timing_ab_auc_1.0",
+      "tex": "main.tex:436",
+      "text": "HybridTimingIDS AUC 0.5000 at level 1.0",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/03_interaction/mirgu/contrasts.csv",
+        "where": {
+          "probe": "hybrid_timing",
+          "pair": "K1+K3",
+          "level": 1.0,
+          "contrast": "interaction_AB"
+        },
+        "column": "ab_mean"
+      },
+      "expected": 0.5,
+      "dp": 4
+    },
+    {
+      "id": "joint_mirgu_timing_ks_order_equivalent_1.0",
+      "tex": "main.tex:436",
+      "text": "TimingKSIDS order differences meet the 0.005 equivalence margin at level 1.0",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/03_interaction/mirgu/contrasts.csv",
+        "where": {
+          "probe": "timing_ks",
+          "pair": "K1+K3",
+          "level": 1.0,
+          "contrast": "order_AB-minus-BA"
+        },
+        "column": "equivalent_tost",
+        "as_text": true
+      },
+      "expected": "True",
+      "exact": true
+    },
+    {
+      "id": "joint_mirgu_hybrid_k1_then_k3_0.5",
+      "tex": "main.tex:436",
+      "text": "Full HybridIDS shows a negative interaction for K1 then K3 at level 0.5 (-0.0215)",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/03_interaction/mirgu/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "pair": "K1+K3",
+          "level": 0.5,
+          "contrast": "interaction_AB"
+        },
+        "column": "mean_delta"
+      },
+      "expected": -0.0215,
+      "dp": 4
+    },
+    {
+      "id": "joint_mirgu_hybrid_k1_then_k3_0.5_q",
+      "tex": "main.tex:436",
+      "text": "BH q = 0.0476",
+      "check": "csv_value",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/03_interaction/mirgu/contrasts.csv",
+        "where": {
+          "probe": "hybrid",
+          "pair": "K1+K3",
+          "level": 0.5,
+          "contrast": "interaction_AB"
+        },
+        "column": "p_t_bh"
+      },
+      "expected": 0.0476,
+      "dp": 4
+    },
+    {
+      "id": "deep_lstm_k4",
+      "tex": "main.tex:441",
+      "text": "LSTM-AE largest endpoint loss under payload degradation (dAUC = -0.319)",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/reviewer/04_deep_probes/deep_probe_summary_v4.json",
+        "path": [
+          "lstm|car_hacking",
+          "knobs",
+          "K4",
+          "levels",
+          "1.0",
+          "mean_delta"
+        ]
+      },
+      "expected": -0.319,
+      "dp": 3
+    },
+    {
+      "id": "deep_transformer_nf_k4",
+      "tex": "main.tex:441",
+      "text": "next-frame Transformer under K4 (-0.193)",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/reviewer/04_deep_probes/deep_probe_summary_v4.json",
+        "path": [
+          "transformer_nf|car_hacking",
+          "knobs",
+          "K4",
+          "levels",
+          "1.0",
+          "mean_delta"
+        ]
+      },
+      "expected": -0.193,
+      "dp": 3
+    },
+    {
+      "id": "deep_lstm_k1",
+      "tex": "main.tex:441",
+      "text": "Timing jitter affected LSTM-AE (-0.221)",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/reviewer/04_deep_probes/deep_probe_summary_v4.json",
+        "path": [
+          "lstm|car_hacking",
+          "knobs",
+          "K1",
+          "levels",
+          "1.0",
+          "mean_delta"
+        ]
+      },
+      "expected": -0.221,
+      "dp": 3
+    },
+    {
+      "id": "deep_lstm_k2",
+      "tex": "main.tex:441",
+      "text": "more than ID scheduling (-0.082)",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/reviewer/04_deep_probes/deep_probe_summary_v4.json",
+        "path": [
+          "lstm|car_hacking",
+          "knobs",
+          "K2",
+          "levels",
+          "1.0",
+          "mean_delta"
+        ]
+      },
+      "expected": -0.082,
+      "dp": 3
+    },
+    {
+      "id": "deep_transformer_nf_k1",
+      "tex": "main.tex:441",
+      "text": "next-frame Transformer K1 (-0.057)",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/reviewer/04_deep_probes/deep_probe_summary_v4.json",
+        "path": [
+          "transformer_nf|car_hacking",
+          "knobs",
+          "K1",
+          "levels",
+          "1.0",
+          "mean_delta"
+        ]
+      },
+      "expected": -0.057,
+      "dp": 3
+    },
+    {
+      "id": "deep_transformer_nf_k2",
+      "tex": "main.tex:441",
+      "text": "versus K2 (-0.163)",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/reviewer/04_deep_probes/deep_probe_summary_v4.json",
+        "path": [
+          "transformer_nf|car_hacking",
+          "knobs",
+          "K2",
+          "levels",
+          "1.0",
+          "mean_delta"
+        ]
+      },
+      "expected": -0.163,
+      "dp": 3
+    },
+    {
+      "id": "deep_transformer_ae_k5",
+      "tex": "main.tex:441",
+      "text": "Transformer-AE's K5 change was +0.011",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/reviewer/04_deep_probes/deep_probe_summary_v4.json",
+        "path": [
+          "transformer|car_hacking",
+          "knobs",
+          "K5",
+          "levels",
+          "1.0",
+          "mean_delta"
+        ]
+      },
+      "expected": 0.011,
+      "dp": 3
+    },
+    {
+      "id": "supervised_road_k4_auc_0.852_to_0.498",
+      "tex": "main.tex:443",
+      "text": "supervised ROAD case: mean AUC fell from 0.852 to 0.498 at level 1 under K4",
+      "status": "external",
+      "reason": "External supervised ROAD campaign; see external/road_transformer and the paper code map. This historical registry has no scalar anchor for that claim.",
+      "expected": [
+        0.852,
+        0.498
+      ]
+    },
+    {
+      "id": "supervised_road_other_knobs",
+      "tex": "main.tex:443",
+      "text": "changes of -0.092, +0.009, -0.110 and -0.001 for K1, K2, K3 and K5",
+      "status": "external",
+      "reason": "same external campaign as supervised_road_k4_auc_0.852_to_0.498",
+      "expected": [
+        -0.092,
+        0.009,
+        -0.11,
+        -0.001
+      ]
+    },
+    {
+      "id": "road_k1_hybrid_timing_auc0",
+      "tex": "main.tex:446,451",
+      "text": "HybridTimingIDS under K1 moves its AUC from 0.393",
+      "check": "curve_value",
+      "args": {
+        "dataset": "road",
+        "knob": 1,
+        "baseline": "hybrid_timing",
+        "level": 0.0
+      },
+      "expected": 0.393,
+      "dp": 3
+    },
+    {
+      "id": "road_k1_hybrid_timing_auc1",
+      "tex": "main.tex:446,451",
+      "text": "... to 0.500",
+      "check": "curve_value",
+      "args": {
+        "dataset": "road",
+        "knob": 1,
+        "baseline": "hybrid_timing",
+        "level": 1.0
+      },
+      "expected": 0.5,
+      "dp": 3
+    },
+    {
+      "id": "road_k1_hybrid_frequency_unchanged",
+      "tex": "main.tex:451",
+      "text": "hybrid_frequency unchanged under K1",
+      "check": "curve_endpoint_delta",
+      "args": {
+        "dataset": "road",
+        "knob": 1,
+        "baseline": "hybrid_frequency"
+      },
+      "expected": 0.0,
+      "dp": 3,
+      "tol": 0.0005
+    },
+    {
+      "id": "road_k1_hybrid_payload_unchanged",
+      "tex": "main.tex:451",
+      "text": "hybrid_payload unchanged under K1",
+      "check": "curve_endpoint_delta",
+      "args": {
+        "dataset": "road",
+        "knob": 1,
+        "baseline": "hybrid_payload"
+      },
+      "expected": 0.0,
+      "dp": 3,
+      "tol": 0.0005
+    },
+    {
+      "id": "road_k3_hybrid_timing_auc0",
+      "tex": "main.tex:446,451",
+      "text": "HybridTimingIDS under K3 moves its AUC from 0.393",
+      "check": "curve_value",
+      "args": {
+        "dataset": "road",
+        "knob": 3,
+        "baseline": "hybrid_timing",
+        "level": 0.0
+      },
+      "expected": 0.393,
+      "dp": 3
+    },
+    {
+      "id": "road_k3_hybrid_timing_auc1",
+      "tex": "main.tex:446,451",
+      "text": "... to 0.500",
+      "check": "curve_value",
+      "args": {
+        "dataset": "road",
+        "knob": 3,
+        "baseline": "hybrid_timing",
+        "level": 1.0
+      },
+      "expected": 0.5,
+      "dp": 3
+    },
+    {
+      "id": "road_k3_hybrid_frequency_unchanged",
+      "tex": "main.tex:451",
+      "text": "hybrid_frequency unchanged under K3",
+      "check": "curve_endpoint_delta",
+      "args": {
+        "dataset": "road",
+        "knob": 3,
+        "baseline": "hybrid_frequency"
+      },
+      "expected": 0.0,
+      "dp": 3,
+      "tol": 0.0005
+    },
+    {
+      "id": "road_k3_hybrid_payload_unchanged",
+      "tex": "main.tex:451",
+      "text": "hybrid_payload unchanged under K3",
+      "check": "curve_endpoint_delta",
+      "args": {
+        "dataset": "road",
+        "knob": 3,
+        "baseline": "hybrid_payload"
+      },
+      "expected": 0.0,
+      "dp": 3,
+      "tol": 0.0005
+    },
+    {
+      "id": "road_k1_hybrid_gain",
+      "tex": "main.tex:451",
+      "text": "HybridIDS gains +0.035 (K1)",
+      "check": "curve_endpoint_delta",
+      "args": {
+        "dataset": "road",
+        "knob": 1,
+        "baseline": "hybrid"
+      },
+      "expected": 0.035,
+      "dp": 3
+    },
+    {
+      "id": "road_k3_hybrid_gain",
+      "tex": "main.tex:451",
+      "text": "and +0.046 (K3)",
+      "check": "curve_endpoint_delta",
+      "args": {
+        "dataset": "road",
+        "knob": 3,
+        "baseline": "hybrid"
+      },
+      "expected": 0.046,
+      "dp": 3
+    },
+    {
+      "id": "mean_auc0_car_hacking",
+      "tex": "main.tex:517",
+      "text": "mean AUC0 ~ 0.79 (car_hacking; Table baseline-auc0, Step-3 scope)",
+      "check": "rep_auc0_mean",
+      "args": {
+        "dataset": "car_hacking"
+      },
+      "expected": 0.79,
+      "tol": 0.005
+    },
+    {
+      "id": "mean_auc0_mirgu",
+      "tex": "main.tex:517",
+      "text": "mean AUC0 ~ 0.62 (mirgu; Table baseline-auc0, Step-3 scope)",
+      "check": "rep_auc0_mean",
+      "args": {
+        "dataset": "mirgu"
+      },
+      "expected": 0.62,
+      "tol": 0.005
+    },
+    {
+      "id": "mean_auc0_road",
+      "tex": "main.tex:517",
+      "text": "mean AUC0 ~ 0.54 (road; Table baseline-auc0, Step-3 scope)",
+      "check": "rep_auc0_mean",
+      "args": {
+        "dataset": "road"
+      },
+      "expected": 0.54,
+      "tol": 0.005
+    },
+    {
+      "id": "predictive_held_out_mae",
+      "tex": "main.tex:528",
+      "text": "Held-out mean absolute error was 0.0423 AUC",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/paper_figures/predictive_validation_metrics.json",
+        "path": [
+          "overall_mae"
+        ]
+      },
+      "expected": 0.0423,
+      "dp": 4
+    },
+    {
+      "id": "predictive_zero_predictor_mae",
+      "tex": "main.tex:528",
+      "text": "compared with 0.0203 for predicting no change",
+      "check": "json_row",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/01_reanalysis/predictive_comparison.json",
+        "path": [
+          "metrics"
+        ],
+        "where": {
+          "group": "overall",
+          "stratum": "all",
+          "model": "zero"
+        },
+        "field": "mae"
+      },
+      "expected": 0.0203,
+      "dp": 4
+    },
+    {
+      "id": "predictive_training_median_mae",
+      "tex": "main.tex:528",
+      "text": "and 0.0203 for the training-median predictor",
+      "check": "json_row",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/01_reanalysis/predictive_comparison.json",
+        "path": [
+          "metrics"
+        ],
+        "where": {
+          "group": "overall",
+          "stratum": "all",
+          "model": "training_median"
+        },
+        "field": "mae"
+      },
+      "expected": 0.0203,
+      "dp": 4
+    },
+    {
+      "id": "envelope_ch_k4_payload_th0.02",
+      "tex": "main.tex:535",
+      "text": "coarse Car-Hacking K4--PayloadIDS boundary at tau=0.02: 0.035",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/_entry15_envelope_values.json",
+        "path": [
+          "K4|payload|car_hacking|th0.02"
+        ]
+      },
+      "expected": 0.035,
+      "dp": 3
+    },
+    {
+      "id": "envelope_ch_k4_payload_th0.05",
+      "tex": "main.tex:535",
+      "text": "coarse Car-Hacking K4--PayloadIDS boundary at tau=0.05: 0.087",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/_entry15_envelope_values.json",
+        "path": [
+          "K4|payload|car_hacking|th0.05"
+        ]
+      },
+      "expected": 0.087,
+      "dp": 3
+    },
+    {
+      "id": "envelope_ch_k4_payload_th0.1",
+      "tex": "main.tex:535",
+      "text": "coarse Car-Hacking K4--PayloadIDS boundary at tau=0.1: 0.175",
+      "check": "json_value",
+      "args": {
+        "file": "outputs/_entry15_envelope_values.json",
+        "path": [
+          "K4|payload|car_hacking|th0.1"
+        ]
+      },
+      "expected": 0.175,
+      "dp": 3
+    },
+    {
+      "id": "envelope_ch_k4_payload_fine_th0.02",
+      "tex": "main.tex:535",
+      "text": "archived finer sweep boundary at tau=0.02: 0.007",
+      "check": "json_row",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/01_reanalysis/envelope_reanalysis.json",
+        "path": [
+          "envelopes"
+        ],
+        "where": {
+          "source": "archived_five_seed_fine_sweep",
+          "dataset": "car_hacking",
+          "knob": 4,
+          "probe": "payload",
+          "threshold": 0.02
+        },
+        "field": "boundary_level"
+      },
+      "expected": 0.007,
+      "dp": 3
+    },
+    {
+      "id": "envelope_ch_k4_payload_fine_th0.05",
+      "tex": "main.tex:535",
+      "text": "archived finer sweep boundary at tau=0.05: 0.017",
+      "check": "json_row",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/01_reanalysis/envelope_reanalysis.json",
+        "path": [
+          "envelopes"
+        ],
+        "where": {
+          "source": "archived_five_seed_fine_sweep",
+          "dataset": "car_hacking",
+          "knob": 4,
+          "probe": "payload",
+          "threshold": 0.05
+        },
+        "field": "boundary_level"
+      },
+      "expected": 0.017,
+      "dp": 3
+    },
+    {
+      "id": "envelope_ch_k4_payload_fine_th0.1",
+      "tex": "main.tex:535",
+      "text": "archived finer sweep boundary at tau=0.1: 0.035",
+      "check": "json_row",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/01_reanalysis/envelope_reanalysis.json",
+        "path": [
+          "envelopes"
+        ],
+        "where": {
+          "source": "archived_five_seed_fine_sweep",
+          "dataset": "car_hacking",
+          "knob": 4,
+          "probe": "payload",
+          "threshold": 0.1
+        },
+        "field": "boundary_level"
+      },
+      "expected": 0.035,
+      "dp": 3
+    },
+    {
+      "id": "envelope_fine_sweep_five_seeds",
+      "tex": "main.tex:535",
+      "text": "using five seeds rather than the main grid's ten",
+      "check": "json_row",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/01_reanalysis/envelope_reanalysis.json",
+        "path": [
+          "envelopes"
+        ],
+        "where": {
+          "source": "archived_five_seed_fine_sweep",
+          "dataset": "car_hacking",
+          "knob": 4,
+          "probe": "payload",
+          "threshold": 0.02
+        },
+        "field": "n_seeds"
+      },
+      "expected": 5,
+      "exact": true
+    },
+    {
+      "id": "envelope_ch_k1_timing_gmm_intervals_th0.02",
+      "tex": "main.tex:535",
+      "text": "K1--TimingGMMIDS at tau=0.02: acceptable intervals approximately [0, 0.120] and [0.315, 0.435]",
+      "check": "json_row",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/01_reanalysis/envelope_reanalysis.json",
+        "path": [
+          "envelopes"
+        ],
+        "where": {
+          "source": "main_grid",
+          "dataset": "car_hacking",
+          "knob": 1,
+          "probe": "timing_gmm",
+          "threshold": 0.02
+        },
+        "field": "accepted_intervals"
+      },
+      "expected": [
+        [
+          0.0,
+          0.12
+        ],
+        [
+          0.315,
+          0.435
+        ]
+      ],
+      "dp": 3
+    },
+    {
+      "id": "envelope_ch_k1_timing_gmm_boundary_th0.02",
+      "tex": "main.tex:535",
+      "text": "the reported initial boundary is 0.120",
+      "check": "json_row",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/01_reanalysis/envelope_reanalysis.json",
+        "path": [
+          "envelopes"
+        ],
+        "where": {
+          "source": "main_grid",
+          "dataset": "car_hacking",
+          "knob": 1,
+          "probe": "timing_gmm",
+          "threshold": 0.02
+        },
+        "field": "boundary_level"
+      },
+      "expected": 0.12,
+      "dp": 3
+    },
+    {
+      "id": "envelope_ch_k1_timing_gmm_boundary_th0.05",
+      "tex": "main.tex:535",
+      "text": "At tolerance 0.05 its boundary is 0.506",
+      "check": "json_row",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/01_reanalysis/envelope_reanalysis.json",
+        "path": [
+          "envelopes"
+        ],
+        "where": {
+          "source": "main_grid",
+          "dataset": "car_hacking",
+          "knob": 1,
+          "probe": "timing_gmm",
+          "threshold": 0.05
+        },
+        "field": "boundary_level"
+      },
+      "expected": 0.506,
+      "dp": 3
+    },
+    {
+      "id": "envelope_ch_k1_timing_gmm_boundary_th0.1",
+      "tex": "main.tex:535",
+      "text": "At tolerance 0.1 its boundary is 0.539",
+      "check": "json_row",
+      "args": {
+        "file": "outputs/reviewer/13_followup_2026-09-07/01_reanalysis/envelope_reanalysis.json",
+        "path": [
+          "envelopes"
+        ],
+        "where": {
+          "source": "main_grid",
+          "dataset": "car_hacking",
+          "knob": 1,
+          "probe": "timing_gmm",
+          "threshold": 0.1
+        },
+        "field": "boundary_level"
+      },
+      "expected": 0.539,
+      "dp": 3
+    },
+    {
+      "id": "table_v4_cross_dataset_summary",
+      "tex": "main.tex:339 \\input{tables/v4_cross_dataset_summary}",
+      "text": "every cell of the delta-AUC table incl. 'Tgt rel. Delta' (generated vs snapshot)",
+      "check": "table_snapshot",
+      "args": {
+        "table": "cross_dataset",
+        "reference": "tests/fixtures/overleaf_2026-09-23_tables/v4_cross_dataset_summary.tex"
+      },
+      "expected": 0,
+      "exact": true
+    },
+    {
+      "id": "table_v4_baseline_auc0",
+      "tex": "main.tex:248 \\input{tables/v4_baseline_auc0_table}",
+      "text": "every cell of the AUC0 table (generated vs snapshot)",
+      "check": "table_snapshot",
+      "args": {
+        "table": "auc0",
+        "reference": "tests/fixtures/overleaf_2026-09-23_tables/v4_baseline_auc0_table.tex"
+      },
+      "expected": 0,
+      "exact": true
+    },
+    {
+      "id": "table_knob_validation",
+      "tex": "main.tex:235 \\input{tables/knob_validation_table}",
+      "text": "every cell of the knob-validation table (generated from knob_validation_metrics.json vs snapshot)",
+      "check": "table_snapshot",
+      "args": {
+        "table": "knob_validation",
+        "reference": "tests/fixtures/overleaf_2026-09-23_tables/knob_validation_table.tex",
+        "metrics_json": "outputs/paper_figures/knob_validation_metrics.json"
+      },
+      "expected": 0,
+      "exact": true
+    },
+    {
+      "id": "table_pkg5_interaction_summary",
+      "tex": "main.tex:438 \\input{tables/pkg5_interaction_summary}",
+      "text": "matched-interaction table of the 2026-09 PKG5 package",
+      "status": "unwired",
+      "reason": "produced by the follow-up package from outputs/reviewer/13_followup_2026-09-07/03_interaction; its cells are covered claim-by-claim above (joint_*) but the table file is not regenerated here"
+    }
+  ]
+}

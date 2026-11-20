@@ -1,0 +1,183 @@
+{
+  "description": "LSTM floor effect statistical evidence",
+  "t_critical": 4.303,
+  "t_critical_note": "t-distribution, df=2 (3 seeds), two-tailed 95% CI",
+  "item1_ttest_vs_chance": {
+    "car_hacking": {
+      "n": 12,
+      "mean_auc": 0.7071,
+      "std_auc": 0.1132,
+      "t_statistic": 6.3364,
+      "p_value": 5.5e-05,
+      "cohens_d": 1.8291,
+      "interpretation": "Sig., large effect"
+    },
+    "mirgu": {
+      "n": 15,
+      "mean_auc": 0.5191,
+      "std_auc": 0.0327,
+      "t_statistic": 2.2572,
+      "p_value": 0.040498,
+      "cohens_d": 0.5828,
+      "interpretation": "Sig., medium effect"
+    },
+    "road": {
+      "n": 15,
+      "mean_auc": 0.5381,
+      "std_auc": 0.0307,
+      "t_statistic": 4.8147,
+      "p_value": 0.000275,
+      "cohens_d": 1.2432,
+      "interpretation": "Sig., large effect"
+    }
+  },
+  "item2_cross_dataset_table": {
+    "car_hacking": {
+      "n_attacks": 4,
+      "overall_mean_auc": 0.7071,
+      "best_attack": "Fuzzy",
+      "best_attack_auc": 0.8566,
+      "worst_attack": "gear",
+      "worst_attack_auc": 0.5816,
+      "verdict": "proceed"
+    },
+    "mirgu": {
+      "n_attacks": 5,
+      "overall_mean_auc": 0.5191,
+      "best_attack": "DoS_attack",
+      "best_attack_auc": 0.5784,
+      "worst_attack": "EMS_replay_attack",
+      "worst_attack_auc": 0.4867,
+      "verdict": "floor_effect"
+    },
+    "road": {
+      "n_attacks": 5,
+      "overall_mean_auc": 0.5381,
+      "best_attack": "fuzzing_attack_1",
+      "best_attack_auc": 0.5909,
+      "worst_attack": "max_speedometer_attack_1",
+      "worst_attack_auc": 0.5067,
+      "verdict": "floor_effect"
+    }
+  },
+  "item3_per_attack_cis": {
+    "car_hacking": {
+      "DoS": {
+        "mean_auc": 0.6557,
+        "se": 0.0393,
+        "ci_95_lo": 0.4865,
+        "ci_95_hi": 0.8249,
+        "includes_chance": true,
+        "n_seeds": 3
+      },
+      "Fuzzy": {
+        "mean_auc": 0.8566,
+        "se": 0.0107,
+        "ci_95_lo": 0.8104,
+        "ci_95_hi": 0.9028,
+        "includes_chance": false,
+        "n_seeds": 3
+      },
+      "RPM": {
+        "mean_auc": 0.7343,
+        "se": 0.0115,
+        "ci_95_lo": 0.6847,
+        "ci_95_hi": 0.7839,
+        "includes_chance": false,
+        "n_seeds": 3
+      },
+      "gear": {
+        "mean_auc": 0.5816,
+        "se": 0.0309,
+        "ci_95_lo": 0.4487,
+        "ci_95_hi": 0.7144,
+        "includes_chance": true,
+        "n_seeds": 3
+      }
+    },
+    "mirgu": {
+      "Break_and_fog_light_attack": {
+        "mean_auc": 0.5061,
+        "se": 0.0012,
+        "ci_95_lo": 0.501,
+        "ci_95_hi": 0.5113,
+        "includes_chance": false,
+        "n_seeds": 3
+      },
+      "DoS_attack": {
+        "mean_auc": 0.5784,
+        "se": 0.0049,
+        "ci_95_lo": 0.5572,
+        "ci_95_hi": 0.5997,
+        "includes_chance": false,
+        "n_seeds": 3
+      },
+      "EMS_replay_attack": {
+        "mean_auc": 0.4867,
+        "se": 0.0053,
+        "ci_95_lo": 0.464,
+        "ci_95_hi": 0.5094,
+        "includes_chance": true,
+        "n_seeds": 3
+      },
+      "Gear_shifter_attack_1": {
+        "mean_auc": 0.5151,
+        "se": 0.0036,
+        "ci_95_lo": 0.4996,
+        "ci_95_hi": 0.5307,
+        "includes_chance": true,
+        "n_seeds": 3
+      },
+      "ID_160_suspension_attack": {
+        "mean_auc": 0.509,
+        "se": 0.0025,
+        "ci_95_lo": 0.4985,
+        "ci_95_hi": 0.5195,
+        "includes_chance": true,
+        "n_seeds": 3
+      }
+    },
+    "road": {
+      "correlated_signal_attack_1": {
+        "mean_auc": 0.5418,
+        "se": 0.0034,
+        "ci_95_lo": 0.5274,
+        "ci_95_hi": 0.5563,
+        "includes_chance": false,
+        "n_seeds": 3
+      },
+      "fuzzing_attack_1": {
+        "mean_auc": 0.5909,
+        "se": 0.0041,
+        "ci_95_lo": 0.5734,
+        "ci_95_hi": 0.6084,
+        "includes_chance": false,
+        "n_seeds": 3
+      },
+      "max_speedometer_attack_1": {
+        "mean_auc": 0.5067,
+        "se": 0.0033,
+        "ci_95_lo": 0.4926,
+        "ci_95_hi": 0.5208,
+        "includes_chance": true,
+        "n_seeds": 3
+      },
+      "reverse_light_off_attack_1": {
+        "mean_auc": 0.5354,
+        "se": 0.0038,
+        "ci_95_lo": 0.5189,
+        "ci_95_hi": 0.5519,
+        "includes_chance": false,
+        "n_seeds": 3
+      },
+      "reverse_light_on_attack_1": {
+        "mean_auc": 0.5159,
+        "se": 0.0015,
+        "ci_95_lo": 0.5094,
+        "ci_95_hi": 0.5225,
+        "includes_chance": false,
+        "n_seeds": 3
+      }
+    }
+  }
+}

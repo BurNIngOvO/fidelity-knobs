@@ -1,0 +1,24 @@
+% Generated from the canonical table; words changed since the submitted version are wrapped in \CumAdded{...}.
+\begin{table}[htbp]
+\centering
+\setlength{\tabcolsep}{5pt} % PKG4: keep diagnostic columns within the column.
+\caption{\CumAdded{Data-metric changes} at \CumAdded{$\ell=1$}, averaged \CumAdded{across three seeds and then across applicable} datasets\CumAdded{: three for K1, K2, K4 and K5; CAN-MIRGU and ROAD for K3. Cells report means only. Shading identifies the assigned metric; column scales differ}.}
+\label{tab:knob_validation}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Knob & timing & scheduling & burst & payload & \shortstack{\CumAdded{cross-byte}} \\
+\midrule
+  K1 & \cellcolor{blue!10}\textbf{+17.050} & +0.000 & -0.001 & +0.000 & +0.000 \\
+  K2 & +2.578 & \cellcolor{blue!10}\textbf{+2.969} & +0.022 & +0.000 & +0.000 \\
+  K3$^*$ & \cellcolor{blue!10}\textbf{+24.691} & +0.000 & -0.002 & +0.000 & +0.000 \\
+  K4 & +0.000 & +0.000 & +0.000 & \cellcolor{blue!10}\textbf{+6.560} & -0.151 \\
+  K5 & +0.000 & +0.000 & +0.000 & -0.002 & \cellcolor{blue!10}\textbf{-0.159} \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3em}
+
+
+{\footnotesize \CumAdded{Timing is per-ID IAT KL divergence; scheduling is the change in ID-bigram entropy; payload is the change in byte entropy; cross-byte is the change in mean absolute correlation between nonconstant byte columns within each ID, averaged over IDs.} $^*$\CumAdded{Burst is the change in the fraction of pooled, strictly positive same-ID IATs below 50}\,\CumAdded{$\mu$s.} K3 \CumAdded{instead modifies adjacent bus-message gaps, including zeros. A small change in this statistic does not establish preservation of bus-level} bursts.}
+\end{table}

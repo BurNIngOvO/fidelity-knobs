@@ -1,0 +1,246 @@
+{
+  "_metadata": {
+    "version": "v4_4probe",
+    "baselines": [
+      "timing",
+      "sequence",
+      "payload",
+      "hybrid"
+    ],
+    "n_baselines": 4,
+    "near_random_threshold": 0.55,
+    "knob_target_mapping": {
+      "1": "timing",
+      "2": "sequence",
+      "3": "timing",
+      "4": "payload",
+      "5": null
+    },
+    "description": "4-probe DR from v4 data (5 seeds). For paper main body."
+  },
+  "near_random_map": {
+    "car_hacking|hybrid": false,
+    "car_hacking|payload": false,
+    "car_hacking|sequence": false,
+    "car_hacking|timing": true,
+    "mirgu|hybrid": false,
+    "mirgu|payload": false,
+    "mirgu|sequence": true,
+    "mirgu|timing": true,
+    "road|hybrid": false,
+    "road|payload": true,
+    "road|sequence": true,
+    "road|timing": true
+  },
+  "auc0": {
+    "car_hacking": {
+      "timing": 0.4654,
+      "sequence": 0.8831,
+      "payload": 0.8912,
+      "hybrid": 0.8751
+    },
+    "mirgu": {
+      "timing": 0.5414,
+      "sequence": 0.5397,
+      "payload": 0.5636,
+      "hybrid": 0.7975
+    },
+    "road": {
+      "timing": 0.5202,
+      "sequence": 0.5161,
+      "payload": 0.5303,
+      "hybrid": 0.6516
+    }
+  },
+  "aggregate_dr": {
+    "1": {
+      "car_hacking": {
+        "dr": null,
+        "note": "target near-random"
+      },
+      "mirgu": {
+        "dr": null,
+        "note": "target near-random"
+      },
+      "road": {
+        "dr": null,
+        "note": "target near-random"
+      }
+    },
+    "2": {
+      "car_hacking": {
+        "dr": 0.9756,
+        "delta_target": 0.1081,
+        "deltas_off": {
+          "payload": 0.0,
+          "hybrid": 0.0027
+        },
+        "n_valid_off_target": 2,
+        "note": ""
+      },
+      "mirgu": {
+        "dr": null,
+        "note": "target near-random"
+      },
+      "road": {
+        "dr": null,
+        "note": "target near-random"
+      }
+    },
+    "3": {
+      "car_hacking": {
+        "dr": null,
+        "note": "no data"
+      },
+      "mirgu": {
+        "dr": null,
+        "note": "target near-random"
+      },
+      "road": {
+        "dr": null,
+        "note": "target near-random"
+      }
+    },
+    "4": {
+      "car_hacking": {
+        "dr": 0.4141,
+        "delta_target": 0.1431,
+        "deltas_off": {
+          "sequence": 0.0,
+          "hybrid": 0.2026
+        },
+        "n_valid_off_target": 2,
+        "note": ""
+      },
+      "mirgu": {
+        "dr": 0.223,
+        "delta_target": 0.0573,
+        "deltas_off": {
+          "hybrid": 0.1996
+        },
+        "n_valid_off_target": 1,
+        "note": ""
+      },
+      "road": {
+        "dr": null,
+        "note": "target near-random"
+      }
+    },
+    "5": {
+      "car_hacking": {
+        "dr": null,
+        "note": "no target baseline"
+      },
+      "mirgu": {
+        "dr": null,
+        "note": "no target baseline"
+      },
+      "road": {
+        "dr": null,
+        "note": "no target baseline"
+      }
+    }
+  },
+  "dr_with_ci": {
+    "1": {
+      "car_hacking": {
+        "note": "target near-random"
+      },
+      "mirgu": {
+        "note": "target near-random"
+      },
+      "road": {
+        "note": "target near-random"
+      }
+    },
+    "2": {
+      "car_hacking": {
+        "dr_mean": 0.9749,
+        "dr_se": 0.0021,
+        "dr_ci_lo": 0.9691,
+        "dr_ci_hi": 0.9807,
+        "t_crit": 2.776,
+        "df": 4,
+        "n_seeds": 5,
+        "n_excluded": 0,
+        "per_seed_dr": [
+          0.9711,
+          0.9716,
+          0.9728,
+          0.9822,
+          0.9769
+        ],
+        "note": ""
+      },
+      "mirgu": {
+        "note": "target near-random"
+      },
+      "road": {
+        "note": "target near-random"
+      }
+    },
+    "3": {
+      "car_hacking": {
+        "note": "no data"
+      },
+      "mirgu": {
+        "note": "target near-random"
+      },
+      "road": {
+        "note": "target near-random"
+      }
+    },
+    "4": {
+      "car_hacking": {
+        "dr_mean": 0.4057,
+        "dr_se": 0.0142,
+        "dr_ci_lo": 0.3664,
+        "dr_ci_hi": 0.445,
+        "t_crit": 2.776,
+        "df": 4,
+        "n_seeds": 5,
+        "n_excluded": 0,
+        "per_seed_dr": [
+          0.427,
+          0.3534,
+          0.4333,
+          0.4126,
+          0.4021
+        ],
+        "note": ""
+      },
+      "mirgu": {
+        "dr_mean": 0.221,
+        "dr_se": 0.0131,
+        "dr_ci_lo": 0.1847,
+        "dr_ci_hi": 0.2573,
+        "t_crit": 2.776,
+        "df": 4,
+        "n_seeds": 5,
+        "n_excluded": 0,
+        "per_seed_dr": [
+          0.1945,
+          0.2451,
+          0.2158,
+          0.257,
+          0.1926
+        ],
+        "note": ""
+      },
+      "road": {
+        "note": "target near-random"
+      }
+    },
+    "5": {
+      "car_hacking": {
+        "note": "no target baseline"
+      },
+      "mirgu": {
+        "note": "no target baseline"
+      },
+      "road": {
+        "note": "no target baseline"
+      }
+    }
+  }
+}

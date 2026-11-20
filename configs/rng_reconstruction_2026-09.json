@@ -1,0 +1,227 @@
+{
+ "name": "reconstruction_2026-09",
+ "description": "Per-cell RNG rule of the archived main grids (outputs/<ds>/step3_v4), with the evidence status for each entry. 'verified' = an exact replay under that rule exists on disk; 'inferred' = supported by the archived RNG audit's mismatch/match pattern and git history, not by a replay of that cell. Cells not listed are unknown and raise when resolved. Phase 2.3 replays promote entries to 'verified'. Phase 2.3 replay (2026-09-24): CH seed 42 K1/K2/K4/K5 (legacy) and CH seed 2048 K1 (current) replayed on levels 0.0 and 1.0, 1200/1200 stored values identical; receipt outputs/reviewer/20_code_audit_2026-09-23/work/receipts/step2_3_replay_2026-09-24.json.",
+ "rules": {
+  "legacy": "(seed, knob, int(level*100))  git 17836ae",
+  "current": "(seed, knob, int(round(level*10000)))  git b42e96a+"
+ },
+ "cells": [
+  {
+   "dataset": "car_hacking",
+   "knobs": [
+    1
+   ],
+   "seeds": [
+    42
+   ],
+   "rule": "legacy",
+   "evidence": "verified",
+   "source": "outputs/reviewer/19_code_review_2026-09-14/repro_evidence/repro_evidence_2026-09-14.json: levels 0.0 and 1.0, 40/40 per-attack AUCs identical under the legacy key; archived_rng_audit seed42 K1 level1 x100 diagnostic 4/4; outputs/reviewer/20_code_audit_2026-09-23/work/receipts/step2_3_replay_2026-09-24.json: run seed42_reconstruction, levels 0.0 and 1.0, 240/240 identical"
+  },
+  {
+   "dataset": "car_hacking",
+   "knobs": [
+    1
+   ],
+   "seeds": [
+    2048
+   ],
+   "rule": "current",
+   "evidence": "verified",
+   "source": "outputs/reviewer/19_code_review_2026-09-14/repro_evidence/repro_evidence_2026-09-14.json: levels 0.0 and 1.0, 40/40 identical under the current key; outputs/reviewer/20_code_audit_2026-09-23/work/receipts/step2_3_replay_2026-09-24.json: run seed2048_current, levels 0.0 and 1.0, 240/240 stored values identical (Phase 2.3 replay on commit f6c2749)"
+  },
+  {
+   "dataset": "car_hacking",
+   "knobs": [
+    1
+   ],
+   "seeds": [
+    3333,
+    4096,
+    5555,
+    7777
+   ],
+   "rule": "current",
+   "evidence": "verified",
+   "source": "outputs/reviewer/13_followup_2026-09-07/01_reanalysis/archived_rng_audit/audit_report.md: CH K1 added five seeds, levels .25/1, 120/120 at 4 dp under x10000"
+  },
+  {
+   "dataset": "mirgu",
+   "knobs": [
+    1
+   ],
+   "seeds": [
+    2048,
+    3333,
+    4096,
+    5555,
+    7777
+   ],
+   "rule": "current",
+   "evidence": "verified",
+   "source": "archived_rng_audit/audit_report.md: MIRGU K1 added five seeds 135/135 at 4 dp under x10000"
+  },
+  {
+   "dataset": "car_hacking",
+   "knobs": [
+    1
+   ],
+   "seeds": [
+    123,
+    456,
+    789,
+    1024
+   ],
+   "rule": "legacy",
+   "evidence": "inferred",
+   "source": "archived_rng_audit: CH K1 first five seeds match 13/120 under x10000; git b42e96a checkpoint held only these seeds under the x100 code; seed 42 replays exactly under legacy"
+  },
+  {
+   "dataset": "mirgu",
+   "knobs": [
+    1
+   ],
+   "seeds": [
+    42,
+    123,
+    456,
+    789,
+    1024
+   ],
+   "rule": "legacy",
+   "evidence": "inferred",
+   "source": "archived_rng_audit: MIRGU K1 first five seeds match 28/150 under x10000; same code revision as CH"
+  },
+  {
+   "dataset": "car_hacking",
+   "knobs": [
+    2,
+    4,
+    5
+   ],
+   "seeds": [
+    42
+   ],
+   "rule": "legacy",
+   "evidence": "verified",
+   "source": "outputs/reviewer/20_code_audit_2026-09-23/work/receipts/step2_3_replay_2026-09-24.json: run seed42_reconstruction, K2/K4/K5 levels 0.0 and 1.0, 720/720 stored values identical under the legacy key (Phase 2.3 replay on commit f6c2749)"
+  },
+  {
+   "dataset": "*",
+   "knobs": [
+    2,
+    4,
+    5
+   ],
+   "seeds": [
+    42,
+    123,
+    456,
+    789,
+    1024
+   ],
+   "rule": "legacy",
+   "evidence": "inferred",
+   "source": "same code revision as the K1 first-five rows (git 17836ae -> b42e96a checkpoint lineage); no per-cell replay yet"
+  },
+  {
+   "dataset": "car_hacking",
+   "knobs": [
+    2,
+    4,
+    5
+   ],
+   "seeds": [
+    2048,
+    3333,
+    4096,
+    5555,
+    7777
+   ],
+   "rule": "current",
+   "evidence": "inferred",
+   "source": "added together with the K1 rows verified under x10000 (uncommitted 2026-03-20/21 products, seed_count_investigation_2026_05_14.md)"
+  },
+  {
+   "dataset": "mirgu",
+   "knobs": [
+    2,
+    4,
+    5
+   ],
+   "seeds": [
+    2048,
+    3333,
+    4096,
+    5555,
+    7777
+   ],
+   "rule": "current",
+   "evidence": "inferred",
+   "source": "added together with the K1 rows verified under x10000"
+  },
+  {
+   "dataset": "road",
+   "knobs": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "seeds": [
+    42,
+    123,
+    456,
+    789,
+    1024
+   ],
+   "rule": "legacy",
+   "evidence": "inferred",
+   "source": "ROAD grid holds only the first five seeds (ROAD_SEEDS_V4), produced in the same revision as the other first-five rows"
+  }
+ ],
+ "replays": [
+  {
+   "date": "2026-09-24",
+   "receipt": "outputs/reviewer/20_code_audit_2026-09-23/work/receipts/step2_3_replay_2026-09-24.json",
+   "commit": "f6c2749",
+   "runs": [
+    {
+     "label": "seed42_reconstruction",
+     "dataset": "car_hacking",
+     "knobs": [
+      1,
+      2,
+      4,
+      5
+     ],
+     "seeds": [
+      42
+     ],
+     "levels": [
+      0.0,
+      1.0
+     ],
+     "n_values": 960,
+     "n_equal": 960
+    },
+    {
+     "label": "seed2048_current",
+     "dataset": "car_hacking",
+     "knobs": [
+      1
+     ],
+     "seeds": [
+      2048
+     ],
+     "levels": [
+      0.0,
+      1.0
+     ],
+     "n_values": 240,
+     "n_equal": 240
+    }
+   ]
+  }
+ ]
+}

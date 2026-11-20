@@ -1,0 +1,7 @@
+# Optional normal-only deep probes and StatGraph-inspired R8 -- supplement only.
+# The archived grids used torch 2.10.0+cu128 on CUDA 12.8; CPU wheels also run (slowly).
+# Install after requirements.txt, e.g.:
+#   python -m pip install -r requirements-deep.txt --index-url https://download.pytorch.org/whl/cu128
+# CPU checks: use https://download.pytorch.org/whl/cpu instead.
+# Do not combine with R7's separate torch 2.7.1 requirements.
+torch==2.10.0

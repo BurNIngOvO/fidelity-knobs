@@ -1,0 +1,35 @@
+# Local Python environments and generated interpreter/test files
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Raw corpora and new runs; selected scalar reference files remain tracked.
+data/
+rawdata/
+outputs/runs/
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.ckpt
+*.joblib
+external/road_transformer/vendor/
+
+# Local configuration, credentials, and editor files
+.env
+.env.*
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

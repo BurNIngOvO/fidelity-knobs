@@ -1,0 +1,275 @@
+{
+  "dataset": "car_hacking",
+  "baseline": "LSTMIDS",
+  "seeds": 5,
+  "knobs": {
+    "K1": {
+      "levels": {
+        "0.0": {
+          "per_attack": {
+            "DoS": {
+              "mean_auc": 0.6125,
+              "std": 0.1268,
+              "delta_auc": 0.0
+            },
+            "Fuzzy": {
+              "mean_auc": 0.8467,
+              "std": 0.0215,
+              "delta_auc": 0.0
+            },
+            "RPM": {
+              "mean_auc": 0.7562,
+              "std": 0.0931,
+              "delta_auc": 0.0
+            },
+            "gear": {
+              "mean_auc": 0.5543,
+              "std": 0.1473,
+              "delta_auc": 0.0
+            }
+          },
+          "mean_auc": 0.6924,
+          "mean_delta": 0.0
+        },
+        "0.25": {
+          "per_attack": {
+            "DoS": {
+              "mean_auc": 0.4438,
+              "std": 0.0288,
+              "delta_auc": -0.1687
+            },
+            "Fuzzy": {
+              "mean_auc": 0.8596,
+              "std": 0.028,
+              "delta_auc": 0.0129
+            },
+            "RPM": {
+              "mean_auc": 0.614,
+              "std": 0.1264,
+              "delta_auc": -0.1422
+            },
+            "gear": {
+              "mean_auc": 0.5156,
+              "std": 0.1033,
+              "delta_auc": -0.0387
+            }
+          },
+          "mean_auc": 0.6082,
+          "mean_delta": -0.0842
+        },
+        "0.5": {
+          "per_attack": {
+            "DoS": {
+              "mean_auc": 0.409,
+              "std": 0.0449,
+              "delta_auc": -0.2036
+            },
+            "Fuzzy": {
+              "mean_auc": 0.8415,
+              "std": 0.036,
+              "delta_auc": -0.0052
+            },
+            "RPM": {
+              "mean_auc": 0.6856,
+              "std": 0.126,
+              "delta_auc": -0.0705
+            },
+            "gear": {
+              "mean_auc": 0.5375,
+              "std": 0.1632,
+              "delta_auc": -0.0168
+            }
+          },
+          "mean_auc": 0.6184,
+          "mean_delta": -0.074
+        },
+        "0.75": {
+          "per_attack": {
+            "DoS": {
+              "mean_auc": 0.2709,
+              "std": 0.0621,
+              "delta_auc": -0.3416
+            },
+            "Fuzzy": {
+              "mean_auc": 0.8219,
+              "std": 0.0435,
+              "delta_auc": -0.0248
+            },
+            "RPM": {
+              "mean_auc": 0.7925,
+              "std": 0.1012,
+              "delta_auc": 0.0363
+            },
+            "gear": {
+              "mean_auc": 0.5238,
+              "std": 0.201,
+              "delta_auc": -0.0305
+            }
+          },
+          "mean_auc": 0.6023,
+          "mean_delta": -0.0901
+        },
+        "1.0": {
+          "per_attack": {
+            "DoS": {
+              "mean_auc": 0.1692,
+              "std": 0.1106,
+              "delta_auc": -0.4434
+            },
+            "Fuzzy": {
+              "mean_auc": 0.7804,
+              "std": 0.0568,
+              "delta_auc": -0.0663
+            },
+            "RPM": {
+              "mean_auc": 0.7434,
+              "std": 0.1133,
+              "delta_auc": -0.0127
+            },
+            "gear": {
+              "mean_auc": 0.4515,
+              "std": 0.2546,
+              "delta_auc": -0.1028
+            }
+          },
+          "mean_auc": 0.5361,
+          "mean_delta": -0.1563
+        }
+      }
+    },
+    "K4": {
+      "levels": {
+        "0.0": {
+          "per_attack": {
+            "DoS": {
+              "mean_auc": 0.6125,
+              "std": 0.1268,
+              "delta_auc": 0.0
+            },
+            "Fuzzy": {
+              "mean_auc": 0.8467,
+              "std": 0.0215,
+              "delta_auc": 0.0
+            },
+            "RPM": {
+              "mean_auc": 0.7562,
+              "std": 0.0931,
+              "delta_auc": 0.0
+            },
+            "gear": {
+              "mean_auc": 0.5543,
+              "std": 0.1473,
+              "delta_auc": 0.0
+            }
+          },
+          "mean_auc": 0.6924,
+          "mean_delta": 0.0
+        },
+        "0.25": {
+          "per_attack": {
+            "DoS": {
+              "mean_auc": 0.648,
+              "std": 0.1434,
+              "delta_auc": 0.0354
+            },
+            "Fuzzy": {
+              "mean_auc": 0.6803,
+              "std": 0.0212,
+              "delta_auc": -0.1664
+            },
+            "RPM": {
+              "mean_auc": 0.7047,
+              "std": 0.1164,
+              "delta_auc": -0.0514
+            },
+            "gear": {
+              "mean_auc": 0.5175,
+              "std": 0.104,
+              "delta_auc": -0.0368
+            }
+          },
+          "mean_auc": 0.6376,
+          "mean_delta": -0.0548
+        },
+        "0.5": {
+          "per_attack": {
+            "DoS": {
+              "mean_auc": 0.7175,
+              "std": 0.13,
+              "delta_auc": 0.105
+            },
+            "Fuzzy": {
+              "mean_auc": 0.5916,
+              "std": 0.0267,
+              "delta_auc": -0.2551
+            },
+            "RPM": {
+              "mean_auc": 0.7501,
+              "std": 0.1606,
+              "delta_auc": -0.0061
+            },
+            "gear": {
+              "mean_auc": 0.4956,
+              "std": 0.1205,
+              "delta_auc": -0.0587
+            }
+          },
+          "mean_auc": 0.6387,
+          "mean_delta": -0.0537
+        },
+        "0.75": {
+          "per_attack": {
+            "DoS": {
+              "mean_auc": 0.7824,
+              "std": 0.1023,
+              "delta_auc": 0.1699
+            },
+            "Fuzzy": {
+              "mean_auc": 0.4815,
+              "std": 0.0256,
+              "delta_auc": -0.3652
+            },
+            "RPM": {
+              "mean_auc": 0.6746,
+              "std": 0.1877,
+              "delta_auc": -0.0815
+            },
+            "gear": {
+              "mean_auc": 0.4323,
+              "std": 0.1493,
+              "delta_auc": -0.122
+            }
+          },
+          "mean_auc": 0.5927,
+          "mean_delta": -0.0997
+        },
+        "1.0": {
+          "per_attack": {
+            "DoS": {
+              "mean_auc": 0.8453,
+              "std": 0.0588,
+              "delta_auc": 0.2328
+            },
+            "Fuzzy": {
+              "mean_auc": 0.1625,
+              "std": 0.0361,
+              "delta_auc": -0.6842
+            },
+            "RPM": {
+              "mean_auc": 0.4122,
+              "std": 0.2756,
+              "delta_auc": -0.3439
+            },
+            "gear": {
+              "mean_auc": 0.2634,
+              "std": 0.119,
+              "delta_auc": -0.2908
+            }
+          },
+          "mean_auc": 0.4209,
+          "mean_delta": -0.2715
+        }
+      }
+    }
+  }
+}

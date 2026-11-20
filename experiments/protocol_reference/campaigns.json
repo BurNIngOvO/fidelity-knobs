@@ -1,0 +1,1166 @@
+{
+  "generated_utc": "2026-10-17T19:57:26Z",
+  "source": "actual historical records, not guessed Cartesian products",
+  "campaigns": [
+    {
+      "campaign": "R1_main_grid",
+      "dataset": "car_hacking",
+      "historical_physical_rows": 223,
+      "historical_records": 200,
+      "logical_model_conditions": 2000,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "levels": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "historical_checkpoint": "outputs/car_hacking/step3_v4/step3_checkpoint.jsonl",
+      "runner": "src/run.py",
+      "command_template": "python src/run.py --dataset car_hacking --step 3 --v4 --mode fresh --run-dir NEW/car_hacking --rng-profile reconstruction",
+      "role": "published",
+      "notes": "Main grid level-zero cache reuses same-seed original. Timing extension RNG must be distinguished from original eight-probe rows.",
+      "historical_elapsed_sum_s": 41308.6,
+      "historical_elapsed_n": 200
+    },
+    {
+      "campaign": "R3_duration",
+      "dataset": "car_hacking",
+      "historical_physical_rows": 70,
+      "historical_records": 70,
+      "logical_model_conditions": 210,
+      "recorded_uncached_fit_count": 201,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "levels": [
+        0,
+        0.25,
+        1.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/13_followup_2026-09-07/02_duration/car_hacking/checkpoint.jsonl",
+      "runner": "src/step3/revision_followup/controls.py",
+      "command_template": "python src/step3/revision_followup/controls.py --stage duration --datasets car_hacking --output NEW/02_duration",
+      "role": "published",
+      "notes": "Independent matched campaign references and RNG, not main-grid AUC0.",
+      "historical_elapsed_sum_s": 1798.9125677998527,
+      "historical_elapsed_n": 70
+    },
+    {
+      "campaign": "R4_matched_interaction",
+      "dataset": "car_hacking",
+      "historical_physical_rows": 90,
+      "historical_records": 90,
+      "logical_model_conditions": 360,
+      "recorded_uncached_fit_count": 151,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "levels": [
+        0,
+        0.5,
+        1.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/13_followup_2026-09-07/03_interaction/car_hacking/checkpoint.jsonl",
+      "runner": "src/step3/revision_followup/controls.py",
+      "command_template": "python src/step3/revision_followup/controls.py --stage interaction --datasets car_hacking --output NEW/03_interaction",
+      "role": "published",
+      "notes": "Independent matched campaign references and RNG, not main-grid AUC0.",
+      "historical_elapsed_sum_s": 940.697472900094,
+      "historical_elapsed_n": 90
+    },
+    {
+      "campaign": "R3_precision",
+      "dataset": "car_hacking",
+      "historical_physical_rows": 20,
+      "historical_records": 20,
+      "logical_model_conditions": 60,
+      "recorded_uncached_fit_count": 60,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "levels": [
+        0.25,
+        1.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/car_hacking/checkpoint.jsonl",
+      "runner": "src/step3/revision_followup/precision_controls.py",
+      "command_template": "python src/step3/revision_followup/precision_controls.py --root NEW_FOLLOWUP_ROOT --datasets car_hacking --output NEW/precision",
+      "role": "published",
+      "notes": "Requires exact regenerated duration reference hashes.",
+      "historical_elapsed_sum_s": 476.81616809999105,
+      "historical_elapsed_n": 20
+    },
+    {
+      "campaign": "R5_omission",
+      "dataset": "car_hacking",
+      "historical_physical_rows": 70,
+      "historical_records": 70,
+      "logical_model_conditions": 700,
+      "recorded_uncached_fit_count": 676,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "levels": [
+        0.0,
+        0.05,
+        0.1,
+        0.25
+      ],
+      "historical_checkpoint": "outputs/runs/availability_2026-10-02_parallel/car_hacking/checkpoint.jsonl",
+      "runner": "src/step3/availability/run.py",
+      "command_template": "python src/step3/availability/run.py --datasets car_hacking --output NEW --workers 1",
+      "role": "published",
+      "notes": "10 seeds including ROAD; fresh independent reference, nested masks; feature caching means logical trials differ from fit count.",
+      "historical_elapsed_sum_s": 6356.747965199174,
+      "historical_elapsed_n": 70
+    },
+    {
+      "campaign": "R4_joint10",
+      "dataset": "car_hacking",
+      "historical_physical_rows": 40,
+      "historical_records": 40,
+      "logical_model_conditions": 400,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "levels": [
+        0.5,
+        1.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/10_interaction_n10/car_hacking/interaction_checkpoint.jsonl",
+      "runner": "src/step3/run_knob_interaction.py",
+      "command_template": "python src/step3/run_knob_interaction.py --dataset car_hacking --out-dir NEW --rng-profile legacy",
+      "role": "published",
+      "notes": "Separate 10-probe joint campaign from matched follow-up interaction.",
+      "historical_elapsed_sum_s": 7082.8,
+      "historical_elapsed_n": 40
+    },
+    {
+      "campaign": "R6_deep_probe_lstm_checkpoint",
+      "dataset": "car_hacking",
+      "historical_physical_rows": 200,
+      "historical_records": 200,
+      "logical_model_conditions": 200,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "levels": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/04_deep_probes/car_hacking/deep_probe_lstm_checkpoint.jsonl",
+      "runner": "src/step3/run_deep_probe_ablation.py",
+      "command_template": "python src/step3/run_deep_probe_ablation.py --dataset DATASET --model MODEL --seeds EXACT_SEEDS --out-dir NEW",
+      "role": "published",
+      "notes": "Corrected window-sampling campaign. Pilots and eligible grids kept distinct; excludes superseded frame-sampling tree.",
+      "historical_elapsed_sum_s": 2155.5792337993043,
+      "historical_elapsed_n": 200
+    },
+    {
+      "campaign": "R6_deep_probe_lstm_legacycheck_checkpoint",
+      "dataset": "car_hacking",
+      "historical_physical_rows": 1,
+      "historical_records": 1,
+      "logical_model_conditions": 1,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42
+      ],
+      "levels": [
+        0.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/04_deep_probes/car_hacking/deep_probe_lstm_legacycheck_checkpoint.jsonl",
+      "runner": "src/step3/run_deep_probe_ablation.py",
+      "command_template": "python src/step3/run_deep_probe_ablation.py --dataset DATASET --model MODEL --seeds EXACT_SEEDS --out-dir NEW",
+      "role": "HISTORICAL_DIAGNOSTIC",
+      "notes": "Historical single-seed frame-sampling refactor parity check, not a current independent paper campaign. Corrected window-sampling pilot/full-grid results are separate.",
+      "historical_elapsed_sum_s": 13.032891299924813,
+      "historical_elapsed_n": 1
+    },
+    {
+      "campaign": "R6_deep_probe_lstm_pilot_checkpoint",
+      "dataset": "car_hacking",
+      "historical_physical_rows": 6,
+      "historical_records": 6,
+      "logical_model_conditions": 6,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "levels": [
+        0.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/04_deep_probes/car_hacking/deep_probe_lstm_pilot_checkpoint.jsonl",
+      "runner": "src/step3/run_deep_probe_ablation.py",
+      "command_template": "python src/step3/run_deep_probe_ablation.py --dataset DATASET --model MODEL --seeds EXACT_SEEDS --out-dir NEW",
+      "role": "published",
+      "notes": "Corrected window-sampling campaign. Pilots and eligible grids kept distinct; excludes superseded frame-sampling tree.",
+      "historical_elapsed_sum_s": 65.71726479975041,
+      "historical_elapsed_n": 6
+    },
+    {
+      "campaign": "R6_deep_probe_transformer_checkpoint",
+      "dataset": "car_hacking",
+      "historical_physical_rows": 200,
+      "historical_records": 200,
+      "logical_model_conditions": 200,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "levels": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/04_deep_probes/car_hacking/deep_probe_transformer_checkpoint.jsonl",
+      "runner": "src/step3/run_deep_probe_ablation.py",
+      "command_template": "python src/step3/run_deep_probe_ablation.py --dataset DATASET --model MODEL --seeds EXACT_SEEDS --out-dir NEW",
+      "role": "published",
+      "notes": "Corrected window-sampling campaign. Pilots and eligible grids kept distinct; excludes superseded frame-sampling tree.",
+      "historical_elapsed_sum_s": 3886.107486601046,
+      "historical_elapsed_n": 200
+    },
+    {
+      "campaign": "R6_deep_probe_transformer_nf_checkpoint",
+      "dataset": "car_hacking",
+      "historical_physical_rows": 200,
+      "historical_records": 200,
+      "logical_model_conditions": 200,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "levels": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/04_deep_probes/car_hacking/deep_probe_transformer_nf_checkpoint.jsonl",
+      "runner": "src/step3/run_deep_probe_ablation.py",
+      "command_template": "python src/step3/run_deep_probe_ablation.py --dataset DATASET --model MODEL --seeds EXACT_SEEDS --out-dir NEW",
+      "role": "published",
+      "notes": "Corrected window-sampling campaign. Pilots and eligible grids kept distinct; excludes superseded frame-sampling tree.",
+      "historical_elapsed_sum_s": 3117.6474756004172,
+      "historical_elapsed_n": 200
+    },
+    {
+      "campaign": "R6_deep_probe_transformer_nf_pilot_checkpoint",
+      "dataset": "car_hacking",
+      "historical_physical_rows": 6,
+      "historical_records": 6,
+      "logical_model_conditions": 6,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "levels": [
+        0.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/04_deep_probes/car_hacking/deep_probe_transformer_nf_pilot_checkpoint.jsonl",
+      "runner": "src/step3/run_deep_probe_ablation.py",
+      "command_template": "python src/step3/run_deep_probe_ablation.py --dataset DATASET --model MODEL --seeds EXACT_SEEDS --out-dir NEW",
+      "role": "published",
+      "notes": "Corrected window-sampling campaign. Pilots and eligible grids kept distinct; excludes superseded frame-sampling tree.",
+      "historical_elapsed_sum_s": 93.39298439992126,
+      "historical_elapsed_n": 6
+    },
+    {
+      "campaign": "R6_deep_probe_transformer_pilot_checkpoint",
+      "dataset": "car_hacking",
+      "historical_physical_rows": 6,
+      "historical_records": 6,
+      "logical_model_conditions": 6,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "levels": [
+        0.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/04_deep_probes/car_hacking/deep_probe_transformer_pilot_checkpoint.jsonl",
+      "runner": "src/step3/run_deep_probe_ablation.py",
+      "command_template": "python src/step3/run_deep_probe_ablation.py --dataset DATASET --model MODEL --seeds EXACT_SEEDS --out-dir NEW",
+      "role": "published",
+      "notes": "Corrected window-sampling campaign. Pilots and eligible grids kept distinct; excludes superseded frame-sampling tree.",
+      "historical_elapsed_sum_s": 142.41231500008143,
+      "historical_elapsed_n": 6
+    },
+    {
+      "campaign": "R2_fine_sweep",
+      "dataset": "car_hacking",
+      "historical_physical_rows": 42,
+      "historical_records": 40,
+      "logical_model_conditions": 400,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024
+      ],
+      "levels": [
+        0.05,
+        0.1,
+        0.15,
+        0.2
+      ],
+      "historical_checkpoint": "outputs/car_hacking/step3_v4/fine_sweep_checkpoint.jsonl",
+      "runner": "src/step3/run_fine_level_sweep.py",
+      "command_template": "python src/step3/run_fine_level_sweep.py --out-dir NEW --rng-profile legacy",
+      "role": "published",
+      "notes": "Published fine sweep supplemental levels; anchors reference archived grid.",
+      "historical_elapsed_sum_s": 0,
+      "historical_elapsed_n": 40
+    },
+    {
+      "campaign": "R1_main_grid",
+      "dataset": "mirgu",
+      "historical_physical_rows": 250,
+      "historical_records": 250,
+      "logical_model_conditions": 2500,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "levels": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "historical_checkpoint": "outputs/mirgu/step3_v4/step3_checkpoint.jsonl",
+      "runner": "src/run.py",
+      "command_template": "python src/run.py --dataset mirgu --step 3 --v4 --mode fresh --run-dir NEW/mirgu --rng-profile reconstruction",
+      "role": "published",
+      "notes": "Main grid level-zero cache reuses same-seed original. Timing extension RNG must be distinguished from original eight-probe rows.",
+      "historical_elapsed_sum_s": 13602.9,
+      "historical_elapsed_n": 250
+    },
+    {
+      "campaign": "R1_timing_extension",
+      "dataset": "mirgu",
+      "historical_physical_rows": 125,
+      "historical_records": 125,
+      "logical_model_conditions": 250,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024
+      ],
+      "levels": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "historical_checkpoint": "outputs/mirgu/step3_v4/step3_checkpoint_timing_ext.jsonl",
+      "runner": "src/step3/run_step3_timing_ext.py",
+      "command_template": "python src/step3/run_step3_timing_ext.py --dataset mirgu --out-dir NEW/mirgu --rng-profile legacy",
+      "role": "SUPERSEDED_NOT_CURRENT_PAPER",
+      "notes": "Legacy timing-extension checkpoint is an old snapshot. Current authoritative metrics are the merged main checkpoint/structured results and final auc_inputs.csv. ROAD KS .5184/.5168 here are superseded by current .5005/.5011. Do not compare reruns to this stale reference or double-count paper cells.",
+      "historical_elapsed_sum_s": 0,
+      "historical_elapsed_n": 125
+    },
+    {
+      "campaign": "R3_duration",
+      "dataset": "mirgu",
+      "historical_physical_rows": 130,
+      "historical_records": 130,
+      "logical_model_conditions": 390,
+      "recorded_uncached_fit_count": 327,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "levels": [
+        0,
+        0.25,
+        1.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/13_followup_2026-09-07/02_duration/mirgu/checkpoint.jsonl",
+      "runner": "src/step3/revision_followup/controls.py",
+      "command_template": "python src/step3/revision_followup/controls.py --stage duration --datasets mirgu --output NEW/02_duration",
+      "role": "published",
+      "notes": "Independent matched campaign references and RNG, not main-grid AUC0.",
+      "historical_elapsed_sum_s": 687.7572932997718,
+      "historical_elapsed_n": 130
+    },
+    {
+      "campaign": "R4_matched_interaction",
+      "dataset": "mirgu",
+      "historical_physical_rows": 90,
+      "historical_records": 90,
+      "logical_model_conditions": 270,
+      "recorded_uncached_fit_count": 243,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "levels": [
+        0,
+        0.5,
+        1.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/13_followup_2026-09-07/03_interaction/mirgu/checkpoint.jsonl",
+      "runner": "src/step3/revision_followup/controls.py",
+      "command_template": "python src/step3/revision_followup/controls.py --stage interaction --datasets mirgu --output NEW/03_interaction",
+      "role": "published",
+      "notes": "Independent matched campaign references and RNG, not main-grid AUC0.",
+      "historical_elapsed_sum_s": 523.038462199911,
+      "historical_elapsed_n": 90
+    },
+    {
+      "campaign": "R3_precision",
+      "dataset": "mirgu",
+      "historical_physical_rows": 40,
+      "historical_records": 40,
+      "logical_model_conditions": 120,
+      "recorded_uncached_fit_count": 102,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "levels": [
+        0.25,
+        1.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/mirgu/checkpoint.jsonl",
+      "runner": "src/step3/revision_followup/precision_controls.py",
+      "command_template": "python src/step3/revision_followup/precision_controls.py --root NEW_FOLLOWUP_ROOT --datasets mirgu --output NEW/precision",
+      "role": "published",
+      "notes": "Requires exact regenerated duration reference hashes.",
+      "historical_elapsed_sum_s": 257.3108544999268,
+      "historical_elapsed_n": 40
+    },
+    {
+      "campaign": "R5_omission",
+      "dataset": "mirgu",
+      "historical_physical_rows": 70,
+      "historical_records": 70,
+      "logical_model_conditions": 700,
+      "recorded_uncached_fit_count": 652,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "levels": [
+        0.0,
+        0.05,
+        0.1,
+        0.25
+      ],
+      "historical_checkpoint": "outputs/runs/availability_2026-10-02_parallel/mirgu/checkpoint.jsonl",
+      "runner": "src/step3/availability/run.py",
+      "command_template": "python src/step3/availability/run.py --datasets mirgu --output NEW --workers 1",
+      "role": "published",
+      "notes": "10 seeds including ROAD; fresh independent reference, nested masks; feature caching means logical trials differ from fit count.",
+      "historical_elapsed_sum_s": 1562.2429301000666,
+      "historical_elapsed_n": 70
+    },
+    {
+      "campaign": "R4_joint10",
+      "dataset": "mirgu",
+      "historical_physical_rows": 60,
+      "historical_records": 60,
+      "logical_model_conditions": 600,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "levels": [
+        0.5,
+        1.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/10_interaction_n10/mirgu/interaction_checkpoint.jsonl",
+      "runner": "src/step3/run_knob_interaction.py",
+      "command_template": "python src/step3/run_knob_interaction.py --dataset mirgu --out-dir NEW --rng-profile legacy",
+      "role": "published",
+      "notes": "Separate 10-probe joint campaign from matched follow-up interaction.",
+      "historical_elapsed_sum_s": 2088.2,
+      "historical_elapsed_n": 60
+    },
+    {
+      "campaign": "R6_deep_probe_lstm_pilot_checkpoint",
+      "dataset": "mirgu",
+      "historical_physical_rows": 6,
+      "historical_records": 6,
+      "logical_model_conditions": 6,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "levels": [
+        0.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/04_deep_probes/mirgu/deep_probe_lstm_pilot_checkpoint.jsonl",
+      "runner": "src/step3/run_deep_probe_ablation.py",
+      "command_template": "python src/step3/run_deep_probe_ablation.py --dataset DATASET --model MODEL --seeds EXACT_SEEDS --out-dir NEW",
+      "role": "published",
+      "notes": "Corrected window-sampling campaign. Pilots and eligible grids kept distinct; excludes superseded frame-sampling tree.",
+      "historical_elapsed_sum_s": 40.496556600090116,
+      "historical_elapsed_n": 6
+    },
+    {
+      "campaign": "R6_deep_probe_transformer_nf_pilot_checkpoint",
+      "dataset": "mirgu",
+      "historical_physical_rows": 6,
+      "historical_records": 6,
+      "logical_model_conditions": 6,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "levels": [
+        0.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/04_deep_probes/mirgu/deep_probe_transformer_nf_pilot_checkpoint.jsonl",
+      "runner": "src/step3/run_deep_probe_ablation.py",
+      "command_template": "python src/step3/run_deep_probe_ablation.py --dataset DATASET --model MODEL --seeds EXACT_SEEDS --out-dir NEW",
+      "role": "published",
+      "notes": "Corrected window-sampling campaign. Pilots and eligible grids kept distinct; excludes superseded frame-sampling tree.",
+      "historical_elapsed_sum_s": 62.694436399731785,
+      "historical_elapsed_n": 6
+    },
+    {
+      "campaign": "R6_deep_probe_transformer_pilot_checkpoint",
+      "dataset": "mirgu",
+      "historical_physical_rows": 6,
+      "historical_records": 6,
+      "logical_model_conditions": 6,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "levels": [
+        0.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/04_deep_probes/mirgu/deep_probe_transformer_pilot_checkpoint.jsonl",
+      "runner": "src/step3/run_deep_probe_ablation.py",
+      "command_template": "python src/step3/run_deep_probe_ablation.py --dataset DATASET --model MODEL --seeds EXACT_SEEDS --out-dir NEW",
+      "role": "published",
+      "notes": "Corrected window-sampling campaign. Pilots and eligible grids kept distinct; excludes superseded frame-sampling tree.",
+      "historical_elapsed_sum_s": 100.86839579988737,
+      "historical_elapsed_n": 6
+    },
+    {
+      "campaign": "R2_fine_sweep",
+      "dataset": "mirgu",
+      "historical_physical_rows": 21,
+      "historical_records": 20,
+      "logical_model_conditions": 200,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024
+      ],
+      "levels": [
+        0.05,
+        0.1,
+        0.15,
+        0.2
+      ],
+      "historical_checkpoint": "outputs/mirgu/step3_v4/fine_sweep_checkpoint.jsonl",
+      "runner": "src/step3/run_fine_level_sweep.py",
+      "command_template": "python src/step3/run_fine_level_sweep.py --out-dir NEW --rng-profile legacy",
+      "role": "published",
+      "notes": "Published fine sweep supplemental levels; anchors reference archived grid.",
+      "historical_elapsed_sum_s": 0,
+      "historical_elapsed_n": 20
+    },
+    {
+      "campaign": "R1_main_grid",
+      "dataset": "road",
+      "historical_physical_rows": 125,
+      "historical_records": 125,
+      "logical_model_conditions": 1250,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024
+      ],
+      "levels": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "historical_checkpoint": "outputs/road/step3_v4/step3_checkpoint.jsonl",
+      "runner": "src/run.py",
+      "command_template": "python src/run.py --dataset road --step 3 --v4 --mode fresh --run-dir NEW/road --rng-profile reconstruction",
+      "role": "published",
+      "notes": "Main grid level-zero cache reuses same-seed original. Timing extension RNG must be distinguished from original eight-probe rows.",
+      "historical_elapsed_sum_s": 4590.8,
+      "historical_elapsed_n": 125
+    },
+    {
+      "campaign": "R1_timing_extension",
+      "dataset": "road",
+      "historical_physical_rows": 125,
+      "historical_records": 125,
+      "logical_model_conditions": 250,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024
+      ],
+      "levels": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "historical_checkpoint": "outputs/road/step3_v4/step3_checkpoint_timing_ext.jsonl",
+      "runner": "src/step3/run_step3_timing_ext.py",
+      "command_template": "python src/step3/run_step3_timing_ext.py --dataset road --out-dir NEW/road --rng-profile legacy",
+      "role": "SUPERSEDED_NOT_CURRENT_PAPER",
+      "notes": "Legacy timing-extension checkpoint is an old snapshot. Current authoritative metrics are the merged main checkpoint/structured results and final auc_inputs.csv. ROAD KS .5184/.5168 here are superseded by current .5005/.5011. Do not compare reruns to this stale reference or double-count paper cells.",
+      "historical_elapsed_sum_s": 0,
+      "historical_elapsed_n": 125
+    },
+    {
+      "campaign": "R3_duration",
+      "dataset": "road",
+      "historical_physical_rows": 65,
+      "historical_records": 65,
+      "logical_model_conditions": 65,
+      "recorded_uncached_fit_count": 65,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024
+      ],
+      "levels": [
+        0,
+        0.25,
+        1.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/13_followup_2026-09-07/02_duration/road/checkpoint.jsonl",
+      "runner": "src/step3/revision_followup/controls.py",
+      "command_template": "python src/step3/revision_followup/controls.py --stage duration --datasets road --output NEW/02_duration",
+      "role": "published",
+      "notes": "Independent matched campaign references and RNG, not main-grid AUC0.",
+      "historical_elapsed_sum_s": 165.20730099998764,
+      "historical_elapsed_n": 65
+    },
+    {
+      "campaign": "R3_precision",
+      "dataset": "road",
+      "historical_physical_rows": 20,
+      "historical_records": 20,
+      "logical_model_conditions": 20,
+      "recorded_uncached_fit_count": 20,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024
+      ],
+      "levels": [
+        0.25,
+        1.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/13_followup_2026-09-07/02_duration/precision_sensitivity/road/checkpoint.jsonl",
+      "runner": "src/step3/revision_followup/precision_controls.py",
+      "command_template": "python src/step3/revision_followup/precision_controls.py --root NEW_FOLLOWUP_ROOT --datasets road --output NEW/precision",
+      "role": "published",
+      "notes": "Requires exact regenerated duration reference hashes.",
+      "historical_elapsed_sum_s": 72.27739450000809,
+      "historical_elapsed_n": 20
+    },
+    {
+      "campaign": "R5_omission",
+      "dataset": "road",
+      "historical_physical_rows": 70,
+      "historical_records": 70,
+      "logical_model_conditions": 700,
+      "recorded_uncached_fit_count": 646,
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "levels": [
+        0.0,
+        0.05,
+        0.1,
+        0.25
+      ],
+      "historical_checkpoint": "outputs/runs/availability_2026-10-02_parallel/road/checkpoint.jsonl",
+      "runner": "src/step3/availability/run.py",
+      "command_template": "python src/step3/availability/run.py --datasets road --output NEW --workers 1",
+      "role": "published",
+      "notes": "10 seeds including ROAD; fresh independent reference, nested masks; feature caching means logical trials differ from fit count.",
+      "historical_elapsed_sum_s": 1034.9015342994826,
+      "historical_elapsed_n": 70
+    },
+    {
+      "campaign": "R6_deep_probe_lstm_pilot_checkpoint",
+      "dataset": "road",
+      "historical_physical_rows": 6,
+      "historical_records": 6,
+      "logical_model_conditions": 6,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "levels": [
+        0.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/04_deep_probes/road/deep_probe_lstm_pilot_checkpoint.jsonl",
+      "runner": "src/step3/run_deep_probe_ablation.py",
+      "command_template": "python src/step3/run_deep_probe_ablation.py --dataset DATASET --model MODEL --seeds EXACT_SEEDS --out-dir NEW",
+      "role": "published",
+      "notes": "Corrected window-sampling campaign. Pilots and eligible grids kept distinct; excludes superseded frame-sampling tree.",
+      "historical_elapsed_sum_s": 37.97058440046385,
+      "historical_elapsed_n": 6
+    },
+    {
+      "campaign": "R6_deep_probe_transformer_nf_pilot_checkpoint",
+      "dataset": "road",
+      "historical_physical_rows": 6,
+      "historical_records": 6,
+      "logical_model_conditions": 6,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "levels": [
+        0.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/04_deep_probes/road/deep_probe_transformer_nf_pilot_checkpoint.jsonl",
+      "runner": "src/step3/run_deep_probe_ablation.py",
+      "command_template": "python src/step3/run_deep_probe_ablation.py --dataset DATASET --model MODEL --seeds EXACT_SEEDS --out-dir NEW",
+      "role": "published",
+      "notes": "Corrected window-sampling campaign. Pilots and eligible grids kept distinct; excludes superseded frame-sampling tree.",
+      "historical_elapsed_sum_s": 65.10000739991665,
+      "historical_elapsed_n": 6
+    },
+    {
+      "campaign": "R6_deep_probe_transformer_pilot_checkpoint",
+      "dataset": "road",
+      "historical_physical_rows": 6,
+      "historical_records": 6,
+      "logical_model_conditions": 6,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "levels": [
+        0.0
+      ],
+      "historical_checkpoint": "outputs/reviewer/04_deep_probes/road/deep_probe_transformer_pilot_checkpoint.jsonl",
+      "runner": "src/step3/run_deep_probe_ablation.py",
+      "command_template": "python src/step3/run_deep_probe_ablation.py --dataset DATASET --model MODEL --seeds EXACT_SEEDS --out-dir NEW",
+      "role": "published",
+      "notes": "Corrected window-sampling campaign. Pilots and eligible grids kept distinct; excludes superseded frame-sampling tree.",
+      "historical_elapsed_sum_s": 89.84535900014453,
+      "historical_elapsed_n": 6
+    },
+    {
+      "campaign": "R7_pilot",
+      "dataset": "road",
+      "condition": "road_pilot_v1",
+      "historical_checkpoint": "E:\\CodeX\\new project\\Other\\_model\\runs\\road_pilot_v1\\results.json",
+      "historical_records": 3,
+      "logical_model_conditions": 3,
+      "recorded_uncached_fit_count": 3,
+      "historical_elapsed_sum_s": 292.47742009999956,
+      "runner": "E:\\CodeX\\new project\\Other\\_model\\scripts\\run_road_knobs.py",
+      "command_template": "Original isolated python scripts/run_road_knobs.py prepare/train --config NEW_ABSOLUTE_CONFIG",
+      "role": "HISTORICAL_DIAGNOSTIC",
+      "notes": "Duplicate provenance of current 33-condition shared baseline; no extra paper batch"
+    },
+    {
+      "campaign": "R7_supervised_knobs",
+      "dataset": "road",
+      "condition": "baseline",
+      "historical_checkpoint": "E:\\CodeX\\new project\\Other\\_model\\runs\\road_knobs_2026-09-07\\baseline\\results.json",
+      "historical_records": 3,
+      "logical_model_conditions": 3,
+      "recorded_uncached_fit_count": 3,
+      "historical_elapsed_sum_s": 1201.990014399984,
+      "runner": "E:\\CodeX\\new project\\Other\\_model\\scripts\\run_road_knobs.py",
+      "command_template": "Original isolated python scripts/run_road_knobs.py prepare/train --config NEW_ABSOLUTE_CONFIG",
+      "role": "published",
+      "notes": "Current tab:external-all / external_seeds.csv independent supervised knob campaign"
+    },
+    {
+      "campaign": "R7_supervised_knobs",
+      "dataset": "road",
+      "condition": "K1_L0.5",
+      "historical_checkpoint": "E:\\CodeX\\new project\\Other\\_model\\runs\\road_knobs_2026-09-07\\K1_L0.5\\results.json",
+      "historical_records": 3,
+      "logical_model_conditions": 3,
+      "recorded_uncached_fit_count": 3,
+      "historical_elapsed_sum_s": 1241.0130243999592,
+      "runner": "E:\\CodeX\\new project\\Other\\_model\\scripts\\run_road_knobs.py",
+      "command_template": "Original isolated python scripts/run_road_knobs.py prepare/train --config NEW_ABSOLUTE_CONFIG",
+      "role": "published",
+      "notes": "Current tab:external-all / external_seeds.csv independent supervised knob campaign"
+    },
+    {
+      "campaign": "R7_supervised_knobs",
+      "dataset": "road",
+      "condition": "K1_L1",
+      "historical_checkpoint": "E:\\CodeX\\new project\\Other\\_model\\runs\\road_knobs_2026-09-07\\K1_L1\\results.json",
+      "historical_records": 3,
+      "logical_model_conditions": 3,
+      "recorded_uncached_fit_count": 3,
+      "historical_elapsed_sum_s": 1162.813459099998,
+      "runner": "E:\\CodeX\\new project\\Other\\_model\\scripts\\run_road_knobs.py",
+      "command_template": "Original isolated python scripts/run_road_knobs.py prepare/train --config NEW_ABSOLUTE_CONFIG",
+      "role": "published",
+      "notes": "Current tab:external-all / external_seeds.csv independent supervised knob campaign"
+    },
+    {
+      "campaign": "R7_supervised_knobs",
+      "dataset": "road",
+      "condition": "K2_L0.5",
+      "historical_checkpoint": "E:\\CodeX\\new project\\Other\\_model\\runs\\road_knobs_2026-09-07\\K2_L0.5\\results.json",
+      "historical_records": 3,
+      "logical_model_conditions": 3,
+      "recorded_uncached_fit_count": 3,
+      "historical_elapsed_sum_s": 1168.5301337000274,
+      "runner": "E:\\CodeX\\new project\\Other\\_model\\scripts\\run_road_knobs.py",
+      "command_template": "Original isolated python scripts/run_road_knobs.py prepare/train --config NEW_ABSOLUTE_CONFIG",
+      "role": "published",
+      "notes": "Current tab:external-all / external_seeds.csv independent supervised knob campaign"
+    },
+    {
+      "campaign": "R7_supervised_knobs",
+      "dataset": "road",
+      "condition": "K2_L1",
+      "historical_checkpoint": "E:\\CodeX\\new project\\Other\\_model\\runs\\road_knobs_2026-09-07\\K2_L1\\results.json",
+      "historical_records": 3,
+      "logical_model_conditions": 3,
+      "recorded_uncached_fit_count": 3,
+      "historical_elapsed_sum_s": 1080.9162899000512,
+      "runner": "E:\\CodeX\\new project\\Other\\_model\\scripts\\run_road_knobs.py",
+      "command_template": "Original isolated python scripts/run_road_knobs.py prepare/train --config NEW_ABSOLUTE_CONFIG",
+      "role": "published",
+      "notes": "Current tab:external-all / external_seeds.csv independent supervised knob campaign"
+    },
+    {
+      "campaign": "R7_supervised_knobs",
+      "dataset": "road",
+      "condition": "K3_L0.5",
+      "historical_checkpoint": "E:\\CodeX\\new project\\Other\\_model\\runs\\road_knobs_2026-09-07\\K3_L0.5\\results.json",
+      "historical_records": 3,
+      "logical_model_conditions": 3,
+      "recorded_uncached_fit_count": 3,
+      "historical_elapsed_sum_s": 771.7761408000079,
+      "runner": "E:\\CodeX\\new project\\Other\\_model\\scripts\\run_road_knobs.py",
+      "command_template": "Original isolated python scripts/run_road_knobs.py prepare/train --config NEW_ABSOLUTE_CONFIG",
+      "role": "published",
+      "notes": "Current tab:external-all / external_seeds.csv independent supervised knob campaign"
+    },
+    {
+      "campaign": "R7_supervised_knobs",
+      "dataset": "road",
+      "condition": "K3_L1",
+      "historical_checkpoint": "E:\\CodeX\\new project\\Other\\_model\\runs\\road_knobs_2026-09-07\\K3_L1\\results.json",
+      "historical_records": 3,
+      "logical_model_conditions": 3,
+      "recorded_uncached_fit_count": 3,
+      "historical_elapsed_sum_s": 303.82760349998716,
+      "runner": "E:\\CodeX\\new project\\Other\\_model\\scripts\\run_road_knobs.py",
+      "command_template": "Original isolated python scripts/run_road_knobs.py prepare/train --config NEW_ABSOLUTE_CONFIG",
+      "role": "published",
+      "notes": "Current tab:external-all / external_seeds.csv independent supervised knob campaign"
+    },
+    {
+      "campaign": "R7_supervised_knobs",
+      "dataset": "road",
+      "condition": "K4_L0.5",
+      "historical_checkpoint": "E:\\CodeX\\new project\\Other\\_model\\runs\\road_knobs_2026-09-07\\K4_L0.5\\results.json",
+      "historical_records": 3,
+      "logical_model_conditions": 3,
+      "recorded_uncached_fit_count": 3,
+      "historical_elapsed_sum_s": 300.6117086999584,
+      "runner": "E:\\CodeX\\new project\\Other\\_model\\scripts\\run_road_knobs.py",
+      "command_template": "Original isolated python scripts/run_road_knobs.py prepare/train --config NEW_ABSOLUTE_CONFIG",
+      "role": "published",
+      "notes": "Current tab:external-all / external_seeds.csv independent supervised knob campaign"
+    },
+    {
+      "campaign": "R7_supervised_knobs",
+      "dataset": "road",
+      "condition": "K4_L1",
+      "historical_checkpoint": "E:\\CodeX\\new project\\Other\\_model\\runs\\road_knobs_2026-09-07\\K4_L1\\results.json",
+      "historical_records": 3,
+      "logical_model_conditions": 3,
+      "recorded_uncached_fit_count": 3,
+      "historical_elapsed_sum_s": 301.86377809999976,
+      "runner": "E:\\CodeX\\new project\\Other\\_model\\scripts\\run_road_knobs.py",
+      "command_template": "Original isolated python scripts/run_road_knobs.py prepare/train --config NEW_ABSOLUTE_CONFIG",
+      "role": "published",
+      "notes": "Current tab:external-all / external_seeds.csv independent supervised knob campaign"
+    },
+    {
+      "campaign": "R7_supervised_knobs",
+      "dataset": "road",
+      "condition": "K5_L0.5",
+      "historical_checkpoint": "E:\\CodeX\\new project\\Other\\_model\\runs\\road_knobs_2026-09-07\\K5_L0.5\\results.json",
+      "historical_records": 3,
+      "logical_model_conditions": 3,
+      "recorded_uncached_fit_count": 3,
+      "historical_elapsed_sum_s": 313.8547345000261,
+      "runner": "E:\\CodeX\\new project\\Other\\_model\\scripts\\run_road_knobs.py",
+      "command_template": "Original isolated python scripts/run_road_knobs.py prepare/train --config NEW_ABSOLUTE_CONFIG",
+      "role": "published",
+      "notes": "Current tab:external-all / external_seeds.csv independent supervised knob campaign"
+    },
+    {
+      "campaign": "R7_supervised_knobs",
+      "dataset": "road",
+      "condition": "K5_L1",
+      "historical_checkpoint": "E:\\CodeX\\new project\\Other\\_model\\runs\\road_knobs_2026-09-07\\K5_L1\\results.json",
+      "historical_records": 3,
+      "logical_model_conditions": 3,
+      "recorded_uncached_fit_count": 3,
+      "historical_elapsed_sum_s": 348.9326746999868,
+      "runner": "E:\\CodeX\\new project\\Other\\_model\\scripts\\run_road_knobs.py",
+      "command_template": "Original isolated python scripts/run_road_knobs.py prepare/train --config NEW_ABSOLUTE_CONFIG",
+      "role": "published",
+      "notes": "Current tab:external-all / external_seeds.csv independent supervised knob campaign"
+    },
+    {
+      "campaign": "R8_statgraph",
+      "dataset": "road",
+      "historical_physical_rows": 21,
+      "historical_records": 21,
+      "logical_model_conditions": 21,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "levels": [
+        0.0,
+        0.05,
+        0.1,
+        0.25
+      ],
+      "historical_checkpoint": "outputs/runs/statgraph_2026-10-02/results.json",
+      "runner": "src/step3/statgraph/run.py",
+      "command_template": "Set PYTHONPATH=PROJECT/src; python -m step3.statgraph.run --data ROAD_NPZ --output PROJECT/outputs/runs/NEW",
+      "role": "published",
+      "notes": "3 seeds; baseline and random/contiguous .05/.10/.25; independent adapted GCN protocol. Production output must remain under outputs/runs; module invocation preserves relative imports.",
+      "historical_elapsed_sum_s": 238.08694840001408,
+      "historical_elapsed_n": 21
+    },
+    {
+      "campaign": "R9_scalability",
+      "dataset": "car_hacking",
+      "historical_physical_rows": 27,
+      "historical_records": 27,
+      "logical_model_conditions": 27,
+      "recorded_uncached_fit_count": null,
+      "seeds": [
+        42
+      ],
+      "levels": [
+        0
+      ],
+      "historical_checkpoint": "outputs/runs/scalability_2026-10-03/results.json",
+      "runner": "outputs/runs/scalability_2026-10-03/benchmark.py",
+      "command_template": "Copy exact benchmark.py to outputs/runs/NEW/benchmark.py, then Data_eva/python.exe outputs/runs/NEW/benchmark.py",
+      "role": "published",
+      "notes": "27 fixed-seed cost conditions; scoring same benign prefix as fitting, computational cost only. Fresh child per probe/size/repeat; 50k/200k/791096; all threads1. Separate from historical 33-entry runtime records.",
+      "historical_elapsed_sum_s": 14.852963999728672,
+      "historical_elapsed_n": 27
+    }
+  ]
+}

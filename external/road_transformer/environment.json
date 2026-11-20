@@ -1,0 +1,18 @@
+{
+  "role": "Recorded R7 external supervised ROAD environment; separate from main/deep/R8",
+  "python": "3.11.16",
+  "torch": "2.7.1+cu128",
+  "numpy": "1.26.4",
+  "scipy": "1.15.3",
+  "scikit-learn": "1.6.1",
+  "tfrecord": "1.14.5",
+  "protobuf": "3.20.3",
+  "pytest": "8.3.5",
+  "cuda_runtime": "12.8",
+  "upstream_commit": "e1177e7656da14aa00ba58ff8848ec48a97bb5a8",
+  "main_deep_R8_environment": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cu128"
+  },
+  "original_environment_receipt_identity": "Recorded version fields retained; original machine paths not copied as defaults. No new training performed during release preparation."
+}

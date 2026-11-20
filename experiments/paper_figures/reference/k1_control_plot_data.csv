@@ -1,0 +1,43 @@
+dataset,probe,level,condition,source_contrast,mean_delta,ci95_lo,ci95_hi,test_status,n_seeds,source
+car_hacking,timing_gmm,0.25,K1,operator-original,0.04167755955840907,0.041566866294207534,0.04178825282261061,tested,10,evidence\car_hacking\duration\results.json
+car_hacking,timing_gmm,1.0,K1,operator-original,-0.4636715758022868,-0.4665904988708294,-0.4607526527337442,tested,10,evidence\car_hacking\duration\results.json
+car_hacking,hybrid_timing,0.25,K1,operator-original,-0.1610724080888443,-0.17105355873740882,-0.15109125744027976,tested,10,evidence\car_hacking\duration\results.json
+car_hacking,hybrid_timing,1.0,K1,operator-original,-0.3307868567982196,-0.33694889394919564,-0.3246248196472436,tested,10,evidence\car_hacking\duration\results.json
+car_hacking,hybrid,0.25,K1,operator-original,0.0009858006491798355,0.0003245598361743151,0.001647041462185356,tested,10,evidence\car_hacking\duration\results.json
+car_hacking,hybrid,1.0,K1,operator-original,0.0011938208818655927,0.00037578282107091684,0.0020118589426602685,tested,10,evidence\car_hacking\duration\results.json
+car_hacking,timing_gmm,0.25,Duration only,duration_only-original,-0.44704630465442524,-0.4475363598154292,-0.44655624949342126,tested,10,evidence\car_hacking\duration\results.json
+car_hacking,timing_gmm,1.0,Duration only,duration_only-original,-0.766814535442073,-0.7669698194860955,-0.7666592513980505,tested,10,evidence\car_hacking\duration\results.json
+car_hacking,hybrid_timing,0.25,Duration only,duration_only-original,-0.2681865387352048,-0.2928229495002453,-0.24355012797016432,tested,10,evidence\car_hacking\duration\results.json
+car_hacking,hybrid_timing,1.0,Duration only,duration_only-original,-0.31367416223914457,-0.3189072802317374,-0.3084410442465517,tested,10,evidence\car_hacking\duration\results.json
+car_hacking,hybrid,0.25,Duration only,duration_only-original,0.0006331570020720933,0.00016464536312288576,0.0011016686410213008,tested,10,evidence\car_hacking\duration\results.json
+car_hacking,hybrid,1.0,Duration only,duration_only-original,0.0012831430879425287,0.0006776258600891569,0.0018886603157959006,tested,10,evidence\car_hacking\duration\results.json
+car_hacking,timing_gmm,0.25,Restored,relative-original,0.016864729602906726,0.016688458704077234,0.01704100050173622,tested,10,evidence\car_hacking\relative\results.json
+car_hacking,timing_gmm,1.0,Restored,relative-original,0.02465217106624107,0.024588567860560805,0.024715774271921332,tested,10,evidence\car_hacking\relative\results.json
+car_hacking,hybrid_timing,0.25,Restored,relative-original,-0.02982086105845062,-0.03966957809703489,-0.01997214401986635,tested,10,evidence\car_hacking\relative\results.json
+car_hacking,hybrid_timing,1.0,Restored,relative-original,0.021325381045045878,0.016027022183186045,0.02662373990690571,tested,10,evidence\car_hacking\relative\results.json
+car_hacking,hybrid,0.25,Restored,relative-original,0.0002871410720705736,-0.0002890653910028514,0.0008633475351439985,tested,10,evidence\car_hacking\relative\results.json
+car_hacking,hybrid,1.0,Restored,relative-original,3.320990938486812e-05,-0.0005360675911658938,0.0006024874099356301,tested,10,evidence\car_hacking\relative\results.json
+mirgu,timing_ks,0.25,K1,operator-original,-0.09195764516935978,-0.09361213880401426,-0.0903031515347053,tested,10,evidence\mirgu\duration\results.json
+mirgu,timing_ks,1.0,K1,operator-original,-0.09985383372343819,-0.10320984688854717,-0.0964978205583292,tested,10,evidence\mirgu\duration\results.json
+mirgu,hybrid_timing,0.25,K1,operator-original,-0.01827128113103632,-0.022961956920304838,-0.013580605341767804,tested,10,evidence\mirgu\duration\results.json
+mirgu,hybrid_timing,1.0,K1,operator-original,-0.17363780990785319,-0.17861619568185852,-0.16865942413384785,tested,10,evidence\mirgu\duration\results.json
+mirgu,hybrid,0.25,K1,operator-original,-0.006908448208876072,-0.025276652874371447,0.011459756456619301,tested,10,evidence\mirgu\duration\results.json
+mirgu,hybrid,1.0,K1,operator-original,-0.016325886478318775,-0.03611083209607373,0.003459059139436175,tested,10,evidence\mirgu\duration\results.json
+mirgu,timing_ks,0.25,Duration only,duration_only-original,-0.10063214733228154,-0.10082545556052618,-0.1004388391040369,tested,10,evidence\mirgu\duration\results.json
+mirgu,timing_ks,1.0,Duration only,duration_only-original,-0.09854737538461951,-0.09854775960639929,-0.09854699116283973,tested,10,evidence\mirgu\duration\results.json
+mirgu,hybrid_timing,0.25,Duration only,duration_only-original,-0.1270344416983087,-0.1493333704235883,-0.10473551297302908,tested,10,evidence\mirgu\duration\results.json
+mirgu,hybrid_timing,1.0,Duration only,duration_only-original,-0.19714620314172923,-0.2231768284003671,-0.17111557788309137,tested,10,evidence\mirgu\duration\results.json
+mirgu,hybrid,0.25,Duration only,duration_only-original,-0.01953316206950543,-0.026735212661907624,-0.012331111477103234,tested,10,evidence\mirgu\duration\results.json
+mirgu,hybrid,1.0,Duration only,duration_only-original,-0.029344484138263894,-0.038917757083081206,-0.01977121119344658,tested,10,evidence\mirgu\duration\results.json
+mirgu,timing_ks,0.25,Restored,relative-original,-0.13058087281745814,-0.13350715570137078,-0.1276545899335455,tested,10,evidence\mirgu\relative\results.json
+mirgu,timing_ks,1.0,Restored,relative-original,-0.13623908649298622,-0.13933388726868448,-0.13314428571728795,tested,10,evidence\mirgu\relative\results.json
+mirgu,hybrid_timing,0.25,Restored,relative-original,-0.1973707648452022,-0.2071954104477814,-0.187546119242623,tested,10,evidence\mirgu\relative\results.json
+mirgu,hybrid_timing,1.0,Restored,relative-original,-0.32330338485899873,-0.34512817039839655,-0.3014785993196009,tested,10,evidence\mirgu\relative\results.json
+mirgu,hybrid,0.25,Restored,relative-original,-0.01773615665940813,-0.03712949503891804,0.0016571817201017774,tested,10,evidence\mirgu\relative\results.json
+mirgu,hybrid,1.0,Restored,relative-original,-0.022549347607890922,-0.04328298082810073,-0.0018157143876811124,tested,10,evidence\mirgu\relative\results.json
+road,hybrid,0.25,K1,operator-original,0.0467769823353444,0.007953875262915112,0.0856000894077737,tested,5,evidence\road\duration\results.json
+road,hybrid,1.0,K1,operator-original,0.02837606790736502,0.011146098010638539,0.045606037804091504,tested,5,evidence\road\duration\results.json
+road,hybrid,0.25,Duration only,duration_only-original,0.034564976156308116,0.01921523213158234,0.04991472018103389,tested,5,evidence\road\duration\results.json
+road,hybrid,1.0,Duration only,duration_only-original,0.037011897949706676,0.016285953545283144,0.05773784235413021,tested,5,evidence\road\duration\results.json
+road,hybrid,0.25,Restored,relative-original,0.037716791430546535,0.0005452191499868628,0.07488836371110622,tested,5,evidence\road\relative\results.json
+road,hybrid,1.0,Restored,relative-original,0.021048888300260173,-0.0019858270264251875,0.044083603626945536,tested,5,evidence\road\relative\results.json

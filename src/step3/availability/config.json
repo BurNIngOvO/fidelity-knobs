@@ -1,0 +1,13 @@
+{
+  "experiment": "message_availability_v1",
+  "max_frames": 1000000,
+  "levels": [0.05, 0.10, 0.25],
+  "seeds": [42, 123, 456, 789, 1024, 2048, 3333, 4096, 5555, 7777],
+  "datasets": ["car_hacking", "mirgu", "road"],
+  "probes": ["timing", "sequence", "payload", "hybrid", "hybrid_timing", "hybrid_frequency", "hybrid_payload", "payload_pct", "timing_ks", "timing_gmm"],
+  "expected_attacks": {
+    "car_hacking": ["DoS", "Fuzzy", "gear", "RPM"],
+    "mirgu": ["DoS_attack", "Gear_shifter_attack_1", "EMS_replay_attack", "ID_160_suspension_attack", "Break_and_fog_light_attack"],
+    "road": ["fuzzing_attack_1", "reverse_light_off_attack_1", "max_speedometer_attack_1", "correlated_signal_attack_1", "reverse_light_on_attack_1"]
+  }
+}

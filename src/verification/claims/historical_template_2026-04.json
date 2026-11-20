@@ -1,0 +1,20 @@
+{
+ "registry": "historical_template_2026-04",
+ "description": "Claims of the April-2026 manuscript (Junhui_s_New_Paper/template.tex, verifier rewrite of 2026-04-28). Kept for the historical record; NOT the current manuscript. Three of these claims (26,750 evaluations; ROAD permutation 10/13 and 11/11; cross-coupling FDR 40/27/25) are no longer made by the Overleaf snapshot of 2026-09-23 (audit 2026-09-24, B-11 / MG-19). Not run by default.",
+ "manuscript": {
+  "path": "Junhui_s_New_Paper/template.tex",
+  "sha256": null,
+  "note": "template.tex is not part of this repository; no hash gate. The claim literals live in MANUSCRIPT_CLAIMS inside verify_manuscript_numbers.py."
+ },
+ "claims": [
+  {"id": "legacy_total_evaluations", "check": "legacy", "args": {"function": "verify_total_evaluations"}, "tex": "template.tex:239", "status": "checked", "note": "26,750 evaluations -- not in the 2026-09-23 manuscript"},
+  {"id": "legacy_mean_auc0_per_dataset", "check": "legacy", "args": {"function": "verify_mean_auc0_per_dataset"}, "tex": "template.tex:449", "status": "checked", "note": "Step-2 scope (auc0_baseline_table.json); the current manuscript's Table baseline-auc0 uses the Step-3 scope"},
+  {"id": "legacy_dr_anchors", "check": "legacy", "args": {"function": "verify_dr_anchors"}, "tex": "template.tex:223,303,331,377", "status": "checked"},
+  {"id": "legacy_fdr_counts", "check": "legacy", "args": {"function": "verify_fdr_counts"}, "tex": "template.tex:387", "status": "checked", "note": "40/27/25 -- not in the 2026-09-23 manuscript"},
+  {"id": "legacy_road_paradox", "check": "legacy", "args": {"function": "verify_road_paradox"}, "tex": "template.tex:352", "status": "checked", "note": "10/13 and 11/11 -- not in the 2026-09-23 manuscript"},
+  {"id": "legacy_lstm_mean_auc0", "check": "legacy", "args": {"function": "verify_lstm_mean_auc0"}, "tex": "template.tex:461", "status": "checked", "note": "0.692 -- not in the 2026-09-23 manuscript"},
+  {"id": "legacy_predictive_validation", "check": "legacy", "args": {"function": "verify_predictive_validation"}, "tex": "template.tex:470,480-486", "status": "checked", "note": "per-knob MAE table -- the 2026-09-23 manuscript keeps only the overall held-out MAE"},
+  {"id": "legacy_envelope_anchors", "check": "legacy", "args": {"function": "verify_envelope_anchors"}, "tex": "template.tex:504,510,377", "status": "checked"},
+  {"id": "legacy_knob_validation_baselines_at_l0", "check": "legacy", "args": {"function": "verify_knob_validation_baselines_at_l0"}, "tex": "template.tex (Block C)", "status": "checked"}
+ ]
+}

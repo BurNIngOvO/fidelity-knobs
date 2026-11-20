@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/d41sys/CAN-AE-Transformer-IDS",
+  "commit": "e1177e7656da14aa00ba58ff8848ec48a97bb5a8",
+  "files": {
+    "new_trainer.py": "a7ca4707c7c69395e63e1eb58b4d3a65bbad1b25f119c9a879db24a5658f76ad",
+    "dataPreprocess.py": "b9531e85558b052887a2b6af7b73ca61ede0041ecf76c8bbc17c3472ca8a77d2",
+    "helper_functions.py": "d97e8f482fe0a9ced121ba77a64ca4a377b245efe9d95d0688de3288a2d6be7d",
+    "splitDataIntoSession.py": "cc8ecb77e107cc610d06d68e4a02b0a9d3bda2c18af66b3e6258eafd58daa74d",
+    "trainTestSplit.py": "415ad0614e6c0065080126b40e7f0fa58cd279bba91e3bb71af55e649de2040c",
+    "README.md": "32ca115429cdcee83600bf9427e147ac2509d2456bca20b6de60812a14500643"
+  },
+  "license_status": "No upstream LICENSE supplied; fetch by the user; no third-party source redistributed here."
+}

@@ -1,0 +1,184 @@
+{
+  "per_dataset": {
+    "car_hacking": {
+      "n_training_frames": 791096,
+      "n_unique_training_ids": 27,
+      "attacks": {
+        "DoS": {
+          "total_frames": 500000,
+          "attack_frames": 104728,
+          "benign_frames": 395272,
+          "unknown_id_frames_total": 104728,
+          "unknown_id_frames_attack": 104728,
+          "pct_unknown_total": 20.95,
+          "pct_unknown_attack": 100.0,
+          "n_unique_unknown_ids": 1
+        },
+        "Fuzzy": {
+          "total_frames": 500000,
+          "attack_frames": 83148,
+          "benign_frames": 416852,
+          "unknown_id_frames_total": 82077,
+          "unknown_id_frames_attack": 81998,
+          "pct_unknown_total": 16.42,
+          "pct_unknown_attack": 98.62,
+          "n_unique_unknown_ids": 2021
+        },
+        "gear": {
+          "total_frames": 500000,
+          "attack_frames": 87899,
+          "benign_frames": 412101,
+          "unknown_id_frames_total": 0,
+          "unknown_id_frames_attack": 0,
+          "pct_unknown_total": 0.0,
+          "pct_unknown_attack": 0.0,
+          "n_unique_unknown_ids": 0
+        },
+        "RPM": {
+          "total_frames": 500000,
+          "attack_frames": 89910,
+          "benign_frames": 410090,
+          "unknown_id_frames_total": 0,
+          "unknown_id_frames_attack": 0,
+          "pct_unknown_total": 0.0,
+          "pct_unknown_attack": 0.0,
+          "n_unique_unknown_ids": 0
+        }
+      }
+    },
+    "mirgu": {
+      "n_training_frames": 1600000,
+      "n_unique_training_ids": 56,
+      "attacks": {
+        "Break_and_fog_light_attack": {
+          "total_frames": 500000,
+          "attack_frames": 290376,
+          "benign_frames": 209624,
+          "unknown_id_frames_total": 0,
+          "unknown_id_frames_attack": 0,
+          "pct_unknown_total": 0.0,
+          "pct_unknown_attack": 0.0,
+          "n_unique_unknown_ids": 0
+        },
+        "DoS_attack": {
+          "total_frames": 341787,
+          "attack_frames": 183911,
+          "benign_frames": 157876,
+          "unknown_id_frames_total": 11533,
+          "unknown_id_frames_attack": 11533,
+          "pct_unknown_total": 3.37,
+          "pct_unknown_attack": 6.27,
+          "n_unique_unknown_ids": 1
+        },
+        "EMS_replay_attack": {
+          "total_frames": 324147,
+          "attack_frames": 128758,
+          "benign_frames": 195389,
+          "unknown_id_frames_total": 0,
+          "unknown_id_frames_attack": 0,
+          "pct_unknown_total": 0.0,
+          "pct_unknown_attack": 0.0,
+          "n_unique_unknown_ids": 0
+        },
+        "Gear_shifter_attack_1": {
+          "total_frames": 438213,
+          "attack_frames": 275012,
+          "benign_frames": 163201,
+          "unknown_id_frames_total": 0,
+          "unknown_id_frames_attack": 0,
+          "pct_unknown_total": 0.0,
+          "pct_unknown_attack": 0.0,
+          "n_unique_unknown_ids": 0
+        },
+        "ID_160_suspension_attack": {
+          "total_frames": 500000,
+          "attack_frames": 162535,
+          "benign_frames": 337465,
+          "unknown_id_frames_total": 0,
+          "unknown_id_frames_attack": 0,
+          "pct_unknown_total": 0.0,
+          "pct_unknown_attack": 0.0,
+          "n_unique_unknown_ids": 0
+        }
+      }
+    },
+    "road": {
+      "n_training_frames": 1600000,
+      "n_unique_training_ids": 106,
+      "attacks": {
+        "correlated_signal_attack_1": {
+          "total_frames": 81262,
+          "attack_frames": 51974,
+          "benign_frames": 29288,
+          "unknown_id_frames_total": 0,
+          "unknown_id_frames_attack": 0,
+          "pct_unknown_total": 0.0,
+          "pct_unknown_attack": 0.0,
+          "n_unique_unknown_ids": 0
+        },
+        "fuzzing_attack_1": {
+          "total_frames": 49342,
+          "attack_frames": 8570,
+          "benign_frames": 40772,
+          "unknown_id_frames_total": 556,
+          "unknown_id_frames_attack": 556,
+          "pct_unknown_total": 1.13,
+          "pct_unknown_attack": 6.49,
+          "n_unique_unknown_ids": 556
+        },
+        "max_speedometer_attack_1": {
+          "total_frames": 213397,
+          "attack_frames": 61372,
+          "benign_frames": 152025,
+          "unknown_id_frames_total": 0,
+          "unknown_id_frames_attack": 0,
+          "pct_unknown_total": 0.0,
+          "pct_unknown_attack": 0.0,
+          "n_unique_unknown_ids": 0
+        },
+        "reverse_light_off_attack_1": {
+          "total_frames": 67902,
+          "attack_frames": 16749,
+          "benign_frames": 51153,
+          "unknown_id_frames_total": 0,
+          "unknown_id_frames_attack": 0,
+          "pct_unknown_total": 0.0,
+          "pct_unknown_attack": 0.0,
+          "n_unique_unknown_ids": 0
+        },
+        "reverse_light_on_attack_1": {
+          "total_frames": 133237,
+          "attack_frames": 49650,
+          "benign_frames": 83587,
+          "unknown_id_frames_total": 0,
+          "unknown_id_frames_attack": 0,
+          "pct_unknown_total": 0.0,
+          "pct_unknown_attack": 0.0,
+          "n_unique_unknown_ids": 0
+        }
+      }
+    }
+  },
+  "mechanisms": {
+    "TimingIDS": {
+      "score": "0.0 (benign-like)",
+      "logic": "Initializes all scores to 0.0; only updates scores for IDs in self.id_stats (learned during fit). Unknown IDs remain at 0.0.",
+      "effect": "Unknown IDs are invisible \u2014 scored as maximally benign."
+    },
+    "SequenceIDS": {
+      "score": "floor_score (~1.5\u00d7 max observed log-score)",
+      "logic": "ID transitions involving unknown IDs are out of the transition matrix range and assigned self.floor_score (max log-score \u00d7 1.5).",
+      "effect": "Unknown IDs scored as anomalous via novel-transition penalty."
+    },
+    "PayloadIDS": {
+      "score": "2040.0 (255 \u00d7 8, max possible violation)",
+      "logic": "Initializes all scores to 255\u00d78=2040; only overwrites for IDs in self.id_byte_ranges. Unknown IDs keep the maximum violation score.",
+      "effect": "Unknown IDs strongly inflate AUC \u2014 scored as maximally anomalous."
+    },
+    "HybridIDS": {
+      "score": "No explicit handling",
+      "logic": "22-dim feature vector from sliding windows. Unknown IDs affect id_counts and frequency features within the window. Isolation Forest scores the feature vector directly.",
+      "effect": "Unknown IDs influence window features; effect depends on IF model."
+    }
+  }
+}

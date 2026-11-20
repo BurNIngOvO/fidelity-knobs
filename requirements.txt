@@ -1,0 +1,26 @@
+# Fidelity Knobs for CAN Bus IDS Evaluation
+# Python >=3.11 (NumPy 2.3.1); main research environment: Python 3.13.5.
+# Numerical/test pins retained from the audited environment, not an unpinned latest set.
+# Install: python -m pip install -r requirements.txt
+# Normal-only deep probes and R8: also requirements-deep.txt.
+# R7 uses separate Python 3.11.16 / torch 2.7.1 pins; see external/road_transformer/.
+
+numpy==2.3.1
+scipy==1.15.3
+scikit-learn==1.6.1
+matplotlib==3.10.0
+pandas==2.2.3
+PyYAML==6.0.2
+joblib==1.4.2
+seaborn==0.13.2
+
+# Testing
+pytest==9.0.2
+
+# Paper-asset checks (PDF text / font-size extraction; tests skip without it)
+PyMuPDF==1.27.2.3
+
+# Optional: runtime measurement (src/step3/measure_runtime.py)
+psutil==7.0.0
+
+# Deep probes (LSTM-AE / Transformer supplement, GPU): see requirements-deep.txt

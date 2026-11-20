@@ -1,0 +1,68 @@
+{
+  "date": "2026-10-12",
+  "relative_files": [
+    {
+      "file": "endpoint_auc_inputs.csv",
+      "bytes": 226594,
+      "sha256": "158f917d2115c8b946e40aab16234b2143dde0523b4f157913c8b1fa1c20bb55"
+    },
+    {
+      "file": "endpoint_group_comparison.csv",
+      "bytes": 2650,
+      "sha256": "971cbe46e9c8039b20596cddd2d00d392fea304c65980443e089d4ecd05d2341"
+    },
+    {
+      "file": "endpoint_group_comparison.json",
+      "bytes": 102034,
+      "sha256": "2355a316c398ef82ecab8fd24ebf2b9e5ea2b3966528fc474d5fba0223033428"
+    },
+    {
+      "file": "endpoint_group_per_seed.csv",
+      "bytes": 9092,
+      "sha256": "d81e7e92c5c3487e8e824774b4af1562eef320c95956e366737eec924ed20ca7"
+    },
+    {
+      "file": "endpoint_probe_seed_inputs.csv",
+      "bytes": 65647,
+      "sha256": "776b82833157acabbdc02602d440a2094493d2271ff3ceca1000d4629e18bc1b"
+    },
+    {
+      "file": "reproduce_endpoint_groups.py",
+      "bytes": 4965,
+      "sha256": "d5e6b9081968b5de0443a3d0488dd65aa02f1ad226704fbf863501ab64ed334b"
+    },
+    {
+      "file": "compute_endpoint_group_comparison.py",
+      "bytes": 15752,
+      "sha256": "0c5e0b411ca9ff70c46c0d5932fb87f3cc1339f40c9a49bdd1910ade313b3b49"
+    },
+    {
+      "file": "endpoint_group_table_proposed.tex",
+      "bytes": 1092,
+      "sha256": "1b334c22cf75565e05da140a6ccbca2116f5f75cd273cb306457d1cceb85fe88"
+    },
+    {
+      "file": "ENDPOINT_COMPARISON_README.txt",
+      "bytes": 3952,
+      "sha256": "c1f08898d58fa592a54b263bbe44ce40d9e19e213fe03f001e268a4fce085a21"
+    }
+  ],
+  "original_archived_source_sha256": {
+    "E:\\Code\\dataset\\Car-Hacking Dataset\\outputs\\car_hacking\\step3_v4\\step3_results.json": "da1a8e303f38f6d1f256f41c36bab7c86623a67aef0bdaba488cc8495ea82dbd",
+    "E:\\Code\\dataset\\Car-Hacking Dataset\\outputs\\mirgu\\step3_v4\\step3_results.json": "39cb5dc1d7505de2e3819089d8bbf66e675c6fe2789dd0ba208b9ab91e73f55a",
+    "E:\\Code\\dataset\\Car-Hacking Dataset\\outputs\\road\\step3_v4\\step3_results.json": "b13cbd2a6c0b2ba96a43e724b96d4b083f07545a86a5bfe8d804c3b5ff85f059",
+    "E:\\Code\\dataset\\Car-Hacking Dataset\\outputs\\reviewer\\13_followup_2026-09-07\\01_reanalysis\\dr_comparison.json": "a27d3bec23d0b5ed1bec95a613f271eb0e5e77776c2f78dba6cd45eae4f08c02"
+  },
+  "portable_minimum": [
+    "endpoint_auc_inputs.csv",
+    "reproduce_endpoint_groups.py"
+  ],
+  "optional_expected_summary": "endpoint_group_comparison.csv",
+  "verification": {
+    "portable_standard_library_reproduction": true,
+    "portable_input_rows": 1150,
+    "six_group_mean_and_CI_results_match_tolerance": 1e-12,
+    "no_models_trained_or_rescored": true,
+    "no_formal_manuscript_edits": true
+  }
+}

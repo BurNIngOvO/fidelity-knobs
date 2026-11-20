@@ -1,0 +1,23 @@
+{
+  "protocol_id": "road_statgraph_adapted_omission_v1",
+  "seeds": [1, 2, 3],
+  "levels": [0.05, 0.10, 0.25],
+  "epochs": 30,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0005,
+  "hidden_dim": 32,
+  "dropout": 0.5,
+  "window_size": 15,
+  "classes": 6,
+  "selection": "Minimum validation node cross-entropy; earliest epoch wins ties. Test once per condition/seed after selection; no test-based tuning.",
+  "training": "Node cross-entropy on all retained nodes. Only records in originally benign training windows may be omitted. Original attack windows are unchanged.",
+  "graph": "One original selected W15 window per graph. Recompute node attributes and edges from surviving frames; compact then pad. No cross-window edges, timestamp features or ECU identities.",
+  "omission": "Reuse availability.omission_masks separately on selected benign records of each training capture. Contiguous means consecutive per-ID occurrences in this selected subset. Preserve each per-capture ID endpoint. Original window memberships remain fixed; fully empty graphs contribute no node loss.",
+  "scores": "Window anomaly score is max over nodes of 1-P(normal). Report pooled window AUC and equal-weight mean of the five within-capture AUCs; also frame scores under metadata-derived labels.",
+  "inference": "Exploratory three-seed pilot: retain every seed and descriptive paired differences; no confirmatory significance claims.",
+  "source_paper": "https://arxiv.org/abs/2311.07056",
+  "source_repository": "https://github.com/wangkai-tech23/StatGraph",
+  "implementation": "Independent concise PyTorch implementation of the published graph approach; no upstream source files copied. Adaptations include W15/fabrication/capture split, fixed feature scaling, six supported classes, node-to-window score and controlled training loop. Not an exact paper-result reproduction.",
+  "failure_policy": "Stop on source/input mismatch, nonfinite loss or unavailable CUDA. Preserve outputs. Do not adjust parameters from test results."
+}

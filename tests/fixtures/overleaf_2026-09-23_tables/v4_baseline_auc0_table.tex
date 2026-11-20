@@ -1,0 +1,31 @@
+% Generated from the canonical table; words changed since the submitted version are wrapped in \CumAdded{...}.
+\begin{table}[t]
+  \centering
+  \caption{Undegraded baseline ROC-AUC (AUC$_0$) for all 10 IDS probes across three datasets. Rank indicates per-dataset ordering (1 = highest). H- abbreviates Hybrid (e.g., H-TimingIDS = HybridTimingIDS); PayPctIDS = PayloadPctIDS.}
+  \label{tab:baseline-auc0}
+  \small
+  \begin{tabular}{l rr rr rr}
+    \toprule
+    & \multicolumn{2}{c}{Car-Hacking}
+    & \multicolumn{2}{c}{MIRGU}
+    & \multicolumn{2}{c}{ROAD} \\
+    \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+    Baseline & AUC$_0$ & Rk & AUC$_0$ & Rk & AUC$_0$ & Rk \\
+    \midrule
+    TimingIDS & \textcolor{gray}{0.465}$^\dagger$ & \textcolor{gray}{10} & \textcolor{gray}{0.541}$^\dagger$ & \textcolor{gray}{9} & \textcolor{gray}{0.520}$^\dagger$ & \textcolor{gray}{6} \\
+    SequenceIDS & 0.883 & 3 & \textcolor{gray}{0.540}$^\dagger$ & \textcolor{gray}{10} & \textcolor{gray}{0.516}$^\dagger$ & \textcolor{gray}{7} \\
+    PayloadIDS & 0.891 & 2 & 0.564 & 7 & \textcolor{gray}{0.530}$^\dagger$ & \textcolor{gray}{4} \\
+    HybridIDS & 0.875 & 6 & 0.796 & 1 & 0.652 & 2 \\
+    H-TimingIDS & 0.814 & 8 & 0.674 & 3 & \textcolor{gray}{0.393}$^\dagger$ & \textcolor{gray}{10} \\
+    H-FreqIDS & 0.839 & 7 & 0.700 & 2 & 0.615 & 3 \\
+    H-PayloadIDS & 0.877 & 4 & 0.646 & 4 & 0.660 & 1 \\
+    PayPctIDS & 0.876 & 5 & 0.572 & 6 & \textcolor{gray}{0.509}$^\dagger$ & \textcolor{gray}{8} \\
+    TimingKSIDS & \textcolor{gray}{0.498}$^\dagger$ & \textcolor{gray}{9} & 0.592 & 5 & \textcolor{gray}{0.494}$^\dagger$ & \textcolor{gray}{9} \\
+    TimingGMMIDS & 0.896 & 1 & \textcolor{gray}{0.547}$^\dagger$ & \textcolor{gray}{8} & \textcolor{gray}{0.521}$^\dagger$ & \textcolor{gray}{5} \\
+    \midrule
+    \textit{Mean} & \textit{0.791} &  & \textit{0.617} &  & \textit{0.541} &  \\
+    \bottomrule
+  \end{tabular}
+  \\[0.3em]
+  \footnotesize $\dagger$ Near-random (AUC$_0$ $<$ 0.55); delta values for these baselines are uninformative.
+\end{table}

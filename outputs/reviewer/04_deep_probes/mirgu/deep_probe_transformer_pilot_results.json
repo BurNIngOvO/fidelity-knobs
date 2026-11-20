@@ -1,0 +1,475 @@
+{
+  "metadata": {
+    "model": "transformer",
+    "dataset": "mirgu",
+    "knobs": [
+      1,
+      4
+    ],
+    "levels": [
+      0.0
+    ],
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "sampling": "windows",
+    "model_config": {
+      "window_size": 32,
+      "n_epochs": 30,
+      "lr": 0.001,
+      "batch_size": 256,
+      "max_train_frames": 200000,
+      "max_train_windows": 12500,
+      "d_model": 64,
+      "n_heads": 4,
+      "n_layers": 2,
+      "dim_ff": 128,
+      "dropout": 0.1,
+      "sampling": "windows"
+    },
+    "n_experiments": 6,
+    "n_trainings": 3,
+    "elapsed_s_this_run": 52.7,
+    "fit_s_mean": 15.196249966684263,
+    "score_s_mean_per_attack": 0.32302986665939293,
+    "n_params": 143755,
+    "device": "NVIDIA GeForce RTX 5090",
+    "mode": "pilot"
+  },
+  "auc0_mean": 0.5082133333333333,
+  "floor_effect": true,
+  "per_level": {
+    "K1": {
+      "0.0": {
+        "per_attack": {
+          "Break_and_fog_light_attack": {
+            "mean_auc": 0.5019666666666667,
+            "std": 0.0010077477638553755,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          },
+          "DoS_attack": {
+            "mean_auc": 0.5307000000000001,
+            "std": 0.00029439202887761274,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          },
+          "EMS_replay_attack": {
+            "mean_auc": 0.5047666666666667,
+            "std": 0.000634209919681329,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          },
+          "Gear_shifter_attack_1": {
+            "mean_auc": 0.5016333333333333,
+            "std": 0.002229100466306739,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          },
+          "ID_160_suspension_attack": {
+            "mean_auc": 0.502,
+            "std": 8.164965809276361e-05,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          }
+        },
+        "mean_auc": 0.5082133333333333,
+        "std_auc": 0.0007361763073853309,
+        "n_seeds": 3,
+        "mean_delta": 0.0
+      }
+    },
+    "K4": {
+      "0.0": {
+        "per_attack": {
+          "Break_and_fog_light_attack": {
+            "mean_auc": 0.5019666666666667,
+            "std": 0.0010077477638553755,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          },
+          "DoS_attack": {
+            "mean_auc": 0.5307000000000001,
+            "std": 0.00029439202887761274,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          },
+          "EMS_replay_attack": {
+            "mean_auc": 0.5047666666666667,
+            "std": 0.000634209919681329,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          },
+          "Gear_shifter_attack_1": {
+            "mean_auc": 0.5016333333333333,
+            "std": 0.002229100466306739,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          },
+          "ID_160_suspension_attack": {
+            "mean_auc": 0.502,
+            "std": 8.164965809276361e-05,
+            "n_seeds": 3,
+            "delta_auc": 0.0
+          }
+        },
+        "mean_auc": 0.5082133333333333,
+        "std_auc": 0.0007361763073853309,
+        "n_seeds": 3,
+        "mean_delta": 0.0
+      }
+    }
+  },
+  "records": [
+    {
+      "model": "transformer",
+      "knob": 1,
+      "level": 0.0,
+      "seed": 42,
+      "dataset": "mirgu",
+      "sampling": "windows",
+      "attack_results": {
+        "Break_and_fog_light_attack": {
+          "roc_auc": 0.503,
+          "pr_auc": 0.3947,
+          "n_test_frames": 708148
+        },
+        "DoS_attack": {
+          "roc_auc": 0.5306,
+          "pr_auc": 0.3946,
+          "n_test_frames": 541787
+        },
+        "EMS_replay_attack": {
+          "roc_auc": 0.5054,
+          "pr_auc": 0.2355,
+          "n_test_frames": 524147
+        },
+        "Gear_shifter_attack_1": {
+          "roc_auc": 0.5041,
+          "pr_auc": 0.4104,
+          "n_test_frames": 638213
+        },
+        "ID_160_suspension_attack": {
+          "roc_auc": 0.502,
+          "pr_auc": 0.2057,
+          "n_test_frames": 791000
+        }
+      },
+      "fit_s": 16.670309200009797,
+      "score_s": {
+        "Break_and_fog_light_attack": 0.36258750001434237,
+        "DoS_attack": 0.2697226000018418,
+        "EMS_replay_attack": 0.26020299998344854,
+        "Gear_shifter_attack_1": 0.3084333000006154,
+        "ID_160_suspension_attack": 0.4027792999986559
+      },
+      "n_params": 143755,
+      "model_config": {
+        "window_size": 32,
+        "n_epochs": 30,
+        "lr": 0.001,
+        "batch_size": 256,
+        "max_train_frames": 200000,
+        "max_train_windows": 12500,
+        "d_model": 64,
+        "n_heads": 4,
+        "n_layers": 2,
+        "dim_ff": 128,
+        "dropout": 0.1,
+        "sampling": "windows"
+      }
+    },
+    {
+      "model": "transformer",
+      "knob": 1,
+      "level": 0.0,
+      "seed": 123,
+      "dataset": "mirgu",
+      "sampling": "windows",
+      "attack_results": {
+        "Break_and_fog_light_attack": {
+          "roc_auc": 0.5006,
+          "pr_auc": 0.393,
+          "n_test_frames": 708148
+        },
+        "DoS_attack": {
+          "roc_auc": 0.5311,
+          "pr_auc": 0.3942,
+          "n_test_frames": 541787
+        },
+        "EMS_replay_attack": {
+          "roc_auc": 0.5039,
+          "pr_auc": 0.2348,
+          "n_test_frames": 524147
+        },
+        "Gear_shifter_attack_1": {
+          "roc_auc": 0.4987,
+          "pr_auc": 0.4068,
+          "n_test_frames": 638213
+        },
+        "ID_160_suspension_attack": {
+          "roc_auc": 0.5019,
+          "pr_auc": 0.2055,
+          "n_test_frames": 791000
+        }
+      },
+      "fit_s": 14.29442500002915,
+      "score_s": {
+        "Break_and_fog_light_attack": 0.3577513999771327,
+        "DoS_attack": 0.2741050999611616,
+        "EMS_replay_attack": 0.26172569999471307,
+        "Gear_shifter_attack_1": 0.324052500014659,
+        "ID_160_suspension_attack": 0.4051677000243217
+      },
+      "n_params": 143755,
+      "model_config": {
+        "window_size": 32,
+        "n_epochs": 30,
+        "lr": 0.001,
+        "batch_size": 256,
+        "max_train_frames": 200000,
+        "max_train_windows": 12500,
+        "d_model": 64,
+        "n_heads": 4,
+        "n_layers": 2,
+        "dim_ff": 128,
+        "dropout": 0.1,
+        "sampling": "windows"
+      }
+    },
+    {
+      "model": "transformer",
+      "knob": 1,
+      "level": 0.0,
+      "seed": 456,
+      "dataset": "mirgu",
+      "sampling": "windows",
+      "attack_results": {
+        "Break_and_fog_light_attack": {
+          "roc_auc": 0.5023,
+          "pr_auc": 0.394,
+          "n_test_frames": 708148
+        },
+        "DoS_attack": {
+          "roc_auc": 0.5304,
+          "pr_auc": 0.3953,
+          "n_test_frames": 541787
+        },
+        "EMS_replay_attack": {
+          "roc_auc": 0.505,
+          "pr_auc": 0.2351,
+          "n_test_frames": 524147
+        },
+        "Gear_shifter_attack_1": {
+          "roc_auc": 0.5021,
+          "pr_auc": 0.409,
+          "n_test_frames": 638213
+        },
+        "ID_160_suspension_attack": {
+          "roc_auc": 0.5021,
+          "pr_auc": 0.206,
+          "n_test_frames": 791000
+        }
+      },
+      "fit_s": 14.624015700013842,
+      "score_s": {
+        "Break_and_fog_light_attack": 0.35240769997471943,
+        "DoS_attack": 0.27122950000921264,
+        "EMS_replay_attack": 0.2645422999630682,
+        "Gear_shifter_attack_1": 0.3160875999601558,
+        "ID_160_suspension_attack": 0.41465280001284555
+      },
+      "n_params": 143755,
+      "model_config": {
+        "window_size": 32,
+        "n_epochs": 30,
+        "lr": 0.001,
+        "batch_size": 256,
+        "max_train_frames": 200000,
+        "max_train_windows": 12500,
+        "d_model": 64,
+        "n_heads": 4,
+        "n_layers": 2,
+        "dim_ff": 128,
+        "dropout": 0.1,
+        "sampling": "windows"
+      }
+    },
+    {
+      "model": "transformer",
+      "knob": 4,
+      "level": 0.0,
+      "seed": 42,
+      "dataset": "mirgu",
+      "sampling": "windows",
+      "attack_results": {
+        "Break_and_fog_light_attack": {
+          "roc_auc": 0.503,
+          "pr_auc": 0.3947,
+          "n_test_frames": 708148
+        },
+        "DoS_attack": {
+          "roc_auc": 0.5306,
+          "pr_auc": 0.3946,
+          "n_test_frames": 541787
+        },
+        "EMS_replay_attack": {
+          "roc_auc": 0.5054,
+          "pr_auc": 0.2355,
+          "n_test_frames": 524147
+        },
+        "Gear_shifter_attack_1": {
+          "roc_auc": 0.5041,
+          "pr_auc": 0.4104,
+          "n_test_frames": 638213
+        },
+        "ID_160_suspension_attack": {
+          "roc_auc": 0.502,
+          "pr_auc": 0.2057,
+          "n_test_frames": 791000
+        }
+      },
+      "fit_s": 16.670309200009797,
+      "score_s": {
+        "Break_and_fog_light_attack": 0.36258750001434237,
+        "DoS_attack": 0.2697226000018418,
+        "EMS_replay_attack": 0.26020299998344854,
+        "Gear_shifter_attack_1": 0.3084333000006154,
+        "ID_160_suspension_attack": 0.4027792999986559
+      },
+      "n_params": 143755,
+      "model_config": {
+        "window_size": 32,
+        "n_epochs": 30,
+        "lr": 0.001,
+        "batch_size": 256,
+        "max_train_frames": 200000,
+        "max_train_windows": 12500,
+        "d_model": 64,
+        "n_heads": 4,
+        "n_layers": 2,
+        "dim_ff": 128,
+        "dropout": 0.1,
+        "sampling": "windows"
+      }
+    },
+    {
+      "model": "transformer",
+      "knob": 4,
+      "level": 0.0,
+      "seed": 123,
+      "dataset": "mirgu",
+      "sampling": "windows",
+      "attack_results": {
+        "Break_and_fog_light_attack": {
+          "roc_auc": 0.5006,
+          "pr_auc": 0.393,
+          "n_test_frames": 708148
+        },
+        "DoS_attack": {
+          "roc_auc": 0.5311,
+          "pr_auc": 0.3942,
+          "n_test_frames": 541787
+        },
+        "EMS_replay_attack": {
+          "roc_auc": 0.5039,
+          "pr_auc": 0.2348,
+          "n_test_frames": 524147
+        },
+        "Gear_shifter_attack_1": {
+          "roc_auc": 0.4987,
+          "pr_auc": 0.4068,
+          "n_test_frames": 638213
+        },
+        "ID_160_suspension_attack": {
+          "roc_auc": 0.5019,
+          "pr_auc": 0.2055,
+          "n_test_frames": 791000
+        }
+      },
+      "fit_s": 14.29442500002915,
+      "score_s": {
+        "Break_and_fog_light_attack": 0.3577513999771327,
+        "DoS_attack": 0.2741050999611616,
+        "EMS_replay_attack": 0.26172569999471307,
+        "Gear_shifter_attack_1": 0.324052500014659,
+        "ID_160_suspension_attack": 0.4051677000243217
+      },
+      "n_params": 143755,
+      "model_config": {
+        "window_size": 32,
+        "n_epochs": 30,
+        "lr": 0.001,
+        "batch_size": 256,
+        "max_train_frames": 200000,
+        "max_train_windows": 12500,
+        "d_model": 64,
+        "n_heads": 4,
+        "n_layers": 2,
+        "dim_ff": 128,
+        "dropout": 0.1,
+        "sampling": "windows"
+      }
+    },
+    {
+      "model": "transformer",
+      "knob": 4,
+      "level": 0.0,
+      "seed": 456,
+      "dataset": "mirgu",
+      "sampling": "windows",
+      "attack_results": {
+        "Break_and_fog_light_attack": {
+          "roc_auc": 0.5023,
+          "pr_auc": 0.394,
+          "n_test_frames": 708148
+        },
+        "DoS_attack": {
+          "roc_auc": 0.5304,
+          "pr_auc": 0.3953,
+          "n_test_frames": 541787
+        },
+        "EMS_replay_attack": {
+          "roc_auc": 0.505,
+          "pr_auc": 0.2351,
+          "n_test_frames": 524147
+        },
+        "Gear_shifter_attack_1": {
+          "roc_auc": 0.5021,
+          "pr_auc": 0.409,
+          "n_test_frames": 638213
+        },
+        "ID_160_suspension_attack": {
+          "roc_auc": 0.5021,
+          "pr_auc": 0.206,
+          "n_test_frames": 791000
+        }
+      },
+      "fit_s": 14.624015700013842,
+      "score_s": {
+        "Break_and_fog_light_attack": 0.35240769997471943,
+        "DoS_attack": 0.27122950000921264,
+        "EMS_replay_attack": 0.2645422999630682,
+        "Gear_shifter_attack_1": 0.3160875999601558,
+        "ID_160_suspension_attack": 0.41465280001284555
+      },
+      "n_params": 143755,
+      "model_config": {
+        "window_size": 32,
+        "n_epochs": 30,
+        "lr": 0.001,
+        "batch_size": 256,
+        "max_train_frames": 200000,
+        "max_train_windows": 12500,
+        "d_model": 64,
+        "n_heads": 4,
+        "n_layers": 2,
+        "dim_ff": 128,
+        "dropout": 0.1,
+        "sampling": "windows"
+      }
+    }
+  ]
+}

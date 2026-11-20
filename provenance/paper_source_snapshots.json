@@ -1,0 +1,406 @@
+{
+  "original_bundle_zip": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\provenance\\original_verification_source_selected.zip",
+  "files": [
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\archived_reference\\supplementary\\october_evidence\\eligibility_sensitivity\\reproduce_thresholds.py",
+      "target": "experiments/eligibility/reproduce_thresholds.py",
+      "sha256": "03cfd01ca2bd8830624471e87f893f0eafbb058f90299c24905d03e0231f8980",
+      "bytes": 5216,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "archived_reference/supplementary/october_evidence/eligibility_sensitivity/reproduce_thresholds.py",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\archived_reference\\supplementary\\october_evidence\\endpoint_group_comparison\\reproduce_endpoint_groups.py",
+      "target": "experiments/endpoint_groups/original/reproduce_endpoint_groups.py",
+      "sha256": "d5e6b9081968b5de0443a3d0488dd65aa02f1ad226704fbf863501ab64ed334b",
+      "bytes": 4965,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "archived_reference/supplementary/october_evidence/endpoint_group_comparison/reproduce_endpoint_groups.py",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\archived_reference\\supplementary\\october_evidence\\endpoint_group_comparison\\compute_endpoint_group_comparison.py",
+      "target": "experiments/endpoint_groups/original/compute_endpoint_group_comparison.py",
+      "sha256": "0c5e0b411ca9ff70c46c0d5932fb87f3cc1339f40c9a49bdd1910ade313b3b49",
+      "bytes": 15752,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "archived_reference/supplementary/october_evidence/endpoint_group_comparison/compute_endpoint_group_comparison.py",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\archived_reference\\supplementary\\october_evidence\\cost_source\\step2_main_snapshot.py",
+      "target": "experiments/scalability/original/step2_main_snapshot.py",
+      "sha256": "29a1413a9a1a7fb94f0edb36b149dcedee14199c5420f67d292238e1dca19729",
+      "bytes": 67085,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "archived_reference/supplementary/october_evidence/cost_source/step2_main_snapshot.py",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\scripts\\fresh_main_stats.py",
+      "target": "experiments/source_selected_statistics/original/fresh_main_stats.py",
+      "sha256": "e322d448245be04f0a15875d6e13bcceebb34652f7178b31d51418880ebfd544",
+      "bytes": 38326,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "scripts/fresh_main_stats.py",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\scripts\\fresh_deep_stats.py",
+      "target": "experiments/source_selected_statistics/original/fresh_deep_stats.py",
+      "sha256": "0ec15244522a27cc045b42ce8efff6559138548024bb45584e3e62523567bf38",
+      "bytes": 17429,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "scripts/fresh_deep_stats.py",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\scripts\\recompute_followups.py",
+      "target": "experiments/source_selected_statistics/original/recompute_followups.py",
+      "sha256": "c65e71076653579e707180294fb849af5bcc4bae8479ad36e5ffc7a5caffc293",
+      "bytes": 14712,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "scripts/recompute_followups.py",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\scripts\\compare_fresh_main_stats.py",
+      "target": "experiments/source_selected_statistics/original/compare_fresh_main_stats.py",
+      "sha256": "5817931cb836ec104509458dacef9f68d0c171c4f5d2dbbfc5e7ef9f98a1f7b1",
+      "bytes": 18526,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "scripts/compare_fresh_main_stats.py",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\scripts\\compare_new_followup_statistics.py",
+      "target": "experiments/source_selected_statistics/original/compare_new_followup_statistics.py",
+      "sha256": "ddcb4349397263b8649367957de90a510fa93baa3e91d12a05329c5f1ae8e434",
+      "bytes": 14316,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "scripts/compare_new_followup_statistics.py",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\scripts\\independent_recompute.py",
+      "target": "experiments/source_selected_statistics/original/independent_recompute.py",
+      "sha256": "ab47d27ad27782f4a85e7557aaebdd2a628043ad7a50e288227815ab01de0404",
+      "bytes": 34091,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "scripts/independent_recompute.py",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\scripts\\verify_followup_full_scores.py",
+      "target": "experiments/source_selected_statistics/original/verify_followup_full_scores.py",
+      "sha256": "452f2c06d6aae8b59c612d4edace54d75696912ba8b97b87839248b04f7da778",
+      "bytes": 33457,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "scripts/verify_followup_full_scores.py",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\scripts\\live_io.py",
+      "target": "experiments/source_selected_statistics/original/live_io.py",
+      "sha256": "ede94b59bca8525a29c307ac1e818c60f1d649c132a792f78d05b828c2a01387",
+      "bytes": 1399,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "scripts/live_io.py",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\scripts\\read_shared.py",
+      "target": "experiments/source_selected_statistics/original/read_shared.py",
+      "sha256": "8cf14ca9ae17ac35fab2128f098c013fb82f3086b7b48aa9b893be52ff910744",
+      "bytes": 976,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "scripts/read_shared.py",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\scripts\\derive_verified_auc_endpoint.py",
+      "target": "experiments/source_selected_statistics/original/derive_verified_auc_endpoint.py",
+      "sha256": "155b788b4edbc5551586b3cf56e4eba5724257783aa2657d06acb4f6e5738e83",
+      "bytes": 8756,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "scripts/derive_verified_auc_endpoint.py",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\scripts\\audit_current_exact_endpoints.py",
+      "target": "experiments/source_selected_statistics/original/audit_current_exact_endpoints.py",
+      "sha256": "19a3b10c0e8066a77915da6707ed7f8b6846eff19676c8c98e1c7ed51b6b1c2f",
+      "bytes": 8709,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "scripts/audit_current_exact_endpoints.py",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\source_snapshot\\current\\check\\10.15\\scoring-verification-seed42\\evidence\\seam_adapters.py",
+      "target": "experiments/score_construction/original/seam_adapters.py",
+      "sha256": "acac2dacc95609ada1069d3c15bc956b9cd1cc1537574565d1737e08cdcaecbf",
+      "bytes": 8022,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "source_snapshot/current/check/10.15/scoring-verification-seed42/evidence/seam_adapters.py",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\source_snapshot\\current\\check\\10.15\\scoring-verification-seed42\\evidence\\test_seam_adapters.py",
+      "target": "experiments/score_construction/original/test_seam_adapters.py",
+      "sha256": "8080b745cdef644f4447502b14ef3b741a51ceff32f84e7f3819c831341588c5",
+      "bytes": 3378,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "source_snapshot/current/check/10.15/scoring-verification-seed42/evidence/test_seam_adapters.py",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\Code\\dataset\\Car-Hacking Dataset\\outputs\\runs\\scalability_2026-10-03\\benchmark.py",
+      "target": "experiments/scalability/original/benchmark.py",
+      "sha256": "6e6c26314af6914dbe6e50763006644e04aa392b7fb63d48b3a4a6c28837b2c4",
+      "bytes": 10595,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "source_snapshot/current/outputs/runs/scalability_2026-10-03/benchmark.py",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\Code\\dataset\\Car-Hacking Dataset\\outputs\\runs\\scalability_2026-10-03\\report.py",
+      "target": "experiments/scalability/original/report.py",
+      "sha256": "00cc22b24faac3ec46e3b1140e3c1fb64514c32bd87182ce3996d04cc3b7f705",
+      "bytes": 7191,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "source_snapshot/current/outputs/runs/scalability_2026-10-03/report.py",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\Code\\dataset\\Car-Hacking Dataset\\outputs\\runs\\scalability_2026-10-03\\benchmark.py",
+      "target": "experiments/scalability/benchmark.py",
+      "source_sha256": "6e6c26314af6914dbe6e50763006644e04aa392b7fb63d48b3a4a6c28837b2c4",
+      "sha256": "61ccc2bc314544992a5849d2a9b0465a1704ef032a9eeae83307429c05594582",
+      "role": "path_only_portable_adapter",
+      "adaptations": [
+        "ROOT = Path(__file__).resolve().parents[3]",
+        "OUT = Path(__file__).resolve().parent",
+        "    archived = json.loads((ROOT / \"outputs/runs/availability_2026-10-02_parallel/car_hacking/FREEZE.json\").read_text())\n    assert training_hash == archived[\"inputs\"][\"training_sha256\"]",
+        "    cpu_name = subprocess.run([\"powershell\", \"-NoProfile\", \"-Command\", \"(Get-CimInstance Win32_Processor).Name\"], capture_output=True, text=True).stdout.strip()"
+      ],
+      "pre_transport_sha256": "84661dd8cbd85091c4b36dde2fadf7a78101e7529e43824b1c42d10b5d864b24",
+      "transport": "LF normalization, Python AST unchanged; original producer source_sha256 is separate"
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\protocols\\campaigns.json",
+      "target": "experiments/protocol_reference/campaigns.json",
+      "sha256": "d7fcd451de57fc6256e99718d273cf15104cf705f268e2f7a622db11f3915991",
+      "bytes": 43528,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "protocols/campaigns.json",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\protocols\\campaign_scope_roles.json",
+      "target": "experiments/protocol_reference/campaign_scope_roles.json",
+      "sha256": "f14dd2406999b054201be3c8f635edfae795eaea8d8254202f744a01f2aa7911",
+      "bytes": 2539,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "protocols/campaign_scope_roles.json",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\protocols\\control_config.json",
+      "target": "experiments/protocol_reference/control_config.json",
+      "sha256": "43dca9d1260c853e439ec9336f90857a69f93fa67b91e35d1b5a6ab269e46186",
+      "bytes": 1520,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "protocols/control_config.json",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\protocols\\followup_control_config.json",
+      "target": "experiments/protocol_reference/followup_control_config.json",
+      "sha256": "b7eaf883159ba9d0f88eb5fcf0e8d52587c011b299f0636013c197a6a8d49075",
+      "bytes": 817,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "protocols/followup_control_config.json",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\protocols\\followup_omission_config.json",
+      "target": "experiments/protocol_reference/followup_omission_config.json",
+      "sha256": "22a8ebf6d56dfb8c2d0c7cd3010bac941f20250867229e61c1b43a8bd96916f4",
+      "bytes": 737,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "protocols/followup_omission_config.json",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\protocols\\primary_probe_configuration.json",
+      "target": "experiments/protocol_reference/primary_probe_configuration.json",
+      "sha256": "dc790d0db02e1181bd7a628a05dc3517a46ad257d3417cb5359b5e0f63c7092b",
+      "bytes": 1620,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "protocols/primary_probe_configuration.json",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\CodeX\\repository_updates\\TVT_small_assets_2026-10-19\\repository_bundle\\protocols\\supervised_road_split.json",
+      "target": "experiments/protocol_reference/supervised_road_split.json",
+      "sha256": "4b704928ff1997c67926eb2fcc9f38ffca5357ef0305adf4ebf40c9d5afad50b",
+      "bytes": 419141,
+      "role": "byte_preserved_historical_research_source",
+      "original_zip_member": "protocols/supervised_road_split.json",
+      "matches_original_zip": true
+    },
+    {
+      "source": "E:\\Code\\dataset\\Car-Hacking Dataset\\outputs\\runs\\road_supervised_cost_20261017T220614Z\\cost_runner.py",
+      "source_sha256": "f725f90d2b9b32ab280b31d1d812cd9a110c74672d31865b4bda1d698fe6d596",
+      "target": "experiments/supervised_cost/original/cost_runner.py",
+      "sha256": "bc31ceebc657936465ad8821ca4e3ec2ca638faa266c6000953d088b55fe5fc5",
+      "role": "scientific_AST_extraction_no_private_controller",
+      "functions": [
+        "now",
+        "readj",
+        "save",
+        "sha",
+        "append",
+        "events",
+        "record",
+        "selected_training_ast",
+        "RSS",
+        "worker"
+      ],
+      "function_ast_hashes": {
+        "now": "da086d0ca38752ebe0b5fd5a5c7cfbbd32f0b690fcdcd3ca62cb4e50dc1587cd",
+        "readj": "8cdd29ec194693508c7602d71d8bbd95fc60b516d4404b514e8d25e775642a27",
+        "save": "f437347c853c342e41b41db9b9b95e8f7ce8ff6b7060517ac67c89c8531eacf9",
+        "sha": "71a06654f0a24f9b9bb65b88490a743b2b511c0a8499274cbc69cf0110cbbdab",
+        "append": "c8a0401162abf9782951b04d870e8616a9f81776d1ea026198f3c44c497d11e9",
+        "events": "0ade964271db3f0931dbdb327554d46a391e53f123d0c1e10e3d131fc164c62b",
+        "record": "c05588edb2ff240b04b581c88381db4d8abb420ef9329f62440216561700a60d",
+        "selected_training_ast": "513e86a5b83e30bdafde2397c58054c987696f21d5bb47a83e906c98a78e20e6",
+        "RSS": "cd070f369b5c50a6f5cb8c4aa7b99c4140b559a52ee8269b78153161e3143715",
+        "worker": "69bb23b0faf8fce426cb3eb4c292875a683557931e04ca0c743cb79b44ca3e03"
+      },
+      "function_asts_unchanged": true,
+      "pre_transport_sha256": "701546a750fea90e3e712afdb73b1cac77d6ce9a56db6798a39cb61778dfc555",
+      "transport": "LF normalization, Python AST unchanged; original producer source_sha256 is separate"
+    },
+    {
+      "source": "E:\\Code\\dataset\\Car-Hacking Dataset\\check\\10.15\\scoring-verification-seed42\\evidence\\diagnostic_common.py",
+      "source_sha256": "fc3a586b7a3f8d708eb1abc36a4554720284ee04b7b177e4bf77abfe5748eeb4",
+      "target": "experiments/score_construction/original/diagnostic_common.py",
+      "sha256": "e68c6d28596194cb3b1b27c1e2945a572642d220f373532a9498bdb44efed3e4",
+      "role": "scientific_AST_extraction_no_private_controller",
+      "functions": [
+        "auc",
+        "counts",
+        "default_summary"
+      ],
+      "function_ast_hashes": {
+        "auc": "7182739456f43e5bfee371e6ac053c56b4bad2d52fc1ee8f4082f094d4540bcb",
+        "counts": "200cd83f88eba57d433ddba4d8934f5d3571a6db5b493a929ffeca351536ca57",
+        "default_summary": "ef0a7aec3c4b0be3e9a5d253af53e7d49c2ffa59ad12979a619c0a501046a8eb"
+      },
+      "function_asts_unchanged": true,
+      "pre_transport_sha256": "7c4aa3794d02e38b135724b030eb2483e05dc5f5720e05dbe4e679fad4536f46",
+      "transport": "LF normalization, Python AST unchanged; original producer source_sha256 is separate"
+    },
+    {
+      "source": "E:\\Code\\dataset\\Car-Hacking Dataset\\check\\10.15\\scoring-verification-seed42\\evidence\\diagnose.py",
+      "source_sha256": "bac56cf23dcdc5e62783d66405a063c0985c590ee672938970abf34278474a68",
+      "target": "experiments/score_construction/original/score_metrics.py",
+      "sha256": "6b57dcbbe80d2c8d9ed463eeb464d6a42442341bb6dde75faf1aa1e2874037f6",
+      "role": "scientific_AST_extraction_no_private_controller",
+      "functions": [
+        "masks_primary",
+        "tie_summary"
+      ],
+      "function_ast_hashes": {
+        "masks_primary": "f6f5aa7e21dec4c4b270c87982322a55575e83c15d97da77c7ebbd97a180c999",
+        "tie_summary": "ab8a591887b8bdf04a70600960cf972cbd39e5918abe4852ae1495312cfd6ebc"
+      },
+      "function_asts_unchanged": true,
+      "pre_transport_sha256": "7d7251357147a564323fec69d5668163c6fd365ad319d0ce36757cd505ba4f2c",
+      "transport": "LF normalization, Python AST unchanged; original producer source_sha256 is separate"
+    },
+    {
+      "source": "E:\\Code\\dataset\\Car-Hacking Dataset\\check\\10.15\\scoring-verification-seed42\\evidence\\aggregate_results.py",
+      "source_sha256": "1fbb8af15aa6cc489a4e1dd6fff2010cccaa1f27704cda113ea60f2ea82755fd",
+      "target": "experiments/score_construction/original/default_decomposition.py",
+      "sha256": "61bb5279f61584e8fc991bd06b571bd7e11b95c339bf3f224e21cd333a7f157d",
+      "role": "scientific_AST_extraction_no_private_controller",
+      "functions": [
+        "decompose_default_auc"
+      ],
+      "function_ast_hashes": {
+        "decompose_default_auc": "cf53e430a0068879253f21d9d38a13248a5d1018ac233f9bbdcebd7227b68e93"
+      },
+      "function_asts_unchanged": true,
+      "pre_transport_sha256": "e983b61ee19df2488ab018c9243ccafd8961294932a23d897e2312be5bf849ee",
+      "transport": "LF normalization, Python AST unchanged; original producer source_sha256 is separate"
+    },
+    {
+      "source": "E:\\CodeX\\Junhui_s_New_PaperPublished\\reviewmodification\\package2\\prepare_evidence.py",
+      "source_sha256": "254143165e42d171b4fd40ace82cd70409d0ab2f04eaebb25cc6f8e7314fd1b7",
+      "target": "experiments/paper_figures/package2.py",
+      "sha256": "4a7dc5089a75268705caea113d79238e71ec176db9691b0e2fe2873d9617181d",
+      "role": "actual_current_figure_plotting_AST_extraction",
+      "plotting_ast_sha256": "17070aa8fed205e8de7a7e858f8126bfb495c36f8d9576a71b8e448360a8e0c6",
+      "adaptation": "Only CLI/input/output relocation and removal of private environment/snapshot/packaging layer; plotting statements unchanged.",
+      "pre_transport_sha256": "0eec38352d5de3bf65b7fb2ae71d1665aade4df838c187c881327c27bdff15d6",
+      "transport": "LF normalization, Python AST unchanged; original producer source_sha256 is separate"
+    },
+    {
+      "source": "E:\\CodeX\\Junhui_s_New_PaperPublished\\reviewmodification\\package3\\make_dr_figure.py",
+      "source_sha256": "5ddfad3d597634e2b6916eedb1f6fb6cf6ade0a1dbfff76a356d45b320cbc8d4",
+      "target": "experiments/paper_figures/package3.py",
+      "sha256": "fdd0916088b09b540e7ede142aae454574b807a8d48636d9060798665408722f",
+      "role": "actual_current_figure_plotting_AST_extraction",
+      "plotting_ast_sha256": "67b710ba91a112294e543728cb23c7db8f9c1851c46481f0f09bef3f2b723085",
+      "adaptation": "Only CLI/input/output relocation and removal of private environment/snapshot/packaging layer; plotting statements unchanged.",
+      "pre_transport_sha256": "575dfe733969151100bc94f9066f663e88c35c79826ee45e605274ecafd9fa66",
+      "transport": "LF normalization, Python AST unchanged; original producer source_sha256 is separate"
+    },
+    {
+      "source": "E:\\CodeX\\Junhui_s_New_PaperPublished\\reviewmodification\\package2\\evidence\\k1_diagnostics_summary.csv",
+      "target": "experiments/paper_figures/reference/k1_diagnostics_summary.csv",
+      "sha256": "37bd21a58bd3112b043d3ce6d454fd2eff0682fb623675ace8677f61c568702f",
+      "bytes": 2709,
+      "role": "selected_archived_scalar_plot_reference"
+    },
+    {
+      "source": "E:\\CodeX\\Junhui_s_New_PaperPublished\\reviewmodification\\package2\\evidence\\k1_control_plot_data.csv",
+      "target": "experiments/paper_figures/reference/k1_control_plot_data.csv",
+      "sha256": "60b06a42c3136f59e2ea5895c4929962119db73abd1a5ec6367a3b8d811e1d5e",
+      "bytes": 7008,
+      "role": "selected_archived_scalar_plot_reference"
+    },
+    {
+      "source": "E:\\CodeX\\Junhui_s_New_PaperPublished\\reviewmodification\\package2\\figures\\pkg2_k1_footprint.pdf",
+      "role": "original_producer_output_matches_ZIP5",
+      "manuscript_asset": "pkg2_k1_footprint.pdf",
+      "sha256": "2f140279617218ff7bb4b07b0c775432eb29b2b028646451e39e9fdc9b760f30",
+      "current_manuscript_pdf_equal": true
+    },
+    {
+      "source": "E:\\CodeX\\Junhui_s_New_PaperPublished\\reviewmodification\\package2\\figures\\pkg2_k1_duration_controls.pdf",
+      "role": "original_producer_output_matches_ZIP5",
+      "manuscript_asset": "pkg2_k1_duration_controls.pdf",
+      "sha256": "dbe7d8a8f3f5725399565cdd7af4046e55c943f2dc1223db762efc6abd3df599",
+      "current_manuscript_pdf_equal": true
+    },
+    {
+      "source": "E:\\CodeX\\Junhui_s_New_PaperPublished\\reviewmodification\\package3\\figures\\pkg3_dr_definition.pdf",
+      "role": "original_producer_output_matches_ZIP5",
+      "manuscript_asset": "pkg3_dr_definition.pdf",
+      "sha256": "ef0157a91e842e9b0f0e0516061e11783005a054f019e19d9f914f2712d6dd8e",
+      "current_manuscript_pdf_equal": true
+    },
+    {
+      "source": "E:\\CodeX\\Junhui_s_New_PaperPublished\\reviewmodification\\package3\\evidence\\dr_comparison.json",
+      "target": "experiments/paper_figures/reference/dr_comparison.json",
+      "sha256": "a27d3bec23d0b5ed1bec95a613f271eb0e5e77776c2f78dba6cd45eae4f08c02",
+      "bytes": 90378,
+      "role": "selected_archived_scalar_plot_reference"
+    }
+  ]
+}

@@ -1,0 +1,735 @@
+{
+  "date": "2026-10-31",
+  "manuscript_zip_sha256": "bd0f2ffdf7270c0274a3334cc4ac4d19fc2ae39a53ecb4b190bec600bc8ccf00",
+  "manuscript_clean_sha256": "c3fe4056d3408c840a11081dcff48a7924c1f604cb7d73724bee647b33391950",
+  "map_scope": "Current ZIP5 methodology and directly included assets; not old README numerical claims.",
+  "protocol_groups": [
+    {
+      "id": "R1",
+      "title": "Primary five-knob / ten-probe grid",
+      "manuscript_section": "III Fidelity Knobs / IDS Probes / Experimental Protocol; IV primary responses",
+      "implementation": [
+        {
+          "path": "src/run.py",
+          "sha256": "f35fc6f561908fce3d9e63de91a20f9077ce988f1778cfc054fbc7e653d1dfc8"
+        },
+        {
+          "path": "src/step3/main.py",
+          "sha256": "6124d7c3ca942235ec65a8c626d6a02842eb242f8ed95ae1a599b99ba9579150"
+        },
+        {
+          "path": "src/step3/knobs.py",
+          "sha256": "2cb320b8ca21acde6dacd4be8885a2aba409ce2f4e9d2b4d1fa4d509649a1a7d"
+        },
+        {
+          "path": "src/step2/main.py",
+          "sha256": "d54a6e5614c30dd84af12215b000c64a84e2e070bfffff0c65da82bd68574f02"
+        },
+        {
+          "path": "src/step3/rng.py",
+          "sha256": "a70da28e201718c7ba221528e4bce97416e6df84332f12297a2d763da5d3f00e"
+        },
+        {
+          "path": "src/step3/manifest.py",
+          "sha256": "c1cae9bfeb7fb3c211bd2db504074b92cb2e4b29ad4ae0d677d22cd02eb2c511"
+        }
+      ],
+      "settings": [
+        {
+          "path": "configs/rng_reconstruction_2026-09.json",
+          "sha256": "c0b7e718367be4690c4c9b7f05657ec9aacb4b2cb8484aaec9bee2de262904e7"
+        },
+        {
+          "path": "src/step3/constants.py",
+          "sha256": "65d2fd7799158ccc990cf07adcc2ecea5c6147a8ea3f9459b059cb0efb6a1789"
+        }
+      ],
+      "seeds": {
+        "car_hacking": [
+          42,
+          123,
+          456,
+          789,
+          1024,
+          2048,
+          3333,
+          4096,
+          5555,
+          7777
+        ],
+        "mirgu": [
+          42,
+          123,
+          456,
+          789,
+          1024,
+          2048,
+          3333,
+          4096,
+          5555,
+          7777
+        ],
+        "road": [
+          42,
+          123,
+          456,
+          789,
+          1024
+        ]
+      },
+      "rng": "Explicit reconstruction profile for archived conventions; K1 initial/later seeds differ historically. Current or legacy are separate named protocols, never silently interchangeable.",
+      "evaluation_unit_and_labels": "Primary grid: frame ROC-AUC; CH supplied T/R frame labels; MIRGU/ROAD inclusive metadata-active intervals. Benign holdout negative. Equal attack-file AUC mean within seed, then seed statistics.",
+      "required_inputs": [
+        "Raw corpora downloaded from their original sources; explicit --data-root / FIDELITY_DATA_DIR, with per-dataset FIDELITY_*_DATA_ROOT overrides; not redistributed."
+      ],
+      "outputs": [
+        "new run/step3_checkpoint.jsonl",
+        "new run/step3_results.json",
+        "run_manifest.json"
+      ],
+      "boundary": "Released fixed source is a new code identity. Bundled frozen AUCs are reference inputs; no all-cell historical model/score bitwise parity claim."
+    },
+    {
+      "id": "R2",
+      "title": "Fine-level tolerance sweep",
+      "manuscript_section": "III Prediction and Tolerance Analysis; IV Held-Out Prediction and Tolerance Envelopes",
+      "implementation": [
+        {
+          "path": "src/step3/run_fine_level_sweep.py",
+          "sha256": "1415923061cc79ad1d579719fc1da17c9bc80a27b6b18b8c67a1590f8490a1e8"
+        },
+        {
+          "path": "src/step3/compute_fidelity_envelopes.py",
+          "sha256": "817d42903a3686a3a4572ee46181062d292008d49fca0248383caeb124bbc204"
+        },
+        {
+          "path": "src/step3/revision_followup/reanalysis.py",
+          "sha256": "f1a8ae4e659cbba74d63562d819e3042a880ba46d3dc26f7a6a0a723c046992d"
+        }
+      ],
+      "settings": [],
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024
+      ],
+      "rng": "Original fine sweep uses named legacy level-key convention; full-grid anchors are distinct inputs.",
+      "evaluation_unit_and_labels": "Primary grid: frame ROC-AUC; CH supplied T/R frame labels; MIRGU/ROAD inclusive metadata-active intervals. Benign holdout negative. Equal attack-file AUC mean within seed, then seed statistics.",
+      "required_inputs": [
+        "Raw corpora downloaded from their original sources; explicit --data-root / FIDELITY_DATA_DIR, with per-dataset FIDELITY_*_DATA_ROOT overrides; not redistributed.",
+        "Fine-sweep scalar records and main-grid anchors for analysis"
+      ],
+      "outputs": [
+        "fine_sweep_checkpoint.jsonl",
+        "fine_sweep_results.json",
+        "tolerance analysis"
+      ],
+      "boundary": "Fine levels .05/.10/.15/.20 use five seeds, not the main ten; changed grids and seeds do not isolate resolution alone."
+    },
+    {
+      "id": "R3",
+      "title": "Matched duration / precision controls",
+      "manuscript_section": "III K1/K3 Duration and Numerical Controls; IV K1/K3",
+      "implementation": [
+        {
+          "path": "src/step3/revision_followup/controls.py",
+          "sha256": "2bdf1e3d2f2c9f31a59a0f4b1df0c0e73deea74a5274cabe75da1a8749afd411"
+        },
+        {
+          "path": "src/step3/revision_followup/precision_controls.py",
+          "sha256": "8d35fdc7db6fca65cf4f500d718f1640cd306d9580253ceda54986ebcec87630"
+        },
+        {
+          "path": "src/step3/revision_followup/verify_controls.py",
+          "sha256": "b29086a68ddff6b5295ae8d0d369afe377351f6bbab4c85c299b1c6c0a126b5e"
+        },
+        {
+          "path": "src/step3/revision_followup/plot_controls.py",
+          "sha256": "ea4fb35583dd3d59171073f00a780ba78c1950f4183a35b27fbacb7caa4a042a"
+        },
+        {
+          "path": "src/step3/revision_followup/plot_precision.py",
+          "sha256": "5245f736cbd2a7efc691b54b6ea7c407591823c23a251668d35b4cabf6954982"
+        }
+      ],
+      "settings": [
+        {
+          "path": "src/step3/revision_followup/control_config.json",
+          "sha256": "b7eaf883159ba9d0f88eb5fcf0e8d52587c011b299f0636013c197a6a8d49075"
+        }
+      ],
+      "seeds": {
+        "car_hacking": [
+          42,
+          123,
+          456,
+          789,
+          1024,
+          2048,
+          3333,
+          4096,
+          5555,
+          7777
+        ],
+        "mirgu": [
+          42,
+          123,
+          456,
+          789,
+          1024,
+          2048,
+          3333,
+          4096,
+          5555,
+          7777
+        ],
+        "road": [
+          42,
+          123,
+          456,
+          789,
+          1024
+        ]
+      },
+      "rng": "Matched fresh references and reset knob streams; relative versus absolute-origin timestamp construction retained as separate conditions.",
+      "evaluation_unit_and_labels": "Primary grid: frame ROC-AUC; CH supplied T/R frame labels; MIRGU/ROAD inclusive metadata-active intervals. Benign holdout negative. Equal attack-file AUC mean within seed, then seed statistics.",
+      "required_inputs": [
+        "Raw corpora downloaded from their original sources; explicit --data-root / FIDELITY_DATA_DIR, with per-dataset FIDELITY_*_DATA_ROOT overrides; not redistributed."
+      ],
+      "outputs": [
+        "duration checkpoints",
+        "precision checkpoints",
+        "all_control_contrasts.csv",
+        "pkg2 figures"
+      ],
+      "boundary": "Reference is the same follow-up original condition, not main-grid AUC0. Restoration rescales intervals and does not identify an isolated duration mechanism."
+    },
+    {
+      "id": "R4",
+      "title": "Matched interactions and separate legacy joint grid",
+      "manuscript_section": "III Matched Joint Changes; IV Combined Changes",
+      "implementation": [
+        {
+          "path": "src/step3/revision_followup/controls.py",
+          "sha256": "2bdf1e3d2f2c9f31a59a0f4b1df0c0e73deea74a5274cabe75da1a8749afd411"
+        },
+        {
+          "path": "src/step3/revision_followup/control_tables.py",
+          "sha256": "0c2d05221a43cae4459e154f7fdbde6868d73ebb37fb0af6ca0d661307d4b15f"
+        },
+        {
+          "path": "src/step3/run_knob_interaction.py",
+          "sha256": "f88d3423c1dc78a3fda4131f56e92de9ac36815ac1581413fdc93d7abae2f6c8"
+        },
+        {
+          "path": "src/step3/compute_significance_grid.py",
+          "sha256": "34d33e987c8f9f688981291b4d9a6265c94da604b94044a8d6e610d9a6b27002"
+        }
+      ],
+      "settings": [
+        {
+          "path": "src/step3/revision_followup/control_config.json",
+          "sha256": "b7eaf883159ba9d0f88eb5fcf0e8d52587c011b299f0636013c197a6a8d49075"
+        }
+      ],
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "rng": "Per knob/seed/level stream reset in matched two-order controls. The separate ten-probe joint campaign keeps its own producer/profile.",
+      "evaluation_unit_and_labels": "Primary grid: frame ROC-AUC; CH supplied T/R frame labels; MIRGU/ROAD inclusive metadata-active intervals. Benign holdout negative. Equal attack-file AUC mean within seed, then seed statistics.",
+      "required_inputs": [
+        "Raw corpora downloaded from their original sources; explicit --data-root / FIDELITY_DATA_DIR, with per-dataset FIDELITY_*_DATA_ROOT overrides; not redistributed."
+      ],
+      "outputs": [
+        "interaction checkpoint",
+        "all_interaction_contrasts.csv",
+        "pkg5 interaction summary"
+      ],
+      "boundary": "CH K1+K4 and MIRGU K1+K3 at .5/1, fresh paired references; do not substitute old unmatched joint-grid cells."
+    },
+    {
+      "id": "R5",
+      "title": "Primary training-record omission",
+      "manuscript_section": "III Training-Record Completeness; IV Missing Records",
+      "implementation": [
+        {
+          "path": "src/step3/availability/transform.py",
+          "sha256": "b1263657cdab62b1d3ff1716701e03f26d24e498b56c4c51d5cffa59cbd8927f"
+        },
+        {
+          "path": "src/step3/availability/run.py",
+          "sha256": "b7f422c59f74b49090fb233a0c7502602da19df0da7b93c3d9f32a4c20ecc9d6"
+        },
+        {
+          "path": "src/step3/availability/report.py",
+          "sha256": "482206f81784bb9f39bf4f968bad5a594563ebefcd59e607df86efe506e904ea"
+        }
+      ],
+      "settings": [
+        {
+          "path": "src/step3/availability/config.json",
+          "sha256": "22a8ebf6d56dfb8c2d0c7cd3010bac941f20250867229e61c1b43a8bd96916f4"
+        }
+      ],
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1024,
+        2048,
+        3333,
+        4096,
+        5555,
+        7777
+      ],
+      "rng": "Per-ID matched random/contiguous masks; each seed pairs with the same-follow-up original, including ten ROAD seeds.",
+      "evaluation_unit_and_labels": "Primary grid: frame ROC-AUC; CH supplied T/R frame labels; MIRGU/ROAD inclusive metadata-active intervals. Benign holdout negative. Equal attack-file AUC mean within seed, then seed statistics.",
+      "required_inputs": [
+        "Raw corpora downloaded from their original sources; explicit --data-root / FIDELITY_DATA_DIR, with per-dataset FIDELITY_*_DATA_ROOT overrides; not redistributed."
+      ],
+      "outputs": [
+        "per-dataset omission checkpoint/results",
+        "training_record_completeness figure",
+        "combined contrasts"
+      ],
+      "boundary": "Random and contiguous deletion preserve equal per-ID counts/endpoints, not full interval distribution or local window composition. No DR target."
+    },
+    {
+      "id": "R6",
+      "title": "Normal-only learned sequence probes",
+      "manuscript_section": "III Additional Sequence Probes; IV Learned Representations",
+      "implementation": [
+        {
+          "path": "src/step2/lstm_ids.py",
+          "sha256": "4f1aa1706be3848aef0bf78f581d89e62db9eda3d5aa433b62bf9a3c6e15f3f6"
+        },
+        {
+          "path": "src/step2/transformer_ids.py",
+          "sha256": "3b87ccf51864dd9170cc84aa2ecfca310926d69e441d1cffc3c516e532d9e8b8"
+        },
+        {
+          "path": "src/step3/run_deep_probe_ablation.py",
+          "sha256": "06552a467a0c4480ee0a875c336e1e4a734a100d8fdb6431416138f79299546a"
+        },
+        {
+          "path": "src/step3/run_deep_probe_campaign.py",
+          "sha256": "af9025f1b7bfe598636616980d4373c2bdd683cc6ee444c0d798d25796b8c2be"
+        }
+      ],
+      "settings": [
+        {
+          "path": "requirements-deep.txt",
+          "sha256": "25c41c6d447c098c85ee433311ddf3dcde4fddb82326d25fcdbca522a289f11d"
+        }
+      ],
+      "seeds": {
+        "pilot": [
+          42,
+          123,
+          456
+        ],
+        "eligible_grid": [
+          42,
+          123,
+          456,
+          789,
+          1024,
+          2048,
+          3333,
+          4096,
+          5555,
+          7777
+        ]
+      },
+      "rng": "Named knob RNG; each fit learns feature/error normalisation. Corrected contiguous-window sampling, W32/train stride16/score stride4.",
+      "evaluation_unit_and_labels": "Primary grid: frame ROC-AUC; CH supplied T/R frame labels; MIRGU/ROAD inclusive metadata-active intervals. Benign holdout negative. Equal attack-file AUC mean within seed, then seed statistics.",
+      "required_inputs": [
+        "Raw corpora downloaded from their original sources; explicit --data-root / FIDELITY_DATA_DIR, with per-dataset FIDELITY_*_DATA_ROOT overrides; not redistributed.",
+        "Pinned main deep environment"
+      ],
+      "outputs": [
+        "pilot results",
+        "eligible deep-probe grid",
+        "raw/normalised/clipped scoring diagnostics"
+      ],
+      "boundary": "Pilot eligibility >=.55; grids cover eligible CH cases. Clipped scores and raw-error diagnostics are separate; legacy frame-sampling pilot is not the current protocol."
+    },
+    {
+      "id": "R7",
+      "title": "Supervised ROAD CAN-AE-Transformer adaptation",
+      "manuscript_section": "III Supervised ROAD Cases; IV External Supervised Case",
+      "implementation": [
+        {
+          "path": "external/road_transformer/scripts/road_data.py",
+          "sha256": "78e76121ef1274a70835c27dcd14f9e270da8bb457d81022d1b023c2f30ef066"
+        },
+        {
+          "path": "external/road_transformer/scripts/run_pilot.py",
+          "sha256": "1fa65e8defcac1f3a525c6d9e10bd0159895bbd33848a5988cc2c35ada6a87d1"
+        },
+        {
+          "path": "external/road_transformer/scripts/run_road_knobs.py",
+          "sha256": "f6396ef48cf48a420bc695d6cf026c33660240d72ade05ebf6307d27c9fc466e"
+        },
+        {
+          "path": "external/road_transformer/scripts/baseline.py",
+          "sha256": "d0772e53b782ac7b1aaea4309a5e52db9e857fa605c0e99380a308f792fe8d03"
+        }
+      ],
+      "settings": [
+        {
+          "path": "external/road_transformer/configs/road_pilot_v1.json",
+          "sha256": "782f7a354e6cd18cc83fca60efb1bb5871670c7150a2971fae0b3d75559befb8"
+        },
+        {
+          "path": "external/road_transformer/configs/road_knobs_2026-09-07.json",
+          "sha256": "b379f7ba764423a23fe246bce70abd1750940eb2bbcf451ff4edbfc77e324cab"
+        }
+      ],
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "rng": "Independent supervised seeds and historically frozen knobs; upstream fixed commit fetched/hash checked separately.",
+      "evaluation_unit_and_labels": "Suffix1/2/3 capture-separated train/validation/test, label-blind W15/S15; frame labels match metadata time+ID+payload, any injected frame makes window positive; score=1-P(normal).",
+      "required_inputs": [
+        "Raw corpora downloaded from their original sources; explicit --data-root / FIDELITY_DATA_DIR, with per-dataset FIDELITY_*_DATA_ROOT overrides; not redistributed.",
+        "Separate Python3.11.16 / torch2.7.1+cu128 / NumPy1.26.4 environment",
+        "Fixed upstream source fetched under its own terms"
+      ],
+      "outputs": [
+        "prepared ROAD NPZ+identity sidecar",
+        "per-seed supervised knob results"
+      ],
+      "boundary": "Six observed labels with seven output nodes; 12 epochs and validation selection. Adaptation rather than exact author metric reproduction; see external README."
+    },
+    {
+      "id": "R8",
+      "title": "StatGraph-inspired supervised omission",
+      "manuscript_section": "III Graph Cases; IV Graph Completeness",
+      "implementation": [
+        {
+          "path": "src/step3/statgraph/data.py",
+          "sha256": "36d38f6731d419e34b647aa5cfe0eb25dce2e8342b810111910badf79f531b88"
+        },
+        {
+          "path": "src/step3/statgraph/model.py",
+          "sha256": "ad357fd449010d3e02d42e19450705bb775e83f0a11566565faddc0b4623b453"
+        },
+        {
+          "path": "src/step3/statgraph/run.py",
+          "sha256": "cca413696d248467118930f55a775359f0f9ca8300eb84ecd2533d11b4576e41"
+        },
+        {
+          "path": "src/step3/statgraph/report.py",
+          "sha256": "dc835807d80f179f5395f1fccee6f7c844968748f64f3c59a6009397beb73ce2"
+        }
+      ],
+      "settings": [
+        {
+          "path": "src/step3/statgraph/config.json",
+          "sha256": "b7be5eb14079f5fd54a0c80d7f9661e40cf9893b9df1a3363ad674da87151985"
+        }
+      ],
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "rng": "Independent model/omission seeds, preserved original window memberships; graph rebuilt after benign-record deletion.",
+      "evaluation_unit_and_labels": "Same ROAD capture split; six node classes, per-window max retained-node anomaly score. Report pooled-window and capture-macro AUC separately.",
+      "required_inputs": [
+        "Raw corpora downloaded from their original sources; explicit --data-root / FIDELITY_DATA_DIR, with per-dataset FIDELITY_*_DATA_ROOT overrides; not redistributed.",
+        "R7 prepared capture/metadata input sidecar",
+        "Main deep environment"
+      ],
+      "outputs": [
+        "graph omission checkpoints/results",
+        "pooled and capture-macro summaries"
+      ],
+      "boundary": "Independent concise PyTorch adaptation, not copied upstream graph model; no torch-geometric required. Three descriptive seeds, separate from normal-only main grid."
+    },
+    {
+      "id": "R9",
+      "title": "Input-size workload and archived aggregate runtime",
+      "manuscript_section": "III Computational Cost; IV Computational Cost",
+      "implementation": [
+        {
+          "path": "experiments/scalability/run.py",
+          "sha256": "32bf4678a5c7ac0a047f12ebf0728f217bd5b17d9a62610d9ec72a4809dbf9af"
+        },
+        {
+          "path": "experiments/scalability/benchmark.py",
+          "sha256": "61ccc2bc314544992a5849d2a9b0465a1704ef032a9eeae83307429c05594582"
+        },
+        {
+          "path": "experiments/scalability/original/benchmark.py",
+          "sha256": "6e6c26314af6914dbe6e50763006644e04aa392b7fb63d48b3a4a6c28837b2c4"
+        },
+        {
+          "path": "experiments/scalability/original/report.py",
+          "sha256": "00cc22b24faac3ec46e3b1140e3c1fb64514c32bd87182ce3996d04cc3b7f705"
+        },
+        {
+          "path": "src/step3/measure_runtime.py",
+          "sha256": "7ca93ab6681e496276a492fc8809e5932efb2d681c766b8f5d5452a144d70e98"
+        }
+      ],
+      "settings": [],
+      "seeds": [
+        42
+      ],
+      "rng": "Three fresh processes per probe/size, shuffled order Random(20261003), one computational thread.",
+      "evaluation_unit_and_labels": "Cost only: fit and score the same benign prefixes of 50000/200000/791096 frames; no detection metric. Sample process RSS every10ms plus boundaries.",
+      "required_inputs": [
+        "Raw corpora downloaded from their original sources; explicit --data-root / FIDELITY_DATA_DIR, with per-dataset FIDELITY_*_DATA_ROOT overrides; not redistributed.",
+        "Optional original availability FREEZE identity file"
+      ],
+      "outputs": [
+        "27 trial records",
+        "18 phase summaries",
+        "source/input/environment hashes"
+      ],
+      "boundary": "Portable driver uses released fixed source and is a new producer. Historical 33 two-repeat runtime aggregates lack raw-repeat/source hashes; no retroactive source identity or old-second equality claim."
+    },
+    {
+      "id": "R10",
+      "title": "Supervised ROAD fit/score measurement leaf",
+      "manuscript_section": "Supplementary supervised cost protocol; code release mapping group",
+      "implementation": [
+        {
+          "path": "experiments/supervised_cost/leaf.py",
+          "sha256": "175a835fa51078e8c3bc12100236e259523779dbb9a98b941cbd8d59e6d9bfe8"
+        },
+        {
+          "path": "experiments/supervised_cost/original/cost_runner.py",
+          "sha256": "bc31ceebc657936465ad8821ca4e3ec2ca638faa266c6000953d088b55fe5fc5"
+        }
+      ],
+      "settings": [
+        {
+          "path": "external/road_transformer/configs/road_pilot_v1.json",
+          "sha256": "782f7a354e6cd18cc83fca60efb1bb5871670c7150a2971fae0b3d75559befb8"
+        },
+        {
+          "path": "src/step3/statgraph/config.json",
+          "sha256": "b7be5eb14079f5fd54a0c80d7f9661e40cf9893b9df1a3363ad674da87151985"
+        }
+      ],
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "rng": "One explicit model/seed/phase per call; historical selected training AST unchanged. One warmup then three technical score passes per fitted state.",
+      "evaluation_unit_and_labels": "Supervised W15 cases: fixed 10000/5000/8882 train/val/test windows; phase timing includes production preprocessing and inference/training, excludes input disk reads/import/device init.",
+      "required_inputs": [
+        "Raw corpora downloaded from their original sources; explicit --data-root / FIDELITY_DATA_DIR, with per-dataset FIDELITY_*_DATA_ROOT overrides; not redistributed.",
+        "Prepared ROAD NPZ+sidecar",
+        "Model-specific R7 or R8 pinned GPU environment"
+      ],
+      "outputs": [
+        "fit/score environment+cost receipts",
+        "sampled RSS/CUDA peaks",
+        "model/score identities in supplied new output root"
+      ],
+      "boundary": "R10 is this release map grouping, not an invented ID in the older R1-R9 campaign inventory. Only scientific ASTs copied; private queue/state/manuscript controller excluded. New portable measurement producer."
+    }
+  ],
+  "analysis_groups": [
+    {
+      "id": "A1",
+      "claim": "DR / endpoint groups / eligibility sensitivity",
+      "code": [
+        "src/step3/compute_v4_dr.py",
+        "experiments/eligibility/reproduce_thresholds.py",
+        "experiments/endpoint_groups/reproduce.py"
+      ],
+      "reference": [
+        "reference_results/eligibility_sensitivity/auc_inputs.csv",
+        "reference_results/endpoint_group_comparison/endpoint_auc_inputs.csv"
+      ],
+      "unit": "Per-seed attack macro, absolute response within seed, fixed observed baseline screen; original/group-normalised/max/endpoint kept distinct."
+    },
+    {
+      "id": "A2",
+      "claim": "Source-specific statistics and full-score arithmetic",
+      "code": [
+        "experiments/source_selected_statistics/original/fresh_main_stats.py",
+        "experiments/source_selected_statistics/original/fresh_deep_stats.py",
+        "experiments/source_selected_statistics/original/recompute_followups.py",
+        "experiments/source_selected_statistics/original/independent_recompute.py",
+        "experiments/source_selected_statistics/original/verify_followup_full_scores.py"
+      ],
+      "reference": [],
+      "unit": "Historical independent audit producer sources; original completeness families and input schemas remain explicit. Full external score arrays are not included."
+    },
+    {
+      "id": "A3",
+      "claim": "Seam/default/clipping diagnostics",
+      "code": [
+        "experiments/score_construction/original/seam_adapters.py",
+        "experiments/score_construction/original/score_metrics.py",
+        "experiments/score_construction/original/default_decomposition.py",
+        "experiments/score_construction/analyze_arrays.py"
+      ],
+      "reference": [],
+      "unit": "Same fitted state/task and common-support masks. Selected seed42 reconstruction does not establish all-seed/historical state identity."
+    },
+    {
+      "id": "A4",
+      "claim": "Predictive validation and tolerance intervals",
+      "code": [
+        "src/step3/compute_predictive_validation.py",
+        "src/step3/compute_fidelity_envelopes.py",
+        "src/step3/revision_followup/reanalysis.py"
+      ],
+      "reference": [
+        "outputs/paper_figures/predictive_validation_metrics.json",
+        "outputs/_entry15_envelope_values.json"
+      ],
+      "unit": "Held-out probe identity, separate zero/median baseline; initial acceptable interval, later reentry explicit; no recovered unrounded precision."
+    }
+  ],
+  "direct_manuscript_assets": [
+    {
+      "kind": "figure",
+      "manuscript_asset": "fig2_feature_masking_k1.pdf",
+      "code": [
+        "src/step3/paper_figures_2026_09.py"
+      ],
+      "closure": "named producer"
+    },
+    {
+      "kind": "figure",
+      "manuscript_asset": "pkg2_k1_footprint.pdf",
+      "code": [
+        "experiments/paper_figures/package2.py",
+        "src/step3/revision_followup/plot_controls.py",
+        "src/step3/revision_followup/plot_precision.py"
+      ],
+      "closure": "actual original-producer PDF equals ZIP5; extracted plotting AST unchanged; new renderer does not promise PDF bytes"
+    },
+    {
+      "kind": "figure",
+      "manuscript_asset": "pkg2_k1_duration_controls.pdf",
+      "code": [
+        "experiments/paper_figures/package2.py",
+        "src/step3/revision_followup/plot_controls.py",
+        "src/step3/revision_followup/plot_precision.py"
+      ],
+      "closure": "actual original-producer PDF equals ZIP5; extracted plotting AST unchanged; new renderer does not promise PDF bytes"
+    },
+    {
+      "kind": "figure",
+      "manuscript_asset": "fig5_k2_frequency_cross_dataset.pdf",
+      "code": [
+        "src/step3/paper_figures_2026_09.py"
+      ],
+      "closure": "named producer"
+    },
+    {
+      "kind": "figure",
+      "manuscript_asset": "fig3_payload_spectrum_k4.pdf",
+      "code": [
+        "src/step3/paper_figures_2026_09.py"
+      ],
+      "closure": "named producer"
+    },
+    {
+      "kind": "figure",
+      "manuscript_asset": "fig4_category_confound_k4.pdf",
+      "code": [
+        "src/step3/paper_figures_2026_09.py"
+      ],
+      "closure": "named producer"
+    },
+    {
+      "kind": "figure",
+      "manuscript_asset": "training_record_completeness.pdf",
+      "code": [
+        "experiments/paper_figures/training_record_completeness.py",
+        "src/step3/availability/report.py"
+      ],
+      "closure": "actual original-producer PDF equals ZIP5; recovered three-panel plotting block and rc; unused trial-CSV read removed; new renderer does not promise PDF bytes",
+      "reference_inputs": [
+        "reference_results/paper_figures/combined_mean_auc.csv"
+      ],
+      "original_producer_pdf_sha256": "aeafa2d7737da600cdf4585ccf746568b39ba3c7a15d9e3addf07b82cd3b5dde",
+      "source_provenance": "experiments/paper_figures/training_record_completeness_source.json",
+      "original_exporter_sha256": "7b1d4ce6903699cfdc6c59a5ad93d131727b40a4fb8bfc5abfd99863fc9651b9"
+    },
+    {
+      "kind": "figure",
+      "manuscript_asset": "fig6_road_paradox.pdf",
+      "code": [
+        "src/step3/paper_figures_2026_09.py"
+      ],
+      "closure": "named producer"
+    },
+    {
+      "kind": "figure",
+      "manuscript_asset": "pkg3_dr_definition.pdf",
+      "code": [
+        "experiments/paper_figures/package3.py",
+        "src/step3/revision_followup/plot_reanalysis.py"
+      ],
+      "closure": "actual original-producer PDF equals ZIP5; extracted plotting AST unchanged; new renderer does not promise PDF bytes"
+    },
+    {
+      "kind": "table",
+      "manuscript_asset": "tables/knob_validation_table",
+      "code": [
+        "src/step3/compute_knob_validation.py"
+      ]
+    },
+    {
+      "kind": "table",
+      "manuscript_asset": "tables/ids_probes_table",
+      "code": [
+        "src/step2/main.py"
+      ]
+    },
+    {
+      "kind": "table",
+      "manuscript_asset": "tables/v4_baseline_auc0_table",
+      "code": [
+        "src/step3/gen_v4_summary_table.py",
+        "src/step3/data_utils.py"
+      ]
+    },
+    {
+      "kind": "table",
+      "manuscript_asset": "tables/v4_cross_dataset_summary",
+      "code": [
+        "src/step3/gen_v4_summary_table.py"
+      ]
+    },
+    {
+      "kind": "table",
+      "manuscript_asset": "tables/pkg5_interaction_summary",
+      "code": [
+        "src/step3/revision_followup/control_tables.py"
+      ]
+    }
+  ],
+  "environment": {
+    "primary_and_normal_only_deep": "requirements.txt + requirements-deep.txt, Python3.13.5, torch2.10+cu128 as historical recorded environment",
+    "R7": "external/road_transformer/README.md; separate Python3.11.16, torch2.7.1+cu128, NumPy1.26.4",
+    "platform": "Historical measurements on Windows workstation; portable leaf records its own OS/hardware. No GPU measurement or training executed during packaging."
+  },
+  "release_boundary": "Implementation code and selected scalar references only. No new commitment to raw corpora, all fitted states, standalone labels or complete score arrays. Frozen references are not fresh fixed-code results."
+}

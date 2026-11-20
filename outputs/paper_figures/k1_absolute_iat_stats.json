@@ -1,0 +1,128 @@
+{
+  "car_hacking": {
+    "dataset": "Car-Hacking Dataset (HCRL)",
+    "n_ids": 27,
+    "n_frames": 988871,
+    "baseline_weighted_mean_iat_us": 13827.817797997961,
+    "baseline_weighted_mean_std_us": 640.2041548021012,
+    "baseline_min_std_us": 193.84784999838172,
+    "baseline_max_std_us": 1244.1693528530539,
+    "multiplier": 30.0,
+    "levels": {
+      "0.0": {
+        "sigma_noise_weighted_mean_us": 0.0,
+        "sigma_noise_max_us": 0.0,
+        "sigma_effective_weighted_mean_us": 640.2041548021012,
+        "sigma_effective_max_us": 1244.1693528530539
+      },
+      "0.25": {
+        "sigma_noise_weighted_mean_us": 4801.531161015759,
+        "sigma_noise_max_us": 9331.270146397905,
+        "sigma_effective_weighted_mean_us": 4844.023415512275,
+        "sigma_effective_max_us": 9413.84936801283
+      },
+      "0.5": {
+        "sigma_noise_weighted_mean_us": 9603.062322031517,
+        "sigma_noise_max_us": 18662.54029279581,
+        "sigma_effective_weighted_mean_us": 9624.378801805717,
+        "sigma_effective_max_us": 18703.96662632838
+      },
+      "0.75": {
+        "sigma_noise_weighted_mean_us": 14404.59348304728,
+        "sigma_noise_max_us": 27993.810439193712,
+        "sigma_effective_weighted_mean_us": 14418.81322341315,
+        "sigma_effective_max_us": 28021.44500706717
+      },
+      "1.0": {
+        "sigma_noise_weighted_mean_us": 19206.124644063035,
+        "sigma_noise_max_us": 37325.08058559162,
+        "sigma_effective_weighted_mean_us": 19216.791751047087,
+        "sigma_effective_max_us": 37345.81098462701
+      }
+    }
+  },
+  "mirgu": {
+    "dataset": "CAN-MIRGU",
+    "n_ids": 56,
+    "n_frames": 1000000,
+    "baseline_weighted_mean_iat_us": 29332.406048465695,
+    "baseline_weighted_mean_std_us": 845.9985191918795,
+    "baseline_min_std_us": 254.64389561163117,
+    "baseline_max_std_us": 76546.63813896698,
+    "multiplier": 30.0,
+    "levels": {
+      "0.0": {
+        "sigma_noise_weighted_mean_us": 0.0,
+        "sigma_noise_max_us": 0.0,
+        "sigma_effective_weighted_mean_us": 845.9985191918795,
+        "sigma_effective_max_us": 76546.63813896698
+      },
+      "0.25": {
+        "sigma_noise_weighted_mean_us": 6344.988893939096,
+        "sigma_noise_max_us": 574099.7860422523,
+        "sigma_effective_weighted_mean_us": 6401.140332681774,
+        "sigma_effective_max_us": 579180.4141579183
+      },
+      "0.5": {
+        "sigma_noise_weighted_mean_us": 12689.977787878192,
+        "sigma_noise_max_us": 1148199.5720845046,
+        "sigma_effective_weighted_mean_us": 12718.146474676125,
+        "sigma_effective_max_us": 1150748.2979111539
+      },
+      "0.75": {
+        "sigma_noise_weighted_mean_us": 19034.96668181729,
+        "sigma_noise_max_us": 1722299.3581267572,
+        "sigma_effective_weighted_mean_us": 19053.757374134086,
+        "sigma_effective_max_us": 1723999.555340493
+      },
+      "1.0": {
+        "sigma_noise_weighted_mean_us": 25379.955575756383,
+        "sigma_noise_max_us": 2296399.1441690093,
+        "sigma_effective_weighted_mean_us": 25394.05163659085,
+        "sigma_effective_max_us": 2297674.567285484
+      }
+    }
+  },
+  "road": {
+    "dataset": "ROAD (Real ORNL Automotive Dynamometer)",
+    "n_ids": 106,
+    "n_frames": 1000000,
+    "baseline_weighted_mean_iat_us": 44345.75118744245,
+    "baseline_weighted_mean_std_us": 2429.273448855376,
+    "baseline_min_std_us": 340.72205350387384,
+    "baseline_max_std_us": 11094001.577177182,
+    "multiplier": 30.0,
+    "levels": {
+      "0.0": {
+        "sigma_noise_weighted_mean_us": 0.0,
+        "sigma_noise_max_us": 0.0,
+        "sigma_effective_weighted_mean_us": 2429.273448855376,
+        "sigma_effective_max_us": 11094001.577177182
+      },
+      "0.25": {
+        "sigma_noise_weighted_mean_us": 18219.550866415324,
+        "sigma_noise_max_us": 83205011.82882887,
+        "sigma_effective_weighted_mean_us": 18380.7889728164,
+        "sigma_effective_max_us": 83941353.72049919
+      },
+      "0.5": {
+        "sigma_noise_weighted_mean_us": 36439.10173283065,
+        "sigma_noise_max_us": 166410023.65765774,
+        "sigma_effective_weighted_mean_us": 36519.987740754994,
+        "sigma_effective_max_us": 166779413.73184106
+      },
+      "0.75": {
+        "sigma_noise_weighted_mean_us": 54658.65259924597,
+        "sigma_noise_max_us": 249615035.48648658,
+        "sigma_effective_weighted_mean_us": 54712.609821268554,
+        "sigma_effective_max_us": 249861447.23008862
+      },
+      "1.0": {
+        "sigma_noise_weighted_mean_us": 72878.2034656613,
+        "sigma_noise_max_us": 332820047.3153155,
+        "sigma_effective_weighted_mean_us": 72918.68011608301,
+        "sigma_effective_max_us": 333004896.0089975
+      }
+    }
+  }
+}

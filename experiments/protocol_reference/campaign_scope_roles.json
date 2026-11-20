@@ -1,0 +1,51 @@
+{
+  "updated_utc": "2026-10-17T19:57:26.195189+00:00",
+  "roles": {
+    "R7_pilot": {
+      "role": "HISTORICAL_DIAGNOSTIC",
+      "reason": "Duplicate provenance of the baseline already included in the current33 condition/seed rows; no additional independent current-manuscript batch.",
+      "current_claims": [
+        "E:/Download/main_30.9.tex:357",
+        "E:/Download/main_30.9.tex:507",
+        "E:/Download/supplementary/supplementary_results.tex:565",
+        "E:/Download/supplementary/supplementary_results.tex:572 (tab:external-all)",
+        "E:/Download/supplementary/external_seeds.csv:2 (baseline seed1; next two rows seeds2/3)"
+      ],
+      "paired_current_source": "E:\\CodeX\\new project\\Other\\_model\\runs\\road_knobs_2026-09-07\\baseline",
+      "full_probability_duplicate_proof": [
+        {
+          "seed": 1,
+          "full_probability_arrays_exact": true,
+          "full_labels_exact": true,
+          "windows": 8882
+        },
+        {
+          "seed": 2,
+          "full_probability_arrays_exact": true,
+          "full_labels_exact": true,
+          "windows": 8882
+        },
+        {
+          "seed": 3,
+          "full_probability_arrays_exact": true,
+          "full_labels_exact": true,
+          "windows": 8882
+        }
+      ],
+      "exact_old_runner_path": "E:\\CodeX\\new project\\Other\\_model\\reports\\road_supervised_benign_source_knobs_2026-09-07\\run_pilot_2026-09-05_reconstructed.py",
+      "exact_old_runner_sha256": "b5e7cacf3a062667aba4b57cb53bdf970660f4df3fe79afa8bef420cccc126eb",
+      "historical_entrypoint_recovered": true,
+      "note": "Old runner bytes equal expected b5e7...; current run_pilot.py=a6bc... belongs to current September7 knob campaign. Base protocol road_pilot_v1.json is reused configuration, not evidence for extra3 fits."
+    },
+    "R6_lstm_legacycheck": {
+      "role": "HISTORICAL_DIAGNOSTIC",
+      "reason": "Campaign driver explicitly describes seed42 legacy frame-sampling refactor parity before corrected window-sampling pilots/grids. Current paper uses corrected nine pilots and three ten-seed Car-Hacking grids.",
+      "source": "src/step3/run_deep_probe_campaign.py:legacy_check",
+      "current_paper_evidence": "E:/Download/supplementary/supplementary_results.tex:490 (corrected LSTM pilot0.76587); main_30.9.tex:357 (three-seed eligibility screen)",
+      "independent_published_batch": false
+    }
+  },
+  "matrix_rows": 12184,
+  "diagnostic_rows": 4,
+  "superseded_rows": 500
+}
