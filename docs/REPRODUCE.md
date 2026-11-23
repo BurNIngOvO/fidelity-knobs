@@ -2,20 +2,29 @@
 
 Run from the repository root after [installation](INSTALL.md) and [data configuration](DATA.md). Use a new output directory for each execution. These are executable entry points; preparing the release did not run the full raw-data matrix.
 
-## 1. Package checks and archived scalar analyses
+## 1. Checkout verification and historical replay
 
 ```bash
+python -B scripts/verify_release.py
+```
+
+The default checkout keeps the code, live configuration, and the reference
+inputs used by the controls and selected figure and table commands below. The
+complete set of historical scalar grids, generated results and audit scripts
+is preserved in [the archived checkout](https://github.com/BurNIngOvO/fidelity-knobs/tree/5278df8e6feab91f81d3c0c07af210fa0a54c25b).
+To use it alongside the current checkout, run the following from the current
+repository root:
+
+```bash
+git worktree add --detach ../fidelity-knobs-historical 5278df8e6feab91f81d3c0c07af210fa0a54c25b
+cd ../fidelity-knobs-historical
 python -B scripts/verify_release.py
 python -B scripts/reproduce_reference.py --plan
 ```
 
-The verifier checks required files and release identities. The reference script plans analyses of included selected historical scalar records. To execute those displayed calculations:
-
-```bash
-python -B scripts/reproduce_reference.py
-```
-
-This layer recalculates stored-result analyses: DR/statistical summaries, predictive/envelope calculations, and selected figures. It does not fit detectors, recover missing scores, or prove historical model equality. Included `outputs/<dataset>/step3_v4/` and `result_v4/` records retain their original producer identities. Complete-score and some supplementary audits need external assets; see [PROVENANCE.md](../PROVENANCE.md) and [PAPER_CODE_MAP.md](PAPER_CODE_MAP.md).
+In that archived checkout, omit `--plan` to recompute the seven historical
+scalar analyses. They use stored AUCs without fitting detectors. That snapshot
+is also preserved as `Fidelity_Knobs_GitHub_release_2026-11-20.zip` with SHA-256 `453b9a40027d98c3b972bb5f702824f87348de0aefe1a5e31c3bfab8acc34506`.
 
 ## 2. Fresh primary pipeline
 
@@ -56,11 +65,11 @@ New primary runs write schema-3 manifests binding producer source, effective RNG
 python -B src/run.py --dataset car_hacking --step 3 --v4 --mode resume --resume-from outputs/runs/ch_primary --run-dir outputs/runs/ch_primary --rng-profile reconstruction
 ```
 
-Schema-2 historical results cannot become new schema-3 outputs by relabelling. Read-only arithmetic assembly and fresh comparison are separate modes:
+For the original schema-2 checkpoint assembly and fresh comparisons against the full shipped historical grids, use the archived checkout in Section 1. For assembling or comparing a new run, specify its own output directory:
 
 ```bash
-python -B src/run.py --dataset car_hacking --step 3 --v4 --mode assemble --resume-from outputs/car_hacking/step3_v4 --run-dir outputs/runs/ch_archive_assembly
-python -B src/run.py --dataset car_hacking --step 3 --v4 --mode fresh --compare-to outputs/car_hacking/step3_v4 --rng-profile reconstruction --run-dir outputs/runs/ch_fresh_comparison
+python -B src/run.py --dataset car_hacking --step 3 --v4 --mode assemble --resume-from outputs/runs/ch_primary --run-dir outputs/runs/ch_assembly
+python -B src/run.py --dataset car_hacking --step 3 --v4 --mode fresh --compare-to outputs/runs/ch_primary --rng-profile reconstruction --run-dir outputs/runs/ch_fresh_comparison
 ```
 
 Assembly reads checkpoint records without fitting. Fresh comparison needs raw data and performs new fits; its replay report records differences. Numerical agreement does not replace producer/model identity. Auxiliary campaigns have separate freeze/checkpoint contracts; the primary schema-3 contract does not cover every auxiliary file.
@@ -74,7 +83,7 @@ python -B src/step3/revision_followup/controls.py --stage duration --output outp
 python -B src/step3/revision_followup/controls.py --stage interaction --output outputs/runs/matched_controls/03_interaction
 ```
 
-Precision controls read a completed duration campaign. Supply the root containing `02_duration/` to keep references within the intended run:
+Matched controls use the retained frozen baseline checkpoints for their required parity checks. Precision controls read a completed duration campaign. Supply the root containing `02_duration/` to keep references within the intended run:
 
 ```bash
 python -B src/step3/revision_followup/precision_controls.py --root outputs/runs/matched_controls --output outputs/runs/relative_precision

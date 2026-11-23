@@ -731,5 +731,21 @@
     "R7": "external/road_transformer/README.md; separate Python3.11.16, torch2.7.1+cu128, NumPy1.26.4",
     "platform": "Historical measurements on Windows workstation; portable leaf records its own OS/hardware. No GPU measurement or training executed during packaging."
   },
-  "release_boundary": "Implementation code and selected scalar references only. No new commitment to raw corpora, all fitted states, standalone labels or complete score arrays. Frozen references are not fresh fixed-code results."
+  "release_boundary": "Implementation code and selected scalar references only. No new commitment to raw corpora, all fitted states, standalone labels or complete score arrays. Frozen references are not fresh fixed-code results.",
+  "historical_snapshot": {
+    "commit": "5278df8e6feab91f81d3c0c07af210fa0a54c25b",
+    "zip": "Fidelity_Knobs_GitHub_release_2026-11-20.zip",
+    "sha256": "453b9a40027d98c3b972bb5f702824f87348de0aefe1a5e31c3bfab8acc34506"
+  },
+  "paths_in_historical_snapshot": [
+    "experiments/scalability/original/benchmark.py",
+    "experiments/scalability/original/report.py",
+    "experiments/source_selected_statistics/original/fresh_deep_stats.py",
+    "experiments/source_selected_statistics/original/fresh_main_stats.py",
+    "experiments/source_selected_statistics/original/independent_recompute.py",
+    "experiments/source_selected_statistics/original/recompute_followups.py",
+    "experiments/source_selected_statistics/original/verify_followup_full_scores.py",
+    "outputs/_entry15_envelope_values.json",
+    "outputs/paper_figures/predictive_validation_metrics.json"
+  ]
 }

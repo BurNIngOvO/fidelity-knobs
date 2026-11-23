@@ -4,7 +4,7 @@ Code accompanying **Fidelity Knobs: A Data-Centric Framework for Attributing Int
 
 Junhui Li, Nikolaos Ersotelos, Michail-Antisthenis Tsompanas, and Gregory Epiphaniou.
 
-The framework transforms benign CAN training records, refits intrusion-detection probes, and measures their responses on fixed test traffic. The primary experiments cover Car-Hacking, CAN-MIRGU, and ROAD. This release includes the audited implementation, synthetic tests, protocol configurations, and selected historical scalar results. Raw traffic, fitted models, and complete frame-level score arrays are obtained or generated separately.
+The framework transforms benign CAN training records, refits intrusion-detection probes, and measures their responses on fixed test traffic. The primary experiments cover Car-Hacking, CAN-MIRGU, and ROAD. This checkout includes the implementation, synthetic tests, protocol configurations, and the reference inputs used by the documented workflows. Raw traffic, fitted models, and complete frame-level score arrays are obtained or generated separately.
 
 ## Start here
 
@@ -22,12 +22,12 @@ The last command prints the fresh-run plan without training or writing outputs. 
 | Goal | Entry point | Inputs |
 |---|---|---|
 | Check package contents and file identities | `python -B scripts/verify_release.py` | This release |
-| Recalculate historical scalar analyses | `python -B scripts/reproduce_reference.py --plan` | Included scalar results |
+| Recalculate the full set of historical scalar analyses | [Archived checkout](docs/REPRODUCE.md#1-checkout-verification-and-historical-replay) | Frozen historical inputs |
 | Run a new primary experiment | `python -B src/reproduce.py all --plan` | Separately obtained raw datasets |
 | Run duration, precision, interaction, omission, or deep protocols | [REPRODUCE.md](docs/REPRODUCE.md) | Corresponding data and environment |
 | Run supervised ROAD R7/R8 | [ROAD guide](external/road_transformer/README.md) | Prepared ROAD windows; separate model environments |
 
-Release preparation checked package contents, command planning, synthetic behavior, and selected scalar calculations. It did not retrain the full experimental matrix.
+The full archived research snapshot contains the historical output grids, audit scripts, and generated summaries. See [Reproduce](docs/REPRODUCE.md#1-checkout-verification-and-historical-replay) to run those checks.
 
 Recorded checks and their limits are in [VALIDATION.md](docs/VALIDATION.md).
 

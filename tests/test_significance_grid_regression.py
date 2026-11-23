@@ -1,8 +1,10 @@
-"""Phase 2.1 — the pre-specified significance grid recomputed from the archived checkpoints equals
-outputs/reviewer/02_significance/significance_grid_v4.json (single-knob block; stored precision).
-New provenance keys (contrast_policy) are allowed; every archived key must match. Skipped without
-the archive."""
+"""Compare the single-knob grid from stored-precision checkpoints with the historical archive.
+
+New provenance fields are allowed. Three per-attack probability fields may differ by one
+adjacent float as observed in Actions run 44679734864. Skips if the archive is absent.
+"""
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -23,6 +25,20 @@ def _subset(mine, arch):
     return mine
 
 
+def _assert_per_attack_cells(current, archived):
+    assert len(current) == len(archived)
+    for row, expected in zip(current, archived):
+        assert expected.keys() <= row.keys()
+        cell = tuple(expected[key] for key in ("dataset", "knob", "level", "baseline", "attack"))
+        for field, value in expected.items():
+            actual = row[field]
+            assert type(actual) is type(value), (cell, field, actual, value)
+            if field in ("p_t", "p_t_bh_L1", "tost_p") and isinstance(value, float) and 0.0 < value < 1.0:
+                assert 0.0 < actual < 1.0 and actual == math.nextafter(value, actual), (cell, field, actual, value)
+            else:
+                assert actual == value, (cell, field, actual, value)
+
+
 def _rt(o):
     return json.loads(json.dumps(o, default=str))
 
@@ -38,8 +54,9 @@ def test_single_knob_grid_matches_archive(ds):
     nr_map, _ = load_near_random_map()
     with contextlib.redirect_stdout(io.StringIO()):
         mine = _rt(run_single_knob_grid(ds, nr_map))
-    for block in ("cells", "per_attack_cells", "summary_L1", "near_random_excluded", "n_checkpoint_rows"):
+    for block in ("cells", "summary_L1", "near_random_excluded", "n_checkpoint_rows"):
         assert _subset(mine[block], archived[block]) == archived[block], block
+    _assert_per_attack_cells(mine["per_attack_cells"], archived["per_attack_cells"])
     assert all(c["contrast_policy"] == "sd_zero" for c in mine["cells"])
     tested = [c for c in mine["cells"] if c["test_status"] == "tested"]
     assert tested and min(c["sd_delta"] for c in tested) > 1e-9      # the atol_1e-9 policy would reclassify nothing

@@ -20,6 +20,7 @@ Model: linear regression with probe × knob interaction features. If MAE > 0.10,
 also try gradient boosted trees.
 """
 import json
+import math
 import sys
 from pathlib import Path
 import numpy as np
@@ -161,6 +162,40 @@ def summarise_mae(probe_rows, y_true, y_pred, label):
     return mae
 
 
+def _mae_matches_archive(current, archived):
+    if type(current) is not float or type(archived) is not float:
+        return False
+    if not math.isfinite(current) or not math.isfinite(archived):
+        return False
+    # Run 44679734864 differed by at most three adjacent binary64 values.
+    boundary = archived
+    for _ in range(3):
+        boundary = math.nextafter(boundary, current)
+    return boundary == current and f"{current:.4f}" == f"{archived:.4f}"
+
+
+def _metrics_match_archive(current, archived):
+    if not isinstance(archived, dict) or current.keys() != archived.keys():
+        return False
+    if type(archived["n_held_out"]) is not int or current["n_held_out"] != archived["n_held_out"]:
+        return False
+    for field in ("overall_mae", "held_out_mae", "in_sample_mae"):
+        if not _mae_matches_archive(current[field], archived[field]):
+            return False
+    expected_knobs = archived["per_knob"]
+    if not isinstance(expected_knobs, dict) or current["per_knob"].keys() != expected_knobs.keys():
+        return False
+    for knob, row in current["per_knob"].items():
+        expected = expected_knobs[knob]
+        if not isinstance(expected, dict) or row.keys() != expected.keys():
+            return False
+        if type(expected["n"]) is not int or row["n"] != expected["n"]:
+            return False
+        if not _mae_matches_archive(row["mae"], expected["mae"]):
+            return False
+    return True
+
+
 def main(out_dir=None, check=False):
     all_rows = list(load_cells())
     train_rows = [r for r in all_rows if r[1] not in HELD_OUT]
@@ -233,12 +268,15 @@ def main(out_dir=None, check=False):
     if check:
         archived_path = OUTPUTS_ROOT / "paper_figures" / "predictive_validation_metrics.json"
         archived = json.load(open(archived_path))
-        same = json.loads(json.dumps(metrics)) == archived
-        print(f"\nCHECK against {archived_path}: {'IDENTICAL' if same else 'DIFFERENT'}")
-        if not same:
+        matches = _metrics_match_archive(metrics, archived)
+        status = "DIFFERENT"
+        if matches:
+            status = "IDENTICAL" if metrics == archived else "MATCH (within 3 ULP and same 4-decimal MAE)"
+        print(f"\nCHECK against {archived_path}: {status}")
+        if not matches:
             print(json.dumps({"recomputed": metrics, "archived": archived}, indent=1))
         print("\n=== End ===")
-        return same
+        return matches
     out_file = out_path(default_out_dir("compute_predictive_validation", out_dir),
                         "predictive_validation_metrics.json")
     with open(out_file, "w") as f:

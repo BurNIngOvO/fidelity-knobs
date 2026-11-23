@@ -32,7 +32,7 @@ def segments():
 
 @pytest.fixture
 def legacy_class():
-    snapshot = (ROOT / "outputs/reviewer/13_followup_2026-09-07/04_tstr/legacy_runner_snapshot.py")
+    snapshot = (ROOT / "tests/fixtures/legacy_tstr_runner_snapshot.py")
     assert hashlib.sha256(snapshot.read_bytes()).hexdigest() == (
         "52f7be3ac47670f59f14168ff73da49fd93651b392f1e267cfedeb9fbe25ecb0")
     tree = ast.parse(snapshot.read_text(encoding="utf-8"))

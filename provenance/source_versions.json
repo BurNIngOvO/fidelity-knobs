@@ -1,9 +1,9 @@
 {
-  "release": "2026-11-20-github-public",
+  "release": "2026-11-20-github-lean",
   "fixed_source_version": "2026-10-31-C01-C10-fixed-schema3",
   "fixed_source_package_sha256": "39e1bd13485e7677a3a4e5078ccb72417f92fc685bf0acec67aaa641ba69906f",
   "original_pre_fix_backup_sha256": "d0771faf2727db20e07a155e1fe8589f41b6f0764bb8896dd6207b5bb51939d9",
-  "scope": "Independent portable publication tree based on the C01-C10 fixed source; original code backup and complete experiments remain in the preparation workspace.",
+  "scope": "Lean publication checkout with experiment source, live configuration, tests, and reference inputs used directly by supported workflows.",
   "adaptations": [
     "Portable official CAN-MIRGU Attacks layout",
     "R7 adapter and frozen historical knob source; separately fetched pinned upstream",
@@ -14,6 +14,7 @@
   ],
   "no_retraining_during_packaging": true,
   "historical_references_are_not_fresh_fixed_code_outputs": true,
-  "parent_publication_snapshot": "2026-10-31-github-final",
-  "parent_publication_archive_sha256": "f089173fb4fdd0b35b327fcc7e511aabf0104c008eff4eb3789ea7d307c46adf"
+  "parent_publication_snapshot": "2026-11-20-github-public",
+  "parent_publication_archive_sha256": "453b9a40027d98c3b972bb5f702824f87348de0aefe1a5e31c3bfab8acc34506",
+  "parent_publication_commit": "5278df8e6feab91f81d3c0c07af210fa0a54c25b"
 }

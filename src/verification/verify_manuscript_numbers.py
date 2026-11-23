@@ -28,7 +28,8 @@ manuscript value declared in ``MANUSCRIPT_CLAIMS``.
 
 Replaces the 2026-04 archived script (4 of 6 blocks ran zero checks;
 tautological ``expected=actual`` comparisons). See
-``_archive/verify_manuscript_numbers_2026_04_pre_rewrite.py``.
+``_archive/verify_manuscript_numbers_2026_04_pre_rewrite.py`` in the historical
+checkout documented in ``docs/REPRODUCE.md``.
 
 Hard rules followed throughout:
 

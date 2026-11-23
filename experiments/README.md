@@ -16,11 +16,6 @@ controllers or scripts with author-local paths directly.
   required; old seconds and RSS are not promised to repeat.
 - `supervised_cost/leaf.py`: standalone fit/score measurement leaf, explicit
   data/output/model/seed, no project-state or manuscript controller.
-- `source_selected_statistics/`: independent scalar/score audit sources.
-These preserve their historical evidence-tree schema and are separate from
-  the fixed default analysis path. Raw scores, fitted states and full evidence
-  inventories are user-supplied inputs; inspect the historical CLI/output
-  conventions before running these audit sources on a review copy.
 - `score_construction/original/`: the actual seed-42 seam adapters, score masks,
   ties and default-pair decomposition scientific ASTs. Private replay/task and
   manuscript orchestration is excluded. `analyze_arrays.py` audits explicitly
@@ -29,8 +24,8 @@ These preserve their historical evidence-tree schema and are separate from
   combined-layout plotting ASTs, with small scalar CSV/JSON references. The
   original producers' three PDFs equal the current manuscript files; the new
   renderer records its own identity and does not promise byte equality.
-- `protocol_reference/`: historical settings and campaign roles; these are
-  small protocol records, not fitted models or score arrays.
+The independent historical statistical audits and protocol snapshots are in
+the [archived checkout](../docs/REPRODUCE.md#1-checkout-verification-and-historical-replay).
 
 Use `scripts/reproduce_paper_analysis.py --help` for non-training arithmetic.
 See `docs/PAPER_CODE_MAP.md` for the current manuscript mapping and limits.

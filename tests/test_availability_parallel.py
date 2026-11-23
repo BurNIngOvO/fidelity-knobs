@@ -64,7 +64,7 @@ def test_spawned_workers_match_serial_all_primary_probes_and_resume(tmp_path, mo
     assert run.summarize(serial, config, "car_hacking") == run.summarize(parallel[::-1], config, "car_hacking")
     assert array_hash(*data.train) == data.manifest["training_sha256"]
     assert array_hash(*data.tests["attack_a"]) == data.manifest["tests"]["attack_a"]["sha256"]
-    frozen = json.loads((directory / "freeze.json").read_text(encoding="utf-8"))
+    frozen = json.loads((directory / "FREEZE.json").read_text(encoding="utf-8"))
     assert frozen["protocol"]["execution"]["workers"] == 2
     assert frozen["protocol"]["execution"]["start_method"] == "spawn"
     assert len(list((directory / "masks").glob("*.npz"))) == 6

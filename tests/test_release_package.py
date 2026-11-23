@@ -1,10 +1,7 @@
 """Release layout/metadata paths; synthetic fixtures only."""
-import importlib.util
 import json
 from pathlib import Path
 import sys
-
-import pytest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
@@ -30,12 +27,3 @@ def test_scalar_reference_manifest_preserves_bytes():
     for row in spec['files']:
         assert hashlib.sha256((ROOT/row['path']).read_bytes()).hexdigest()==row['sha256']
         assert not row['path'].endswith(('.npz','.npy','.joblib','.pt'))
-
-
-def test_reference_plan_has_no_fit_or_raw_data_stage(tmp_path):
-    spec=importlib.util.spec_from_file_location('_release_reference',ROOT/'scripts/reproduce_reference.py')
-    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
-    commands=module.plan(tmp_path/'out')
-    assert len(commands)==7
-    assert all('src/run.py' not in item['argv'][2].replace('\\','/') for item in commands)
-    assert all('--out-dir' in item['argv'] for item in commands)

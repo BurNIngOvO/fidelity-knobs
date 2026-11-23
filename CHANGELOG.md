@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-20 — Lean publication checkout
+
+The default checkout contains the experiment source, tests, live configurations,
+and reference inputs used directly by the documented commands. Historical
+outputs and retired audit utilities are available at the earlier archived
+commit documented in [PROVENANCE.md](PROVENANCE.md).
+
 ## 2026-11-20 — GitHub publication snapshot
 
 - Use Node 24 versions of the GitHub Actions in both validation jobs.
