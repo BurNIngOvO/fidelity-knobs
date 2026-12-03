@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the accompanying Fidelity Knobs manuscript when using this code; use this file for code authors and version."
+message: "Please cite the accompanying journal article when using this software."
 type: software
 title: "Fidelity Knobs: A Data-Centric Framework for Attributing Intrusion Detection Performance to CAN Bus Training Data"
 version: "2026-11-20-github-lean"
@@ -14,7 +14,7 @@ authors:
     given-names: Gregory
 abstract: "Controlled transformations of benign CAN training data and fixed-test intrusion-detection responses across Car-Hacking, CAN-MIRGU, and ROAD."
 preferred-citation:
-  type: unpublished
+  type: article
   title: "Fidelity Knobs: A Data-Centric Framework for Attributing Intrusion Detection Performance to CAN Bus Training Data"
   authors:
     - family-names: Li
@@ -26,4 +26,6 @@ preferred-citation:
     - family-names: Epiphaniou
       given-names: Gregory
   year: 2026
-  notes: "Manuscript; final publication identifiers have not yet been assigned."
+  journal: "IEEE Transactions on Vehicular Technology"
+  doi: "10.1109/TVT.2026.3757256"
+  url: "https://ieeexplore.ieee.org/document/11821075"

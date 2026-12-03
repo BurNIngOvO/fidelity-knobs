@@ -40,29 +40,29 @@ details = diagnostics(train, random_train, masks["random"])
 
 ## 运行
 
-在仓库根目录使用现有 Data_eva 环境：
+按照[安装说明](../../../docs/INSTALL.md)激活 Python 环境，并按照[数据说明](../../../docs/DATA.md)配置原始数据。从仓库根目录打开 PowerShell 运行以下命令。
 
 ```powershell
-$env:PYTHONPATH = 'src'
+$env:PYTHONPATH = (Resolve-Path src).Path
 $env:OMP_NUM_THREADS = '1'
 $env:MKL_NUM_THREADS = '1'
 $env:OPENBLAS_NUM_THREADS = '1'
 $env:LOKY_MAX_CPU_COUNT = '1'
-& 'E:/Conda/envs/Data_eva/python.exe' -B -m step3.availability.run --workers 4 --output 'outputs/runs/availability_NEW'
+python -B -m step3.availability.run --workers 4 --output 'outputs/runs/availability_NEW'
 ```
 
 `--datasets car_hacking` 可以仅执行一个数据集；不同数据集可以并行，但同一输出目录中的同一数据集只能有一个运行器父进程写入共享检查点。--workers 控制独立条件的并行数，默认 1；每个工作进程持有独立的数据副本和特征缓存。串行与并行评分一致性另有测试。每个数据集首次拟合前冻结代码、配置、处理后的输入和运行环境。相同目录重启会验证冻结签名并跳过完整检查点；代码或协议变化需要新的输出目录。
 
 `checkpoint.jsonl` 用临时文件与原子替换保存，避免中断留下半行结果。有效输入完全相同的探针在本次运行内部复用结果，种子参与随机模型缓存键；不使用历史实验的 AUC 充当新基线。
 
-完成后用 python -B -m step3.availability.report --input outputs/runs/availability_NEW 生成中文报告、CSV 和 PNG/PDF 图。报告重新核验冻结签名与源文件哈希，并从原始检查点重算全部统计表。
+完成后，在同一环境中运行 `python -B -m step3.availability.report --input outputs/runs/availability_NEW` 生成中文报告、CSV 和 PNG/PDF 图。报告重新核验冻结签名与源文件哈希，并从原始检查点重算全部统计表。
 
 主要输出包括 `FREEZE.json`、`protocol.json`、`checkpoint.jsonl`、每条件的 `masks/*.npz` 与 `diagnostics/*.json`、`results.json`、宏平均及每攻击对比 CSV。完整性检查确认原始训练和固定测试数组未改变。日志保留模型警告；诊断表记录时序过滤规则涉及的间隔，但不包含 GMM 每次拟合的全部内部回退状态。
 
 ## 验证
 
 ```powershell
-& 'E:/Conda/envs/Data_eva/python.exe' -B -m pytest tests/test_availability_transform.py tests/test_availability_run.py tests/test_availability_parallel.py tests/test_availability_report.py tests/test_followup_reuse.py -q -p no:cacheprovider
+python -B -m pytest tests/test_availability_transform.py tests/test_availability_run.py tests/test_availability_parallel.py tests/test_availability_report.py tests/test_followup_reuse.py -q -p no:cacheprovider
 ```
 
 测试涵盖匹配数量、首尾保护、平均间隔一致、嵌套掩码、连续性、稀疏 ID、输入不变、真实探针运行、种子配对、攻击覆盖和冻结恢复。

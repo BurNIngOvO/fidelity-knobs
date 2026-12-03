@@ -1,6 +1,6 @@
 # Fidelity Knobs
 
-Code accompanying **Fidelity Knobs: A Data-Centric Framework for Attributing Intrusion Detection Performance to CAN Bus Training Data**.
+Code for the paper **Fidelity Knobs: A Data-Centric Framework for Attributing Intrusion Detection Performance to CAN Bus Training Data**, published in *IEEE Transactions on Vehicular Technology* (2026). [Read the paper on IEEE Xplore](https://ieeexplore.ieee.org/document/11821075).
 
 Junhui Li, Nikolaos Ersotelos, Michail-Antisthenis Tsompanas, and Gregory Epiphaniou.
 
@@ -19,6 +19,8 @@ python -B src/reproduce.py all --plan
 
 The last command prints the fresh-run plan without training or writing outputs. Tests use synthetic examples; tests requiring optional PyTorch, historical artifacts, or an installed dataset report skips when those inputs are absent. A test pass is not a full raw-data reproduction.
 
+The core and optional deep CPU checks passed on commit `d0ef7e4`. [GitHub Actions run](https://github.com/BurNIngOvO/fidelity-knobs/actions/runs/45241859414).
+
 | Goal | Entry point | Inputs |
 |---|---|---|
 | Check package contents and file identities | `python -B scripts/verify_release.py` | This release |
@@ -28,8 +30,6 @@ The last command prints the fresh-run plan without training or writing outputs. 
 | Run supervised ROAD R7/R8 | [ROAD guide](external/road_transformer/README.md) | Prepared ROAD windows; separate model environments |
 
 The full archived research snapshot contains the historical output grids, audit scripts, and generated summaries. See [Reproduce](docs/REPRODUCE.md#1-checkout-verification-and-historical-replay) to run those checks.
-
-Recorded checks and their limits are in [VALIDATION.md](docs/VALIDATION.md).
 
 ## What the knobs do
 
@@ -70,6 +70,6 @@ Both legacy and current RNG key conventions remain available. Historical profile
 
 ## Citation and licensing
 
-Use [CITATION.cff](CITATION.cff) for code/manuscript authors and title. Publication identifiers will be added when assigned; this release does not supply an unissued paper DOI.
+Please cite the journal article when using this code. Its DOI is [10.1109/TVT.2026.3757256](https://doi.org/10.1109/TVT.2026.3757256). GitHub’s **Cite this repository** button uses the article metadata in [CITATION.cff](CITATION.cff).
 
 Repository licensing is in [LICENSE](LICENSE). Dataset access terms and third-party implementation terms remain with their providers; the ROAD guide identifies its separately fetched, pinned upstream dependency.

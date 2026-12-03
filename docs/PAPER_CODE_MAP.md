@@ -1,6 +1,6 @@
 # Current paper → code and protocol map
 
-This map follows the current ZIP5 manuscript (ZIP SHA-256 `bd0f2ffdf7270c0274a3334cc4ac4d19fc2ae39a53ecb4b190bec600bc8ccf00`). It does not use old README result values as protocol authority.
+This map was checked against the archived manuscript snapshot ZIP5 (ZIP SHA-256 `bd0f2ffdf7270c0274a3334cc4ac4d19fc2ae39a53ecb4b190bec600bc8ccf00`). Section references and figure comparisons below refer to that snapshot. [Published article on IEEE Xplore](https://ieeexplore.ieee.org/document/11821075).
 
 **Two identities remain separate:** `src/` is the verified fixed release. Frozen scalar references and preserved scientific ASTs document historical producers. Their presence does not assert every historical fitted state or frame score came from the fixed code.
 

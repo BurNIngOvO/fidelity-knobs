@@ -26,8 +26,8 @@
     },
     {
       "path": "CITATION.cff",
-      "bytes": 1207,
-      "sha256": "e12d1b404da04d20ec855d646e64d054d46b77bead14803db7eb27295b412f1a"
+      "bytes": 1216,
+      "sha256": "c4227be434777c53b19e366dd87564eb3670794d6562cefa4f0aa7ddb030ebfe"
     },
     {
       "path": "LICENSE",
@@ -41,8 +41,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7295,
-      "sha256": "64768d4ba268c381c2fe265af1f7a8a1d1b2c17ddf821a6068e9c5e39f461c11"
+      "bytes": 7583,
+      "sha256": "3039116fc601c180217e1b52961a261a0c8da3ed21801e5a0bd64c8800d66b55"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -66,18 +66,13 @@
     },
     {
       "path": "docs/PAPER_CODE_MAP.md",
-      "bytes": 22962,
-      "sha256": "a6dc70a64589c0edb105e2f728041cecd9d0f6fb0666c68852325275d685ae05"
+      "bytes": 23075,
+      "sha256": "a2f1464139bcfa1c344468f24830ce0fff71b13c8c6ca02172383d0e662a33e9"
     },
     {
       "path": "docs/REPRODUCE.md",
       "bytes": 12464,
       "sha256": "69d79001ee2a413da3fa2df0defdfd1e68f9effa0432e58ac31059924c0af069"
-    },
-    {
-      "path": "docs/VALIDATION.md",
-      "bytes": 4183,
-      "sha256": "20f0073886dc1cabf1a9a31f34672ba52ed39c3b48dbecfd4abf1e9304e41ba4"
     },
     {
       "path": "experiments/README.md",
@@ -281,8 +276,8 @@
     },
     {
       "path": "provenance/paper_code_map.json",
-      "bytes": 30409,
-      "sha256": "db90b0d910ddf23a7aa7adfe85a2960d1aa907938e647400df84e07680d06569"
+      "bytes": 30418,
+      "sha256": "5eca7b7a3ffc227497001916d93be5f6d225d63167a89d14dbfc1dbdea574ff2"
     },
     {
       "path": "provenance/paper_source_snapshots.json",
@@ -441,8 +436,8 @@
     },
     {
       "path": "src/step0/README.md",
-      "bytes": 655,
-      "sha256": "49ccfbafefa17638f3e56549f20655dfa232ed312f7b250fd0ddb8fb2004280f"
+      "bytes": 970,
+      "sha256": "e44e32eb64eb97af76da73cb36adc6a853df5f51e4fd29e356a346fc230b57f0"
     },
     {
       "path": "src/step0/main.py",
@@ -456,8 +451,8 @@
     },
     {
       "path": "src/step1/README.md",
-      "bytes": 1993,
-      "sha256": "fc302e9e683fa9b1b47b29fc20a3d2cfd6094b73709196869aee34170d948922"
+      "bytes": 1299,
+      "sha256": "0a7d293e2f75fe0cc237f89b3b550fcd539f181163c9b137a2ffafc9794e3de1"
     },
     {
       "path": "src/step1/main.py",
@@ -546,8 +541,8 @@
     },
     {
       "path": "src/step3/availability/README.md",
-      "bytes": 5323,
-      "sha256": "4245cb6ea60c9f4fb583ed1813eb375041f569ad8fe1d02324dbbb12aff1111f"
+      "bytes": 5449,
+      "sha256": "97b5815bc31a00f69a76ae77d2eacdb46c60a472fdcd881f1d7ead46f9e22db9"
     },
     {
       "path": "src/step3/availability/__init__.py",
